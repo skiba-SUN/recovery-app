@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F0E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="החלמה">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>החלמה</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#F4F0E7;--card:#FFFDF8;--ink:#15140F;--ink2:#46423A;--soft:#6F685A;--line:#D8D0BF;--line2:#EDE7DA;
+  --sky:#5FB2F7;--blue:#1F6AA8;--tint:#E4EEF6;--gold:#C39A5A;
+  --red:#D9483B;--amber:#E89A2E;--teal:#13958F;
+  --go:#1E8A4C;--warn:#B7791F;--stop:#C2342A;
+  --shadow:var(--sky);--skin:#E9C9A8;--skin2:#D8AE88;--bone:#FFFDF8;
+}
+body.night{
+  --paper:#0E2A47;--card:#15385C;--ink:#F4F0E7;--ink2:#D3DCE6;--soft:#A9B7C6;--line:#2F5579;--line2:#21476C;
+  --sky:#5FB2F7;--blue:#8CC8FA;--tint:#1C4369;--shadow:#071A2E;
+  --go:#5BC98A;--warn:#F0B451;--stop:#FF7A6E;--skin:#C9A584;--skin2:#B08C6C;--bone:#15385C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:Assistant,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
+.flag{height:12px;background:linear-gradient(var(--paper) 0 28%,var(--sky) 28% 72%,var(--paper) 72%)}
+.svg-i{width:24px;height:24px;flex:none;color:var(--ink)}
+.demo-note{font-size:13px;color:var(--soft);text-align:center;padding:6px 16px 0}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.top h1{font-size:15px;font-weight:700;color:var(--ink2);flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--card)}
+.redflag{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:14px;border:2px solid var(--stop);color:var(--stop);font-weight:800;font-size:15px;background:var(--card)}
+
+/* day hero */
+.hero{padding:6px 18px 2px}
+.daynum{font-family:Michroma,sans-serif;font-size:58px;line-height:1;letter-spacing:-1px;color:var(--ink)}
+.daynum small{font-family:Assistant;font-size:17px;font-weight:700;letter-spacing:0;margin-inline-start:8px;color:var(--ink2)}
+.phase-line{font-size:22px;font-weight:800;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}
+.chip.dash{border-style:dashed;color:var(--ink2)}
+
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;margin:14px 16px;box-shadow:5px 5px 0 var(--shadow)}
+.card.quiet{box-shadow:none;border-color:var(--line)}
+.card h2{font-size:19px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.inside{font-size:18px;line-height:1.5}
+.src{font-size:12.5px;color:var(--soft);margin-top:8px}
+.src b{font-weight:700}
+
+/* healing road */
+.road{position:relative;margin:26px 2px 6px;height:58px}
+.road .seg{position:absolute;top:22px;height:14px}
+.road .seg span{position:absolute;top:18px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.road .s1{background:var(--red);right:0;border-radius:0 7px 7px 0}
+.road .s2{background:var(--amber)}
+.road .s3{background:var(--teal);left:0;border-radius:7px 0 0 7px}
+.road .gap{position:absolute;top:22px;width:2px;height:14px;background:var(--card)}
+.you{position:absolute;top:-4px;transform:translateX(50%);display:flex;flex-direction:column;align-items:center}
+.you .pin{background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.you .stem{width:2px;height:10px;background:var(--ink)}
+.you .dot{width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--ink);margin-top:-2px;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,178,247,.7)}70%{box-shadow:0 0 0 12px rgba(95,178,247,0)}100%{box-shadow:0 0 0 0 rgba(95,178,247,0)}}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--soft)}
+.ticks i{position:absolute;font-style:normal;transform:translateX(50%);white-space:nowrap}
+.phase-txt{display:grid;gap:8px;margin-top:12px}
+.phase-txt div{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.phase-txt .sw{width:12px;height:12px;border-radius:4px;flex:none;margin-top:6px}
+.phase-txt .now{font-weight:800}
+
+/* traffic light */
+.tl{display:grid;gap:8px}
+.tl-row{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--paper)}
+.tl-row .lamp{flex:none;display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;min-width:66px;margin-top:1px}
+.lamp i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.go i{background:var(--go)} .go{color:var(--go)}
+.stop i{background:var(--stop)} .stop{color:var(--stop)}
+.warn i{background:var(--warn)} .warn{color:var(--warn)}
+.tl-row p{font-size:15.5px}
+
+/* primary */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px);margin:16px;min-height:60px;border:2px solid var(--ink);border-radius:16px;background:var(--sky);color:#15140F;font-size:19px;font-weight:800;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn small{font-weight:600;font-size:15px}
+
+/* exercise list */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1.5px solid var(--line2)}
+.ex:first-of-type{border-top:0}
+.ex .ico{width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center;flex:none}
+.ex .t{flex:1}
+.ex .t b{display:block;font-size:16.5px}
+.ex .t span{font-size:14px;color:var(--soft)}
+.done{width:48px;height:48px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--card);flex:none;transition:transform .12s}
+.done.on{background:var(--ink);color:var(--paper)}
+.done.on .svg-i{color:var(--paper)}
+.done:active{transform:scale(.9)}
+.ex.locked{opacity:.75}
+.lockt{font-size:13px;font-weight:700;color:var(--ink2);border:1.5px dashed var(--ink2);border-radius:10px;padding:4px 8px;flex:none}
+.pts{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px;color:var(--ink2)}
+.pts b{color:var(--ink)}
+
+/* metrics */
+.metric{padding:10px 0;border-top:1.5px solid var(--line2)}
+.metric:first-of-type{border-top:0;padding-top:0}
+.metric label{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:6px}
+.metric label output{font-family:Michroma;font-size:16px}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red))}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
+.cm{display:flex;gap:8px;align-items:center}
+.step{display:flex;align-items:center;border:2px solid var(--ink);border-radius:14px;overflow:hidden;flex:1}
+.step button{width:44px;height:44px;font-size:22px;font-weight:800}
+.step span{flex:1;text-align:center;font-family:Michroma;font-size:15px}
+.step em{display:block;font-family:Assistant;font-style:normal;font-size:12px;color:var(--soft)}
+.fn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fn button{border:2px solid var(--line);border-radius:14px;padding:10px 8px;font-size:15px;font-weight:700;text-align:right;min-height:48px;background:var(--card)}
+.fn button[data-s="1"]{border-color:var(--ink);background:var(--tint)}
+.fn button[data-s="2"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.fn small{display:block;font-weight:600;font-size:12.5px;opacity:.8}
+
+/* nav */
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 24px));background:#15140F;border-radius:22px;display:flex;padding:6px;gap:4px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#CFC8B8;font-size:13px;font-weight:700;padding:7px 0;border-radius:16px}
+nav button .svg-i{color:#CFC8B8}
+nav button[aria-current="page"]{background:#F4F0E7;color:#15140F}
+nav button[aria-current="page"] .svg-i{color:#15140F}
+
+.screen{display:none}
+.screen.on{display:block;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* sheet (exercise) */
+.sheet-bg{position:fixed;inset:0;background:rgba(10,12,20,.45);z-index:30;display:none}
+.sheet{visibility:hidden;position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(480px,100%);max-height:94vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;border:2px solid var(--ink);border-bottom:0;z-index:31;transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:20px}
+.sheet.open{transform:translate(-50%,0);visibility:visible}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 4px}
+.ex-title{padding:4px 18px 0;font-size:24px;font-weight:800}
+.ex-sub{padding:0 18px;color:var(--ink2);font-size:15.5px}
+.stage{margin:12px 16px 0;background:var(--card);border:2px solid var(--ink);border-radius:18px;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.schem{position:absolute;top:8px;right:10px;font-size:12px;color:var(--soft);font-weight:700}
+.posebar{display:flex;justify-content:center;gap:6px;padding:0 0 10px}
+.posebar i{width:30px;height:6px;border-radius:3px;background:var(--line);transition:background .2s}
+.posebar i.on{background:var(--ink)}
+.posename{text-align:center;font-size:20px;font-weight:800;padding:2px 0 2px}
+.ctrl{display:flex;gap:8px;padding:12px 16px 0}
+.ctrl button{flex:1;min-height:52px;border:2px solid var(--ink);border-radius:14px;font-weight:800;background:var(--card)}
+.ctrl .go2{background:var(--sky);color:#15140F;flex:2}
+.counter{display:flex;justify-content:space-around;margin:12px 16px 0;padding:10px;border-radius:14px;background:var(--tint)}
+.counter div{text-align:center}
+.counter b{font-family:Michroma;font-size:24px;display:block}
+.counter span{font-size:13px;color:var(--ink2)}
+.three{margin:12px 16px 0;display:grid;gap:8px}
+.three div{background:var(--card);border-radius:14px;padding:10px 12px;border:1.5px solid var(--line)}
+.three h3{font-size:15px;font-weight:800;margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.three p{font-size:15.5px}
+.clear{display:flex;gap:8px;margin:12px 16px 0}
+.clear button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--ink);font-weight:800;background:var(--card)}
+
+/* chart */
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:700;padding:5px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s}
+.legendnote{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-top:6px}
+.legendnote span{display:flex;align-items:center;gap:6px}
+.legendnote i{width:18px;height:10px;border-radius:3px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--paper);border-radius:12px;padding:8px;text-align:center}
+.stats b{font-family:Michroma;font-size:18px;display:block}
+.stats span{font-size:12.5px;color:var(--ink2)}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.icons div{background:var(--paper);border-radius:14px;padding:12px 4px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink2)}
+.icons svg{width:34px;height:34px;color:var(--ink);display:block;margin:0 auto 6px}
+
+/* red flags sheet list */
+.rf{margin:10px 16px 0;display:grid;gap:8px}
+.rf div{background:var(--card);border:2px solid var(--stop);border-radius:14px;padding:10px 12px;font-size:16px}
+.rf b{color:var(--stop)}
+.callbtn{display:block;text-align:center;margin:14px 16px 0;padding:14px;border-radius:16px;background:var(--stop);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- app additions ---- */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 14px;font-size:15.5px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{flex:none;border:2px solid var(--paper);color:var(--paper);border-radius:10px;padding:4px 10px;font-weight:800}
+.cnt{min-width:48px;height:48px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--card);flex:none;font-family:Michroma;font-size:13px;padding:0 6px}
+.cnt.full{background:var(--ink);color:var(--paper)}
+.ex .t{cursor:pointer}
+textarea,input[type=text],input[type=number],input[type=date],input[type=password],select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:13.5px;color:var(--soft);margin-top:4px}
+.prev{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tint);font-size:15.5px;transform:rotate(-.6deg)}
+.prev b{display:block;font-size:13px;color:var(--ink2)}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl td,.tbl th{text-align:right;padding:8px 6px;border-top:1.5px solid var(--line2);vertical-align:top}
+.tbl th{font-size:13px;color:var(--ink2);font-weight:800;border-top:0}
+.ladder{display:grid;gap:8px}
+.ladder div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--paper);border-radius:12px;padding:10px}
+.ladder i{font-style:normal;font-family:Michroma;font-size:14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center}
+.ladder b{display:block}
+.ladder span{font-size:14.5px;color:var(--ink2)}
+.ql{padding-inline-start:20px;display:grid;gap:6px;font-size:15.5px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg2 button{border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;min-height:44px;background:var(--card)}
+.seg2 button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.row2{display:flex;gap:8px;align-items:center;margin-top:8px}
+.small-btn{border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;min-height:44px;background:var(--card)}
+.note{background:var(--paper);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:15px}
+.note b{font-size:12.5px;color:var(--ink2);display:block}
+.big-num{font-family:Michroma;font-size:34px;line-height:1.1}
+.hl{list-style:none;display:grid;gap:8px}
+.hl li{display:flex;gap:10px;background:var(--paper);border-radius:12px;padding:9px 10px;font-size:15px}
+.hl li b{display:block}
+.hl .e{font-size:18px;flex:none}
+.empty{color:var(--soft);font-size:15px;padding:10px 0}
+.srcs{font-size:13px;color:var(--ink2);display:grid;gap:6px;padding-inline-start:18px}
+.login{padding:24px 18px}
+.login h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.sync{font-size:12.5px;color:var(--soft);text-align:center;padding:4px}
+.donecard{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.stack{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- riso style: sky fill offset 1.5px + ink outline, same family as Pocket 14 -->
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="5" y="6" width="16" height="15" rx="3" fill="#5FB2F7"/><rect x="3.5" y="4.5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h16M8 2.5v4M15 2.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11.5" cy="14.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-progress" viewBox="0 0 24 24"><path d="M5 20l5-6 4 3 6-9v12z" fill="#5FB2F7" transform="translate(1.5 1)"/><path d="M3 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 21.5c-2.5-1.5-4-4-4-7V9.5l2.5 2V5a1.3 1.3 0 0 1 2.6 0v5V3.8a1.3 1.3 0 0 1 2.6 0V10V4.6a1.3 1.3 0 0 1 2.6 0V11V7a1.3 1.3 0 0 1 2.6 0v7.5c0 3.5-2 6-5 7z" fill="#5FB2F7" transform="translate(1.5 .5)"/><path d="M7 21c-2.5-1.5-4-4-4-7V9l2.5 2V4.5a1.3 1.3 0 0 1 2.6 0v5V3.3a1.3 1.3 0 0 1 2.6 0v6.2V4.1a1.3 1.3 0 0 1 2.6 0v6.4V6.5a1.3 1.3 0 0 1 2.6 0V14c0 3.5-2 6-5 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6.5" cy="13.5" r="2.5" fill="#5FB2F7"/><circle cx="13.5" cy="13.5" r="2.5" fill="#5FB2F7"/><circle cx="20" cy="13.5" r="2.2" fill="#5FB2F7"/><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-redflag" viewBox="0 0 24 24"><path d="M6.5 5h12l-2.5 4 2.5 4h-12z" fill="#E0342B" transform="translate(1 1)"/><path d="M5 22V3.5M5 4h12l-2.5 4.5L17 13H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-splint" viewBox="0 0 24 24"><path d="M11 3.5c2 0 3 1.5 3 3.5v4l4 2v8H8v-7l-2-3.5c-.8-1.5.6-3 2-2.3l1 .6V7c0-2 .5-3.5 2-3.5z" fill="#5FB2F7" transform="translate(1.3 .8)"/><path d="M10 3c2 0 3 1.5 3 3.5v4l4 2V21H7v-7l-2-3.5c-.8-1.5.6-3 2-2.3l1 .6V6.5C8 4.5 8.5 3 10 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 15.5h10M7 18h10" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-elevate" viewBox="0 0 24 24"><path d="M13.5 9.5l5 5h-3V22h-4v-7.5h-3z" fill="#5FB2F7"/><path d="M12 2.5l5.5 5.5H14v12h-4V8H6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21.5h4M17 21.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pain" viewBox="0 0 24 24"><path d="M13.5 3.5l-6 10h5l-2 8 8-11h-5l2.5-7z" fill="#E0342B" transform="translate(1 .5)"/><path d="M12.5 2.5l-6 10h5l-2 8 8-11h-5l2.5-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swell" viewBox="0 0 24 24"><ellipse cx="13" cy="13.5" rx="7" ry="5.5" fill="#5FB2F7"/><ellipse cx="11.5" cy="12" rx="7" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 12h3M8 12v-1.5M10.5 12v-2.2M13 12v-1.5M15.5 12v-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><rect x="7" y="8.5" width="13" height="13" rx="3" fill="#5FB2F7"/><rect x="5.5" y="7" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="3" width="10" height="4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14.5 2l3.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><circle cx="13" cy="13" r="7" fill="#5FB2F7"/><path d="M8 15.5c-1.5-1-2.5-2.8-2.5-4.8a6.2 6.2 0 0 1 12.4 0c0 2-1 3.8-2.5 4.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 15.5h7.5v3a2 2 0 0 1-2 2h-3.5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 4.5h5M3 4.5l2-2M3 4.5l2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="6.5" y="4.5" width="13" height="17" rx="2" fill="#5FB2F7"/><rect x="5" y="3" width="13" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h6M8.5 11.5h6M8.5 15h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-protein" viewBox="0 0 24 24"><ellipse cx="13" cy="14" rx="6.5" ry="8" fill="#5FB2F7"/><ellipse cx="11.5" cy="12.5" rx="6.5" ry="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="11.5" cy="14" r="3" fill="#C39A5A" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 10 5a6 6 0 0 0 10 10z" fill="#5FB2F7" transform="translate(1.2 1)"/><path d="M19 14A8 8 0 1 1 9 4a6 6 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3h4l-4 4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6.5" y="11.5" width="14" height="10" rx="2.5" fill="#5FB2F7"/><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7.5 21v-4.5C5.5 15 4.5 13 4.5 10.5 4.5 6 7.5 3 12 3s7 2.5 7 6.5v3c0 2-1 3.5-2.5 4.5V21z" fill="#E0342B" transform="translate(1.3 .8)"/><path d="M6 20.5V16C4 14.5 3 12.5 3 10 3 5.5 6 2.5 10.5 2.5s7 2.5 7 6.5v3c0 2-1 3.5-2.5 4.5v4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 17.5h9" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10.5c1.5-.8 3-.8 4.2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mat" viewBox="0 0 24 24"><path d="M4 21h5v-4h4v-4h4V9h4v12z" fill="#5FB2F7" transform="translate(1 .5)"/><path d="M3 20.5h5v-4h4v-4h4v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 8.5V3.5l-3 1.5 3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="13.3" cy="14.3" r="8" fill="#5FB2F7"/><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13V9M10 2.5h4M12 2.5V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" fill="#5FB2F7" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#5FB2F7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+<div id="app"></div>
+<nav aria-label="ניווט" id="nav">
+ <button aria-current="page" data-s="today"><svg class="svg-i"><use href="#i-today"/></svg>היום</button>
+ <button data-s="progress"><svg class="svg-i"><use href="#i-progress"/></svg>התקדמות</button>
+ <button data-s="injury"><svg class="svg-i"><use href="#i-hand"/></svg>הפציעה</button>
+ <button data-s="more"><svg class="svg-i"><use href="#i-more"/></svg>עוד</button>
+</nav>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog"></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas class="celebrate" id="conf"></canvas>
+
+<script>/* Injury module: thumb RCL (radial collateral ligament, MCP joint).
+   Every claim carries src ids → SOURCES. Grade letters: A systematic review/guideline · B clinical study ·
+   C consensus/textbook/review · D our inference / field practice. Full research: research/01_thumb_RCL.md.
+   Branch "unknown" = most conservative, used until MRI / specialist instructions are entered. */
+window.MODULE = {
+  id: 'thumb_rcl',
+  title: 'אגודל · RCL',
+  defaultInjuryDate: '2026-11-24',
+  phases: [
+    { id: 'infl', name: 'דלקת', from: 0, to: 5, color: 'var(--red)', line: 'שלב הדלקת: הגוף סוגר את האזור', txt: 'דם, ניקוי, נפיחות. הגוף סוגר את האזור.' },
+    { id: 'prol', name: 'שגשוג', from: 6, to: 42, color: 'var(--amber)', line: 'שלב השגשוג: בונים רצועה חדשה', txt: 'קולגן חדש, חלש. כאן נקבע אם הרצועה תחזיק או תתארך.' },
+    { id: 'remo', name: 'שיפוץ', from: 43, to: 365, color: 'var(--teal)', line: 'שלב השיפוץ: מיישרים את הקולגן', txt: 'הקולגן מתיישר לפי הכוח שעובר בו. עומס נכון מלמד אותו איך.' }
+  ],
+  phaseSrc: 'מקור: Hsu ואחרים, 2010 (C). הגבולות המדויקים לא נבדקו באגודל (D).',
+
+  // one sentence per day range — "what is happening inside today"
+  inside: [
+    { to: 3, t: 'הרצועה דיממה ונפתחה. הגוף שולח לשם תאים שמנקים, וזה הנפיחות והחום שאתה מרגיש. המטרה עכשיו: לא להפריע להם.', src: [17] },
+    { to: 7, t: 'הדלקת מתחילה לרדת, ותאים חדשים מגיעים לבנות. הם עוד לא יודעים לאיזה כיוון למשוך, ולכן הסד עושה את העבודה בשבילם.', src: [17] },
+    { to: 21, t: 'התאים מייצרים קולגן חדש. הוא דק ומבולגן, ועוד לא החליט לאיזה כיוון למשוך. כל לחץ שמדחיק את האגודל לכיוון כף היד מותח אותו עכשיו, לפני שהוא התחזק.', src: [17, 1] },
+    { to: 42, t: 'יש כבר רקמה, אבל היא מסוג חלש יותר מהמקורית. היא נראית בסדר ומרגישה בסדר, וזה בדיוק השלב שבו אנשים חוזרים מוקדם מדי.', src: [17] },
+    { to: 90, t: 'הקולגן מתחיל להתיישר לאורך הקו של הכוח. עומס מדורג ונכון מלמד אותו איך. עומס פתאומי מצד מלמד אותו את הדבר הלא נכון.', src: [17] },
+    { to: 9999, t: 'שיפוץ ארוך: חודשים. הרקמה לא תמיד חוזרת להיות כמו חדשה, ולכן הטייפ בקלינץ׳ ובספארינג הוא חלק מהתוכנית, לא חולשה.', src: [17] }
+  ],
+
+  // exercises; dose = per day. gate: null = open · 'therapist' = locked until therapist approves
+  exercises: [
+    { id: 'glide', icon: 'hand', name: 'גלישת גידים, אצבעות 2–5', short: 'גלישת גידים', dose: { times: 3, reps: 10 }, doseTxt: '5 תנוחות × 10 · שלוש פעמים ביום · בתוך הסד', anim: 'glide',
+      how: 'היד מורמת על כרית. עוברים לאט בין חמש התנוחות, ומחזיקים כל אחת 3 שניות.',
+      feel: 'מתיחה עדינה בגב היד ובאצבעות. לא כאב באגודל.',
+      stop: 'כאב חד באגודל, נימול, או שהאצבעות מחווירות בתוך הסד.',
+      mistake: 'למשוך את האגודל לתוך האגרוף. הוא נשאר בחוץ, בסד.',
+      src: [19], srcNote: 'תנועת אצבעות 2–5 מהיום הראשון: עלון Royal Berkshire (C, נגזר מ-UCL). חמש התנוחות והמינון: מקובל בשטח (D), עד שהמטפל קובע.' },
+    { id: 'wrist', icon: 'elevate', name: 'שורש כף יד ומרפק', short: 'שורש כף יד ומרפק', dose: { times: 3, reps: 10 }, doseTxt: 'כיפוף ויישור · 10 × שלוש פעמים ביום', anim: null,
+      how: 'האמה על השולחן, כף היד באוויר. מכופפים ומיישרים את שורש כף היד לאט, ואז מכופפים ומיישרים את המרפק עד הסוף.',
+      feel: 'תנועה חופשית. הסד נשאר עליך.',
+      stop: 'כאב באגודל בזמן התנועה. סימן שהסד זז או שהתנועה גדולה מדי.',
+      mistake: 'לסובב את האמה בכוח. כאן רק מעלה־מטה.',
+      src: [19], srcNote: 'תנועת שורש כף היד והמרפק מהיום הראשון: Royal Berkshire (C, נגזר מ-UCL). המינון: D.' },
+    { id: 'left', icon: 'left', name: 'יד שמאל: אחיזה וצביטה', short: 'יד שמאל', dose: { times: 1, reps: 30 }, doseTxt: 'פעם ביום · 3 × 10 לחיצות ו-3 × 10 צביטות', anim: null,
+      how: 'לוחצים כדור או מגבת מגולגלת ביד שמאל, 3 שניות כל לחיצה. אחר כך צובטים בין האגודל לאצבע. אפשר לדמיין שהתנועה קורית בימין.',
+      feel: 'עייפות בשרירי האמה השמאלית.',
+      stop: 'אם אתה מוצא את עצמך מכווץ גם את ימין. משחררים ומאטים.',
+      mistake: 'לעשות פי שלוש ביום. האפקט בא מעקביות, לא מכמות.',
+      src: [8, 15, 20], srcNote: 'אימון של יד אחת מחזק גם את השנייה: מטה־אנליזה Manca 2017 (A), ובזמן קיבוע Farthing 2009 (B). מינון: D. הדמיון: לא מבוסס (D).' },
+    { id: 'ip', icon: 'lock', name: 'כיפוף קצה האגודל (IP)', dose: { times: 3, reps: 10 }, doseTxt: 'בתוך הסד, בלי להזיז את בסיס האגודל', anim: null, gate: 'therapist',
+      how: 'מחזיקים את בסיס האגודל ביד השנייה (או שהסד מחזיק), ומכופפים ומיישרים רק את הפרק העליון.',
+      feel: 'תנועה רק בקצה. בסיס האגודל לא זז.', stop: 'כל כאב בבסיס האגודל.', mistake: 'לתת לבסיס להשתתף.',
+      src: [19], srcNote: 'עיקרון: Royal Berkshire (C, נגזר מ-UCL). הטכניקה: D. נפתח רק כשמטפל אישר.' }
+  ],
+
+  // traffic light for today (branch unknown / early phases)
+  traffic: {
+    go: 'אצבעות 2–5, שורש כף היד, מרפק, כתף. יד שמאל. רגליים, קרדיו, בעיטות בשק כשהיד צמודה לגוף.',
+    warn: 'הדגמה ביד אחת. מחזיקים את ימין צמוד לחזה, ולא מקבלים מכות על כרית.',
+    stop: 'כריות, קלינץ׳, שק ביד ימין, שכיבות סמיכה, אחיזת מוט, צביטה חזקה. ולא לבדוק יציבות לבד.',
+    src: 'מקור: Patel 2010 (C) · עלון Royal Berkshire (C, נגזר מ-UCL). הסדר לפי שלב: הסקה שלנו (D).'
+  },
+
+  // dangerous movements: when each returns (all D with anchors)
+  moves: [
+    { m: 'מכה או לחץ שדוחפים את האגודל פנימה', w: 'זה המנגנון של הפגיעה עצמה', back: 'אחרונה. רק עם טייפ או סד', crit: 'יציבות בבדיקה של מומחה' },
+    { m: 'צביטה חזקה', w: 'ה-RCL חיוני לצביטה', back: '~6–8 שבועות (שמרני)', crit: 'צביטה ≥ 80% מהצד השני, בלי כאב' },
+    { m: 'אחיזת מוט (מתח, דדליפט)', w: 'האגודל נכרך סביב המוט בעומס', back: '~8–12 שבועות', crit: 'אחיזה ≥ 80–90%' },
+    { m: 'שכיבות סמיכה', w: 'עומס משקל על בסיס האגודל', back: '~6–8 שבועות, קודם על אגרופים', crit: 'בלי כאב' },
+    { m: 'סיבוב (מפתח, צנצנת)', w: 'עומס סיבובי וצביטה', back: '~6 שבועות, בעדינות', crit: 'בלי כאב' },
+    { m: 'החזקת כריות כמאמן', w: 'המכות נספגות דרך כף היד והאגודל', back: 'אחרי שק, לפני קלינץ׳', crit: 'ראה "הדרך חזרה למזרן"' },
+    { m: 'אחיזה בקלינץ׳', w: 'צביטה ומשיכה בכוח, עומס צידי לא צפוי', back: 'מאוחרת, אחרי כריות', crit: 'ראה "הדרך חזרה למזרן"' }
+  ],
+  movesSrc: 'כל הזמנים הם הערכה (D) עם עוגנים: Patel 2010 (C) · Edelstein 2008 (C) · BAHT 2023 (C) · Royal Berkshire (C, נגזר מ-UCL).',
+
+  // return to the mat ladder — criteria are OUR proposal (D); no validated criteria exist
+  ladder: [
+    { s: 'אימון כללי ויד שמאל', in: 'מיום 0', p: 'סד' },
+    { s: 'שאדו', in: 'כאב במנוחה 0, בתנועה ≤ 2. טווח תנועה ≥ 80% מהצד השני', p: 'טייפ' },
+    { s: 'שק', in: 'אחרי שאדו כאב ≤ 2 שנעלם תוך 24 שעות. צביטה ≥ 70%. אין רפיון בבדיקה', p: 'טייפ, תחבושת, כפפה עם אגודל מחובר' },
+    { s: 'כריות', in: 'שק 3 סבבים בעוצמה מלאה, כאב ≤ 2, בלי החמרה למחרת. צביטה ואחיזה ≥ 80%', p: 'כנ״ל' },
+    { s: 'קלינץ׳', in: 'כריות בעוצמה מלאה בלי כאב. צביטה, אחיזה וטווח ≥ 90%', p: 'טייפ' },
+    { s: 'ספארינג', in: 'כל הנ״ל, אישור מומחה ליציבות, ושבוע קלינץ׳ בלי תסמינים', p: 'טייפ, לפחות בחודשים הראשונים' }
+  ],
+  ladderSrc: 'אין קריטריונים מתוקפים לחזרה אחרי פגיעת רצועה באגודל (Allahabadi, A; Gibbs 2020, B). הספים הם הצעה שלנו (D), על בסיס Landsman (B) ו-BAHT 2023 (C).',
+
+  redflags: [
+    ['צבע או תחושה', 'אגודל או אצבע לבנים, כחולים, קרים, נימול או סיכות. אולי הסד הדוק מדי.'],
+    ['מחמיר', 'כאב או נפיחות שגדלים למרות מנוחה, הרמה וסד.'],
+    ['משהו קפץ', 'האגודל נראה צנוח לכיוון כף היד, או סוטה הצידה.'],
+    ['גוש', 'בליטה חדשה בצד החיצוני של מפרק האגודל.'],
+    ['חום ואודם', 'שמתפשטים, או חום גוף.']
+  ],
+  redflagsSrc: 'מקור: Patel 2010 (C) · Coyle 2003 (B) · Elliott 2025 (C) · השאר הסקה (D).',
+
+  about: {
+    t: 'הרצועה שנפגעה יושבת בצד החיצוני של מפרק האגודל, זה שפונה לאגודל של היד השנייה. היא נמתחת כשהאגודל נדחף פנימה, לכיוון כף היד. רוב מה שכתוב באינטרנט מתאר את הצד השני (UCL), והטייפינג משם לא מגן עליך.',
+    risk: 'הסיכון המיוחד ב-RCL: המפרק יכול לגלוש לכיוון כף היד. במחקר מ-2025 זה נמצא ב-35% מפגיעות ה-RCL, לעומת 17% ב-UCL. זו אחת הסיבות שה-MRI חשוב.',
+    window: 'אם זה קרע מלא, יש חלון של כ-3 שבועות לתיקון ישיר (בערך 15.12). לא כל המקורות מסכימים, אבל זו סיבה לא לדחות את ה-MRI.',
+    src: 'מקור: Patel 2010 (C) · Schroeder ו-Goldfarb 2015 (C) · Werner 2017 (B) · Hoy 2025 (B) · Coyle 2003 (B).'
+  },
+  questions: [
+    'בבדיקה שלך, יש נקודת עצירה מוצקה כשמפעילים לחץ?',
+    'רואים תזוזה של המפרק לכיוון כף היד בצילום הצד מ-24.11? זו כבר סיבה לניתוח?',
+    'אם זה קרע מלא: תיקון או קיבוע? ואיך החלון של ~15.12 משפיע? להקדים MRI או אולטרסאונד?',
+    'איזה סד: על כף היד או על האמה? קצה האגודל חופשי? גם בלילה? מתי מוציאים לתרגול?',
+    'שה-MRI יבדוק גם את ה-UCL ואת הקופסית הגבית?',
+    'אילו מספרים אתה רוצה לראות לפני שק, כריות, קלינץ׳ וספארינג? מי מודד?',
+    'מותר נוגדי דלקת, או רק אקמול?',
+    'אתה ממליץ על מטפל ידיים מוסמך? ואיזה טייפינג או כפפה בחזרה?'
+  ],
+
+  // coaching with one hand on the trip — field practice, no sources (D)
+  oneHand: [
+    'כריות: רק ביד שמאל, או שמאמן אחר מחזיק ואתה מתקן מהצד.',
+    'הדגמה: ביד שמאל וברגליים. בקלינץ׳ מדגימים על מתאמן שמחזיק אותך, ואתה לא תופס.',
+    'יד ימין צמודה לחזה בזמן הדגמה. לא קולטים ולא חוסמים איתה.',
+    'מתקנים בעין ובמילים, ומצלמים בטלפון ביד שמאל כדי להראות למתאמן את הטעות.',
+    'לא לוחצים ידיים חזק ולא נותנים "כיף". אגרוף שמאל לגעת.'
+  ],
+  oneHandSrc: 'הצעה מהשטח (D). אין מחקר על אימון עם יד אחת.',
+
+  fitness: [
+    ['בטוח יחסית', 'אופניים נייחים, ריצה, ברכיים ועבודת רגליים, בעיטות בשק כשהיד מוגנת וצמודה לגוף, בטן בלי להישען על הידיים, סקוואט בלי אחיזה ביד ימין (משקל ביד שמאל).'],
+    ['לא עד אישור', 'שכיבות סמיכה, פלאנק על כף היד, מתח, חתירה עם מוט, דדליפט, קטלבל, כל אחיזה ביד ימין, החזקת כריות, קלינץ׳, חבל קפיצה ביד ימין.']
+  ],
+  fitnessSrc: 'אין מקור ספציפי (D).',
+
+  holistic: [
+    ['🟢', 'שינה', 'הגבלת שינה האטה ריפוי בניסוי (Smith 2018). הדבר הכי זול ברשימה.'],
+    ['🟢', 'נשימה איטית', 'מורידה כאב חריף (Jafari 2020, מטה־אנליזה).'],
+    ['🟡', 'קרח', 'מותר לכאב, לא חובה. הראיות חלשות, ויש מי שטוען שהוא מאט ריפוי (Bleakley 2004; Dubois 2020).'],
+    ['🟡', 'עיסוי של האמה, הכתף והצוואר', 'בטוח, ראיות חלשות (Miake-Lye 2019). לא על הרצועה עצמה.'],
+    ['🟡', 'דיקור, לייזר רך, PEMF', 'ראיות חלשות, ולא על רצועת אגודל.'],
+    ['🔴', 'חום ועיסוי ישיר על הרצועה', 'לא בשבועות הראשונים. מגבירים נפיחות (כלל HARM, D).'],
+    ['🔴', 'אולטרסאונד טיפולי (LIPUS)', 'אין תועלת בנקע (Cochrane 2011), והנחיה ב-BMJ 2017 ממליצה נגד בשברים.']
+  ],
+  holisticSrc: 'פירוט ומקורות מלאים: research/07_holistic.md.',
+
+  nutrition: {
+    perKg: [1.6, 2.0], meals: 4,
+    note: 'חלבון: 1.6–2.0 גרם לכל ק״ג ביום, ב-4 מנות. לא להוריד חלבון כשמורידים קלוריות.',
+    avoid: 'אלכוהול מוריד ייצור חלבון בשריר ב-24%–37% (Parr 2014). גירעון קלורי חריף ועישון מאטים ריפוי.',
+    src: 'Tipton 2015 (C) · ISSN, Jäger 2017 (A) · ACSM, Thomas 2016 (A). הנוסחה לכרטיס: החלטה שלנו על בסיס הטווחים (D).'
+  },
+
+  functionTasks: ['טלפון ביד ימין', 'לכפתר', 'לפתוח צנצנת', 'לכתוב'],
+  disclaimer: 'האפליקציה לא מאבחנת ולא מחליפה רופא או פיזיותרפיסט. הוראות של רופא או מטפל שהזנת כאן תמיד גוברות על ברירת המחדל.',
+
+  SHORT: { 1: 'Patel 2010 (C)', 8: 'Manca 2017 (A)', 15: 'Farthing 2009 (B)', 17: 'Hsu ואחרים 2010 (C)', 19: 'Royal Berkshire (C, נגזר מ-UCL)', 20: 'Magnus 2013 (B)' },
+  SOURCES: {
+    1: 'Patel S ואחרים, 2010. Collateral ligament injuries of the MCP joint of the thumb: a treatment algorithm. Strategies Trauma Limb Reconstr. PMID 20360873 · C',
+    8: 'Manca A ואחרים, 2017. Cross-education of muscular strength following unilateral resistance training: a meta-analysis. Eur J Appl Physiol. PMID 28936703 · A',
+    15: 'Farthing JP ואחרים, 2009. Strength training the free limb attenuates strength loss during unilateral immobilization. J Appl Physiol. PMID 19150859 · B',
+    17: 'Hsu SL, Liang R, Woo SL, 2010. Functional tissue engineering of ligament healing. Sports Med Arthrosc Rehabil Ther Technol. PMID 20492676 · C',
+    19: 'Royal Berkshire NHS, Hand Therapy. Ulnar collateral ligament injury (עלון), 2026 · C, נגזר מ-UCL',
+    20: 'Magnus CR ואחרים, 2013. Cross-education after distal radius fractures: RCT. Arch Phys Med Rehabil. PMID 23529145 · B'
+  }
+};
+</script>
+<script>
+const CONFIG={SERVER:"/*SERVER_URL*/",BUILD:'20261201-1621',TRIP_END:'2026-12-07'};
+const M=window.MODULE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ state (local first; server is source of truth when configured) ============ */
+const KEY='recovery_v1';
+let S=load();
+function blank(){return{v:1,seenIntro:false,night:matchMedia('(prefers-color-scheme: dark)').matches,
+  injury:{date:M.defaultInjuryDate,grade:'unknown',ipApproved:false,notes:[]},weight:null,days:{},
+  server:{name:'',token:''},updated:0};}
+function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return blank();}}
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} queueSync();}
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY=dk(new Date());
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
+const dayNo=k=>Math.round((parse(k)-parse(S.injury.date))/864e5);
+const day=k=>S.days[k]||(S.days[k]={done:{},fn:{},t:0});
+const prevKey=k=>{const d=parse(k);d.setDate(d.getDate()-1);return dk(d);};
+const fmt=k=>{const d=parse(k);return `${d.getDate()}.${d.getMonth()+1}`;};
+
+/* ============ server sync (Apps Script doPost, text/plain → no CORS preflight) ============ */
+const hasServer=()=>CONFIG.SERVER&&!CONFIG.SERVER.startsWith('/*');
+let syncT=null, syncState='';
+function api(action,body){return fetch(CONFIG.SERVER,{method:'POST',body:JSON.stringify(Object.assign({action},body))}).then(r=>r.json());}
+function queueSync(){if(!hasServer()||!S.server.token)return;clearTimeout(syncT);syncT=setTimeout(pushSync,1200);}
+function pushSync(){syncState='שומר…';drawSync();
+  api('save',{token:S.server.token,state:{injury:S.injury,weight:S.weight,days:S.days}}).then(r=>{
+    syncState=r.ok?'נשמר בשרת '+new Date().toTimeString().slice(0,5):'השמירה נכשלה, ננסה שוב';drawSync();
+    if(!r.ok)setTimeout(pushSync,15000);}).catch(()=>{syncState='אין קליטה. נשמר בטלפון, יעלה כשתהיה';drawSync();setTimeout(pushSync,20000);});}
+function drawSync(){const e=$('#sync');if(e)e.textContent=hasServer()?syncState:'השמירה כרגע רק בטלפון הזה';}
+function pullSync(){if(!hasServer()||!S.server.token)return Promise.resolve();
+  return api('load',{token:S.server.token}).then(r=>{if(!r.ok){if(r.err==='token'){S.server.token='';save();render();}return;}
+    const st=r.state||{};
+    // merge: per day, newest wins; settings: server wins unless local is newer
+    Object.entries(st.days||{}).forEach(([k,v])=>{if(!S.days[k]||(v.t||0)>(S.days[k].t||0))S.days[k]=v;});
+    if(st.injury&&(r.updated||0)>(S.updated||0)){S.injury=st.injury;S.weight=st.weight;}
+    localStorage.setItem(KEY,JSON.stringify(S));render();}).catch(()=>{});}
+const touch=k=>{day(k).t=Date.now();};
+
+/* ============ derived ============ */
+function phaseOf(n){return M.phases.find(p=>n>=p.from&&n<=p.to)||M.phases[M.phases.length-1];}
+function insideOf(n){return M.inside.find(x=>n<=x.to);}
+function exList(){return M.exercises.map(e=>Object.assign({},e,{locked:e.gate==='therapist'&&!S.injury.ipApproved}));}
+function adherence(k){const ex=exList().filter(e=>!e.locked),d=S.days[k];if(!d)return{done:0,total:ex.length};
+  return{done:ex.filter(e=>(d.done[e.id]||0)>=e.dose.times).length,total:ex.length};}
+const GRADES={unknown:'דרגה: עוד לא ידועה · ממתינים ל-MRI','1':'דרגה 1','2':'דרגה 2','3':'דרגה 3',postop:'אחרי ניתוח'};
+
+/* ============ render ============ */
+let screen='today';
+function render(){
+  document.body.classList.toggle('night',!!S.night);
+  if(hasServer()&&!S.server.token){$('#nav').style.display='none';$('#app').innerHTML=loginView();bindLogin();return;}
+  $('#nav').style.display='';
+  $('#app').innerHTML=`<div class="flag"></div>
+   <div class="top"><h1>${S.server.name?esc(S.server.name.split(' ')[0])+' · ':''}${M.title}</h1>
+    <button class="redflag" data-act="rf" aria-label="דגלים אדומים"><svg class="svg-i" style="color:var(--stop)"><use href="#i-redflag"/></svg>דגלים</button>
+    <button class="iconbtn" data-act="night" aria-label="מצב לילה"><svg class="svg-i"><use href="#i-${S.night?'sun':'moon'}"/></svg></button></div>
+   ${({today:todayView,progress:progressView,injury:injuryView,more:moreView})[screen]()}
+   <p class="sync" id="sync"></p>`;
+  drawSync();
+  if(screen==='progress'){drawRoad();drawCharts();}
+  bind();
+}
+
+function todayView(){
+  const n=dayNo(TODAY), ph=phaseOf(n), ins=insideOf(n), d=day(TODAY), y=S.days[prevKey(TODAY)]||{};
+  const ex=exList(), ad=adherence(TODAY);
+  const next=ex.find(e=>!e.locked&&(d.done[e.id]||0)<e.dose.times);
+  const intro=S.seenIntro?'':`<div class="card"><h2>לפני שמתחילים</h2><p>${esc(M.disclaimer)}</p>
+     <p class="hint" style="margin-top:8px">עד שיש תוצאת MRI והוראות מומחה, התוכנית כאן היא השמרנית ביותר. כל תרגיל באגודל עצמו נעול עד שמטפל מאשר.</p>
+     <button class="small-btn" data-act="intro" style="margin-top:10px">הבנתי</button></div>`;
+  const notes=S.injury.notes.length?`<span class="chip">יש הוראות מטפל · הן גוברות</span>`:'<span class="chip">תוכנית שמרנית</span>';
+  const pain=d.pain??y.pain, rcm=d.rcm??y.rcm, lcm=d.lcm??y.lcm;
+  const diffTxt=(rcm!=null&&lcm!=null)?`הפרש: ${(rcm-lcm).toFixed(1)} ס״מ`+(y.rcm!=null&&y.lcm!=null&&d.rcm!=null?`. אתמול: ${(y.rcm-y.lcm).toFixed(1)}`:''):'עוד לא מדדת. סרט מדידה (או חוט וסרגל) סביב מפרק בסיס האגודל, באותו מקום בשתי הידיים, בבוקר.';
+  const d1=Object.keys(S.days).sort()[0], first=d1&&d1!==TODAY&&S.days[d1].journal&&n-dayNo(d1)>=5?`<div class="prev"><b>ביום ${dayNo(d1)} כתבת:</b>${esc(S.days[d1].journal)}</div>`:'';
+  const trip=TODAY<=CONFIG.TRIP_END?`<div class="card quiet"><h2>לאמן עם יד אחת בטיול</h2><ul class="hl">${M.oneHand.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="src">${M.oneHandSrc}</p></div>`:'';
+  return `${intro}
+  <div class="hero"><div class="daynum">${pad(Math.max(n,0))}<small>ימים מהפגיעה</small></div>
+   <div class="phase-line">${ph.line}</div>
+   <div class="chips"><span class="chip dash">${GRADES[S.injury.grade]}</span>${notes}</div></div>
+  <div class="card"><h2>מה קורה בפנים היום</h2><p class="inside">${ins.t}</p><p class="src">מקור: ${ins.src.map(i=>M.SHORT[i]).join(' · ')}. הטווחים נבדקו ברצועות אחרות, לא באגודל.</p></div>
+  ${next?`<button class="btn" data-ex="${next.id}">להמשיך: ${next.short||next.name} <small>· סט ${(d.done[next.id]||0)+1} מתוך ${next.dose.times}</small></button>`
+       :`<div class="card"><div class="donecard"><svg class="svg-i"><use href="#i-check"/></svg>המינון של היום הושלם. מה שנשאר: מנוחה, הרמה ושינה.</div></div>`}
+  <div class="card"><h2>התרגילים של היום</h2>
+   ${ex.map(e=>`<div class="ex ${e.locked?'locked':''}"><div class="ico"><svg class="svg-i"><use href="#i-${e.icon}"/></svg></div>
+     <div class="t" data-ex="${e.id}"><b>${e.name}</b><span>${e.doseTxt}</span></div>
+     ${e.locked?'<span class="lockt">רק באישור מטפל</span>':`<button class="cnt ${(d.done[e.id]||0)>=e.dose.times?'full':''}" data-inc="${e.id}" aria-label="עשיתי סט">${d.done[e.id]||0}/${e.dose.times}</button>`}</div>`).join('')}
+   <p class="pts"><svg class="svg-i"><use href="#i-check"/></svg><span>היום: <b>${ad.done} מתוך ${ad.total}</b> במינון שנקבע${d.pain!=null?' · מדדת':''}${d.journal?' · כתבת':''}</span></p></div>
+  <div class="card"><h2>מה מותר היום</h2><div class="tl">
+   <div class="tl-row"><span class="lamp go"><i></i>מותר</span><p>${M.traffic.go}</p></div>
+   <div class="tl-row"><span class="lamp warn"><i></i>זהירות</span><p>${M.traffic.warn}</p></div>
+   <div class="tl-row"><span class="lamp stop"><i></i>אסור</span><p>${M.traffic.stop}</p></div></div>
+   <p class="src">${M.traffic.src}</p></div>
+  <div class="card"><h2>שלוש נגיעות, ונגמר</h2>
+   <div class="metric"><label for="pain">כאב עכשיו <output id="painOut">${pain??'–'}</output></label>
+    <input type="range" id="pain" min="0" max="10" value="${pain??5}" aria-label="כאב מאפס עד עשר">
+    ${d.pain==null?'<p class="hint">הזז כדי לשמור. ברירת המחדל היא אתמול.</p>':''}</div>
+   <div class="metric"><label>היקף סביב מפרק האגודל</label><div class="cm">
+    <div class="step"><button aria-label="פחות" data-cm="r" data-d="-1">−</button><span>${rcm!=null?rcm.toFixed(1):'–'}<em>ימין</em></span><button aria-label="יותר" data-cm="r" data-d="1">+</button></div>
+    <div class="step"><button aria-label="פחות" data-cm="l" data-d="-1">−</button><span>${lcm!=null?lcm.toFixed(1):'–'}<em>שמאל</em></span><button aria-label="יותר" data-cm="l" data-d="1">+</button></div></div>
+    <p class="src">${diffTxt}</p></div>
+   <div class="metric"><label>מה הצלחת לעשות היום</label><div class="fn">
+    ${M.functionTasks.map((t,i)=>{const s=d.fn[i]||0;return `<button data-fn="${i}" data-s="${s}">${t}<small>${['לא ניסיתי','בקושי','בלי בעיה'][s]}</small></button>`;}).join('')}</div></div></div>
+  <div class="card"><h2>שתי שורות לראש</h2>
+   <label class="hint" for="jr">מה מדאיג אותך היום, ומה מזה בשליטתך?</label>
+   <textarea id="jr" placeholder="אפשר להכתיב: מיקרופון במקלדת">${esc(d.journal||'')}</textarea>
+   <label class="hint" for="win" style="display:block;margin-top:8px">ניצחון קטן של היום</label>
+   <input type="text" id="win" value="${esc(d.win||'')}" placeholder="למשל: עשיתי את שלושת הסטים בלי לדלג">
+   ${first}</div>
+  ${trip}`;
+}
+
+function progressView(){
+  const keys=Object.keys(S.days).sort(), ad=keys.map(adherence), tot=ad.reduce((a,x)=>a+x.total,0), dn=ad.reduce((a,x)=>a+x.done,0);
+  const pk=keys.filter(k=>S.days[k].pain!=null), first=pk[0], last=pk[pk.length-1];
+  return `<div class="hero"><div class="phase-line">איפה אתה בדרך</div></div>
+  <div class="card"><h2>ציר הריפוי</h2><div class="road" id="road"></div><div class="ticks" id="ticks"></div>
+   <div class="phase-txt">${M.phases.map(p=>`<div class="${p===phaseOf(dayNo(TODAY))?'now':''}"><i class="sw" style="background:${p.color}"></i><span><b>${p.name} · ${p.to>300?'עד שנה':p.from===0?'ימים 0–5':'עד כ-6 שבועות'}.</b> ${p.txt}</span></div>`).join('')}</div>
+   <p class="src">${M.phaseSrc} הציר לא לינארי, כדי שהשבועות הראשונים יקבלו מקום.</p></div>
+  <div class="card"><h2>כאב, יום אחרי יום</h2><div class="chart-wrap" id="chPain"></div>
+   <div class="stats"><div><b>${last?S.days[last].pain:'–'}</b><span>כאב אחרון</span></div>
+    <div><b>${first&&last&&first!==last?((S.days[last].pain-S.days[first].pain>0?'+':'')+(S.days[last].pain-S.days[first].pain)):'–'}</b><span>מול המדידה הראשונה</span></div>
+    <div><b>${tot?Math.round(dn/tot*100)+'%':'–'}</b><span>מהתרגילים במינון</span></div></div></div>
+  <div class="card"><h2>נפיחות: ימין פחות שמאל (ס״מ)</h2><div class="chart-wrap" id="chSw"></div>
+   <p class="src">הטווח הצפוי לדרגה יופיע כשתהיה דרגה. אין עקומה מבוססת מחקר לרצועת אגודל, אז לא ממציאים אחת.</p></div>`;
+}
+
+function injuryView(){
+  const ap=S.injury.ipApproved;
+  return `<div class="hero"><div class="phase-line">מה קרה לאגודל</div></div>
+  <div class="card"><h2>RCL, לא UCL</h2><p class="inside">${M.about.t}</p><p style="margin-top:8px">${M.about.risk}</p><p style="margin-top:8px"><b>${M.about.window}</b></p><p class="src">${M.about.src}</p></div>
+  <div class="card"><h2>הוראות של הרופא או המטפל</h2><p class="hint">מה שתכתוב כאן גובר על כל מה שהאפליקציה מציעה.</p>
+   <label class="hint" style="display:block;margin-top:8px">דרגה</label>
+   <div class="seg2" id="grade">${Object.keys(GRADES).map(g=>`<button data-g="${g}" class="${S.injury.grade===g?'on':''}">${g==='unknown'?'לא ידוע':GRADES[g]}</button>`).join('')}</div>
+   ${S.injury.grade!=='unknown'?'<p class="hint">התוכנית המלאה לכל דרגה עוד לא נבנתה בגרסה הזו. עד אז נשארים בתוכנית השמרנית, וההוראות שכתבת כאן גוברות.</p>':''}
+   <div class="row2"><button class="small-btn" data-act="ip">${ap?'✓ ':''}המטפל אישר כיפוף קצה האגודל</button></div>
+   <textarea id="note" placeholder="מה הוא אמר? סד, כמה זמן, מה מותר, מה אסור" style="margin-top:8px"></textarea>
+   <div class="row2"><button class="small-btn" data-act="note">לשמור הוראה</button></div>
+   ${S.injury.notes.slice().reverse().map(x=>`<div class="note"><b>${fmt(x.d)}</b>${esc(x.t)}</div>`).join('')}</div>
+  <div class="card"><h2>שאלות למומחה כף היד</h2><ol class="ql">${M.questions.map(q=>`<li>${q}</li>`).join('')}</ol></div>
+  <div class="card"><h2>מתי כל תנועה חוזרת</h2><table class="tbl"><tr><th>תנועה</th><th>חוזרת</th><th>קריטריון</th></tr>
+   ${M.moves.map(x=>`<tr><td><b>${x.m}</b><br><span class="hint">${x.w}</span></td><td>${x.back}</td><td>${x.crit}</td></tr>`).join('')}</table><p class="src">${M.movesSrc}</p></div>
+  <div class="card"><h2>הדרך חזרה למזרן</h2><div class="ladder">${M.ladder.map((x,i)=>`<div><i>${i}</i><span><b>${x.s}</b>${x.in} · הגנה: ${x.p}</span></div>`).join('')}</div><p class="src">${M.ladderSrc}</p></div>`;
+}
+
+function moreView(){
+  const w=S.weight, pr=w?[Math.round(w*M.nutrition.perKg[0]),Math.round(w*M.nutrition.perKg[1])]:null;
+  return `<div class="hero"><div class="phase-line">עוד</div></div>
+  <div class="card"><h2><svg class="svg-i"><use href="#i-protein"/></svg>חלבון היום</h2>
+   ${pr?`<div class="big-num">${pr[0]}–${pr[1]} ג׳</div><p>ב-${M.nutrition.meals} מנות של כ-${Math.round(pr[0]/M.nutrition.meals)}–${Math.round(pr[1]/M.nutrition.meals)} גרם.</p>`:'<p>כמה אתה שוקל? (ק״ג)</p>'}
+   <div class="row2"><input type="number" id="weight" inputmode="decimal" value="${w||''}" placeholder="ק״ג" style="max-width:120px"><button class="small-btn" data-act="weight">לשמור</button></div>
+   <p style="margin-top:8px">${M.nutrition.avoid}</p><p class="src">${M.nutrition.src}</p></div>
+  <div class="card"><h2>שמירה על כושר</h2><ul class="hl">${M.fitness.map(([h,t])=>`<li><span><b>${h}</b>${t}</span></li>`).join('')}</ul><p class="src">${M.fitnessSrc}</p></div>
+  <div class="card"><h2>שיטות משלימות</h2><ul class="hl">${M.holistic.map(([e,h,t])=>`<li><span class="e">${e}</span><span><b>${h}</b>${t}</span></li>`).join('')}</ul>
+   <p class="src">🟢 יש ראיות · 🟡 ראיות חלשות, בטוח לנסות · 🔴 אין ראיות או עלול להזיק עכשיו. ${M.holisticSrc}</p></div>
+  <div class="card"><h2>הגדרות</h2>
+   <label class="hint">תאריך הפגיעה</label><input type="date" id="idate" value="${S.injury.date}">
+   <div class="row2"><button class="small-btn" data-act="export">להוריד גיבוי של הנתונים</button></div>
+   <p class="hint" style="margin-top:8px">${esc(M.disclaimer)}</p>
+   ${hasServer()&&S.server.token?'<div class="row2"><button class="small-btn" data-act="logout">יציאה</button></div>':''}
+   <p class="hint">גרסה ${CONFIG.BUILD}</p></div>
+  <div class="card quiet"><h2>מקורות</h2><ol class="srcs">${Object.values(M.SOURCES).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+   <p class="src">המחקר המלא, עם כל המקורות ודרגות הראיות, נמצא בתיקיית המחקר של הפרויקט.</p></div>`;
+}
+
+function loginView(){return `<div class="flag"></div><div class="login"><h2>החלמה</h2>
+  <p class="hint">שם וקוד של 4 ספרות. בפעם הראשונה הקוד שתבחר נשמר.</p>
+  <label class="hint" style="display:block;margin-top:14px">שם</label><input type="text" id="lname" value="" placeholder="השם המלא שלך" autocomplete="name">
+  <label class="hint" style="display:block;margin-top:10px">קוד</label><input type="password" id="lcode" inputmode="numeric" maxlength="4" pattern="[0-9]*">
+  <button class="btn" id="lgo" style="width:100%;margin:16px 0">כניסה</button><p class="hint" id="lerr"></p></div>`;}
+function bindLogin(){$('#lgo').onclick=()=>{const name=$('#lname').value.trim(),code=$('#lcode').value.trim();
+  if(!/^\d{4}$/.test(code)){$('#lerr').textContent='הקוד הוא 4 ספרות.';return;}
+  $('#lgo').textContent='נכנס…';api('login',{name,code}).then(r=>{if(!r.ok){$('#lerr').textContent=r.err==='code'?'הקוד לא נכון.':'משהו נכשל. נסה שוב.';$('#lgo').textContent='כניסה';return;}
+   S.server={name,token:r.token};save();pullSync().then(render);render();}).catch(()=>{$('#lerr').textContent='אין חיבור לשרת. נסה שוב בעוד רגע.';$('#lgo').textContent='כניסה';});};}
+
+/* ============ interactions ============ */
+function bind(){
+  $$('[data-act]').forEach(b=>b.onclick=()=>ACT[b.dataset.act](b));
+  $$('[data-ex]').forEach(b=>b.onclick=()=>openEx(b.dataset.ex));
+  $$('[data-inc]').forEach(b=>b.onclick=e=>{e.stopPropagation();inc(b.dataset.inc,b);});
+  const p=$('#pain');if(p){p.oninput=()=>{$('#painOut').textContent=p.value;};p.onchange=()=>{day(TODAY).pain=+p.value;touch(TODAY);save();render();};}
+  $$('[data-cm]').forEach(b=>b.onclick=()=>{const d=day(TODAY),y=S.days[prevKey(TODAY)]||{},k=b.dataset.cm+'cm';
+    let v=d[k]??y[k]??7.0; v=Math.round((v+b.dataset.d*0.1)*10)/10; d[k]=v;
+    if(b.dataset.cm==='r'&&d.lcm==null&&y.lcm!=null)d.lcm=y.lcm; if(b.dataset.cm==='l'&&d.rcm==null&&y.rcm!=null)d.rcm=y.rcm;
+    touch(TODAY);save();render();});
+  $$('[data-fn]').forEach(b=>b.onclick=()=>{const d=day(TODAY),i=b.dataset.fn;d.fn[i]=((d.fn[i]||0)+1)%3;touch(TODAY);save();render();});
+  const jr=$('#jr');if(jr)jr.onchange=()=>{day(TODAY).journal=jr.value.trim();touch(TODAY);save();toast('נשמר.');};
+  const win=$('#win');if(win)win.onchange=()=>{day(TODAY).win=win.value.trim();touch(TODAY);save();toast('נשמר.');};
+  $$('#grade button').forEach(b=>b.onclick=()=>{S.injury.grade=b.dataset.g;save();render();});
+  const idt=$('#idate');if(idt)idt.onchange=()=>{if(idt.value){S.injury.date=idt.value;save();toast('תאריך הפגיעה עודכן.');}};
+}
+const ACT={
+  rf(){openSheet(`<div class="grab"></div><div class="ex-title" style="color:var(--stop)">חוזרים לרופא היום אם:</div>
+    <div class="rf">${M.redflags.map(([h,t])=>`<div><b>${h}:</b> ${t}</div>`).join('')}</div><p class="src" style="padding:0 16px">${M.redflagsSrc}</p>
+    <button class="btn" data-close>סגור</button>`);},
+  night(){S.night=!S.night;save();render();},
+  intro(){S.seenIntro=true;save();render();},
+  ip(){S.injury.ipApproved=!S.injury.ipApproved;if(S.injury.ipApproved)S.injury.notes.push({d:TODAY,t:'המטפל אישר כיפוף קצה האגודל (IP) בתוך הסד.'});save();render();},
+  note(){const t=$('#note').value.trim();if(!t)return;S.injury.notes.push({d:TODAY,t});save();render();toast('ההוראה נשמרה. היא גוברת על ברירת המחדל.');},
+  weight(){const v=parseFloat($('#weight').value);if(v>30&&v<200){S.weight=v;save();render();}},
+  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='recovery_backup_'+TODAY+'.json';a.click();},
+  logout(){S.server.token='';save();render();}
+};
+function inc(id,el){const e=M.exercises.find(x=>x.id===id),d=day(TODAY),n=d.done[id]||0;
+  if(n>=e.dose.times){toast('המינון של היום הושלם. עוד סטים לא מאיצים את הריפוי, ובשלב הזה הם עלולים להציק לרצועה.',{label:'בטל סט',fn:()=>{d.done[id]=n-1;touch(TODAY);save();render();}});return;}
+  d.done[id]=n+1;touch(TODAY);save();render();burst($(`[data-inc="${id}"]`)||el);
+  if(adherence(TODAY).done===adherence(TODAY).total&&n+1===e.dose.times)toast('זהו להיום. המינון הושלם, ויותר לא שווה יותר.');}
+
+let toastT;function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span style="flex:1">${msg}</span>`+(undo?`<button>${undo.label}</button>`:'');
+  if(undo)t.querySelector('button').onclick=()=>{undo.fn();t.classList.remove('on');};t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),undo?6000:2600);}
+
+function openSheet(html){$('#sheet').innerHTML=html;$('#bg').style.display='block';$('#sheet').classList.add('open');
+  $$('#sheet [data-close]').forEach(b=>b.onclick=closeSheet);}
+function closeSheet(){$('#sheet').classList.remove('open');$('#bg').style.display='none';stopAnim();}
+$('#bg').onclick=closeSheet;
+
+function openEx(id){const e=exList().find(x=>x.id===id),d=day(TODAY),n=d.done[id]||0;
+  openSheet(`<div class="grab"></div><div class="ex-title">${e.name}</div><p class="ex-sub">${e.doseTxt}</p>
+   ${e.anim==='glide'?`<div class="stage"><span class="schem">איור סכמטי</span><svg id="handSvg" viewBox="60 20 300 190" aria-label="אנימציה של היד"></svg>
+     <div class="posename" id="poseName">יד ישרה</div><div class="posebar" id="posebar"><i></i><i></i><i></i><i></i><i></i></div></div>
+     <div class="ctrl"><button class="go2" id="play">▶ מתחילים</button><button id="slow">איטי</button></div>
+     <div class="counter"><div><b id="rep">0</b><span>חזרות מתוך ${e.dose.reps}</span></div><div><b>3</b><span>שניות בכל תנוחה</span></div><div><b>${n}/${e.dose.times}</b><span>סטים היום</span></div></div>`
+   :`<div class="counter"><div><b>${e.dose.reps}</b><span>חזרות</span></div><div><b>${n}/${e.dose.times}</b><span>סטים היום</span></div></div>`}
+   <div class="three"><div><h3>איך</h3><p>${e.how}</p></div><div><h3>מה צריך להרגיש</h3><p>${e.feel}</p></div>
+    <div><h3>מתי עוצרים</h3><p>${e.stop}</p></div><div><h3>טעות נפוצה</h3><p>${e.mistake}</p></div></div>
+   <p class="src" style="padding:0 16px">${e.srcNote}</p>
+   ${e.locked?'<p class="lockt" style="margin:12px 16px">נעול: נפתח כשמסמנים בלשונית "הפציעה" שהמטפל אישר</p>':
+   `<div class="clear"><button id="okBtn">ברור, עשיתי סט</button><button id="noBtn">משהו לא ברור או כואב</button></div>`}`);
+  if(e.anim==='glide'){poseIdx=0;reps=0;drawHand(POSES[0]);$('#play').onclick=()=>{if(anim)stopAnim();else{$('#play').textContent='❚❚ עצירה';runAnim();}};
+    $('#slow').onclick=()=>{speed=speed===1?0.55:1;$('#slow').textContent=speed===1?'איטי':'רגיל';if(anim){stopAnim();$('#play').click();}};}
+  if(!e.locked){$('#okBtn').onclick=()=>{closeSheet();inc(id);};
+    $('#noBtn').onclick=()=>{closeSheet();screen='today';render();const j=$('#jr');if(j){j.value=(j.value?j.value+'\n':'')+`[${e.name}] לא ברור/כואב: `;j.focus();j.scrollIntoView({block:'center'});}};}
+}
+
+/* ============ hand animation (approved demo engine) ============ */
+const POSES=[{n:'יד ישרה',m:0,p:0,d:0},{n:'אגרוף וו',m:0,p:95,d:75},{n:'אגרוף מלא',m:85,p:100,d:70},{n:'שולחן',m:88,p:0,d:0},{n:'אגרוף ישר',m:85,p:100,d:0}];
+const rad=d=>d*Math.PI/180, add=(pt,len,deg)=>[pt[0]+len*Math.cos(rad(deg)),pt[1]+len*Math.sin(rad(deg))];
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+function seg(pts,ink,fill,w){const P=pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+  return `<polyline points="${P}" fill="none" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${P}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function chain(b,a,L){const p1=add(b,L[0],180-a.m),p2=add(p1,L[1],180-a.m-a.p),p3=add(p2,L[2],180-a.m-a.p-a.d);return[b,p1,p2,p3];}
+function arc(c,r,a0,a1,col){const s=add(c,r,a0),e=add(c,r,a1),sw=a1<a0?0:1;return `<path d="M${s[0].toFixed(1)},${s[1].toFixed(1)} A${r},${r} 0 0 ${sw} ${e[0].toFixed(1)},${e[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;}
+function drawHand(a){const svg=$('#handSvg');if(!svg)return;const ink=css('--ink'),skin=css('--skin'),skin2=css('--skin2'),blue=css('--blue'),soft=css('--ink2'),mcp=[150,104];let s='';
+  s+=seg(chain([mcp[0]+6,mcp[1]-7],a,[58,36,27]),ink,skin2,17);
+  s+=`<path d="M360,92 L262,90 Q250,88 240,86 L162,86 Q138,86 138,106 Q138,130 160,132 L238,134 Q252,140 266,140 L360,140 Z" fill="${skin}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const F=chain(mcp,a,[54,34,26]);s+=seg(F,ink,skin,18);[F[1],F[2]].forEach(p=>s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="${ink}" opacity=".3"/>`);
+  const cmc=[236,126],tm=add(cmc,40,165),tp=add(tm,28,172),tt=add(tp,22,180);s+=seg([cmc,tm,tp,tt],ink,skin,17);
+  s+=`<path d="M252,84 L206,84 Q196,104 200,118 L170,118 Q156,120 156,130 Q156,142 170,142 L210,142 L256,142 Z" fill="#5FB2F7" fill-opacity=".88" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M238,86 L240,140 M222,86 L224,140" stroke="#FFFDF8" stroke-width="3.5" opacity=".9"/>`;
+  if(a.m>6)s+=arc(mcp,24,180,180-a.m,blue); if(a.p>6)s+=arc(F[1],18,180-a.m,180-a.m-a.p,blue);
+  s+=`<path d="M262,58 L240,82" stroke="${soft}" stroke-width="1.6"/><text x="286" y="52" font-size="14" font-weight="700" fill="${soft}" font-family="Assistant" text-anchor="middle">הסד מחזיק את האגודל</text>`;
+  svg.innerHTML=s;}
+let anim=null,speed=1,poseIdx=0,reps=0;const lerp=(x,y,t)=>x+(y-x)*t;
+function setBar(i){$$('#posebar i').forEach((e,k)=>e.classList.toggle('on',k===i));const n=$('#poseName');if(n)n.textContent=POSES[i].n;}
+function runAnim(){const T=900/speed,H=3000/speed;let from=poseIdx,to=(poseIdx+1)%POSES.length,t0=performance.now();setBar(from);
+  function f(now){const el=now-t0;if(el<H){anim=requestAnimationFrame(f);return;}
+    const t=Math.min(1,(el-H)/T),e=reduce?1:(1-Math.cos(Math.PI*t))/2,A=POSES[from],B=POSES[to];
+    drawHand({m:lerp(A.m,B.m,e),p:lerp(A.p,B.p,e),d:lerp(A.d,B.d,e)});
+    if(t>=1){poseIdx=to;from=to;to=(to+1)%POSES.length;t0=now;setBar(from);if(from===0){reps++;const r=$('#rep');if(r)r.textContent=reps;}}
+    anim=requestAnimationFrame(f);}anim=requestAnimationFrame(f);}
+function stopAnim(){if(anim)cancelAnimationFrame(anim);anim=null;const p=$('#play');if(p)p.textContent='▶ מתחילים';}
+
+/* ============ road + charts (RTL: time runs right→left) ============ */
+const pos=d=>Math.log(1+Math.max(d,0))/Math.log(366);
+function drawRoad(){const r=$('#road'),n=dayNo(TODAY),p5=pos(5)*100,p42=pos(42)*100,pd=pos(n)*100;
+  r.innerHTML=`<div class="seg s1" style="width:${p5}%"><span style="right:0">דלקת</span></div><div class="seg s2" style="right:${p5}%;width:${p42-p5}%"><span style="left:4px">שגשוג</span></div><div class="seg s3" style="right:${p42}%;width:${100-p42}%"><span style="right:4px">שיפוץ</span></div><i class="gap" style="right:${p5}%"></i><i class="gap" style="right:${p42}%"></i><div class="you" style="right:${pd}%"><span class="pin">אתה כאן · יום ${n}</span><span class="stem"></span><span class="dot"></span></div>`;
+  $('#ticks').innerHTML=[[0,'פגיעה'],[5,'יום 5'],[42,'6 שב׳'],[90,'3 חו׳']].map(([d,t])=>`<i style="right:${pos(d)*100}%">${t}</i>`).join('')+'<i style="left:0;transform:none">שנה</i>';
+  $('#ticks i').style.transform='none';}
+function lineChart(el,pts,yMin,yMax,ticks,unit){
+  if(pts.length<2){el.innerHTML=`<p class="empty">${pts.length?'יש מדידה אחת. מחר יהיה קו.':'עוד אין מדידות. מתחילים במסך "היום".'}</p>`;return;}
+  const W=340,H=170,L=30,R=12,T=16,B=26,N=pts.length,x=i=>W-L-(N===1?0:i*(W-L-R)/(N-1)),y=v=>T+(yMax-v)*(H-T-B)/(yMax-yMin);
+  const grid=css('--line2'),soft=css('--soft'),blue=css('--blue'),card=css('--card'),ink=css('--ink');
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  ticks.forEach(v=>s+=`<line x1="${R}" x2="${W-L}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}"/><text x="${W-L+6}" y="${y(v)+4}" font-size="11" fill="${soft}" font-family="Assistant">${v}</text>`);
+  s+=`<polyline points="${pts.map((p,i)=>`${x(i)},${y(p.v)}`).join(' ')}" fill="none" stroke="${blue}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const every=Math.ceil(N/7);
+  pts.forEach((p,i)=>{s+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="${i===N-1?5:3.5}" fill="${blue}" stroke="${card}" stroke-width="2"/>`;
+    if(i%every===0||i===N-1)s+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="${soft}" text-anchor="middle" font-family="Assistant">${fmt(p.k)}</text>`;
+    s+=`<rect class="hit" data-i="${i}" x="${x(i)-14}" y="${T}" width="28" height="${H-T-B}" fill="transparent"/>`;});
+  const l=pts[N-1];s+=`<text x="${x(N-1)+8}" y="${y(l.v)-10}" font-size="12" font-weight="700" fill="${ink}" font-family="Assistant">${l.v}</text></svg>`;
+  el.innerHTML=s+'<div class="tip"></div>';const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+  svg.querySelectorAll('.hit').forEach(h=>{const show=()=>{const i=+h.dataset.i,k=svg.getBoundingClientRect().width/W;tip.textContent=`${fmt(pts[i].k)} · יום ${dayNo(pts[i].k)} · ${pts[i].v}${unit}`;tip.style.left=x(i)*k+'px';tip.style.top=y(pts[i].v)*k+'px';tip.style.opacity=1;};
+    h.onmouseenter=show;h.onclick=show;h.onmouseleave=()=>tip.style.opacity=0;});}
+function drawCharts(){const keys=Object.keys(S.days).sort();
+  lineChart($('#chPain'),keys.filter(k=>S.days[k].pain!=null).map(k=>({k,v:S.days[k].pain})),0,10,[0,5,10],'');
+  const sw=keys.filter(k=>S.days[k].rcm!=null&&S.days[k].lcm!=null).map(k=>({k,v:Math.round((S.days[k].rcm-S.days[k].lcm)*10)/10}));
+  const mx=Math.max(1,...sw.map(p=>Math.ceil(p.v)));lineChart($('#chSw'),sw,0,mx,[0,mx/2,mx].map(v=>Math.round(v*10)/10),' ס״מ');}
+
+/* ============ nav + confirmation burst ============ */
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');screen=b.dataset.s;render();scrollTo(0,0);});
+function burst(el){if(reduce||!el)return;const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#5FB2F7','#15140F','#C39A5A'];
+  let ps=Array.from({length:18},()=>({x:cx,y:cy,vx:(Math.random()-.5)*7,vy:-Math.random()*6-2,c:cols[Math.random()*3|0],l:40}));
+  (function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,5,5);});ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();}
+
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+render();pullSync();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSync();});
+</script>
+</body>
+</html>
