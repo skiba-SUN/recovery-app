@@ -234,6 +234,18 @@ textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ink)}
 .sync{font-size:12.5px;color:var(--soft);text-align:center;padding:4px}
 .donecard{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .stack{display:grid;gap:10px}
+.exnav{display:flex;align-items:center;gap:8px;padding:0 16px 4px}
+.exnav button{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);font-size:20px;font-weight:800;background:var(--card);flex:none}
+.exdots{flex:1;display:flex;justify-content:center;gap:8px}
+.exdots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--card)}
+.exdots i.ok{background:var(--ink)}
+.exdots i.cur{outline:3px solid var(--sky);outline-offset:2px}
+.exdots i.lk{opacity:.35}
+.aftercard{margin:14px 16px 0;padding:14px;border-radius:18px;border:2px solid var(--ink);background:var(--card);display:grid;gap:10px}
+.nextbtn{width:100%;margin:0}
+.nextbtn .arr{font-size:24px;display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+
 </style>
 </head>
 <body>
@@ -308,19 +320,19 @@ window.MODULE = {
       stop: 'כאב חד באגודל, נימול, או שהאצבעות מחווירות בתוך הסד.',
       mistake: 'למשוך את האגודל לתוך האגרוף. הוא נשאר בחוץ, בסד.',
       src: [19], srcNote: 'תנועת אצבעות 2–5 מהיום הראשון: עלון Royal Berkshire (C, נגזר מ-UCL). חמש התנוחות והמינון: מקובל בשטח (D), עד שהמטפל קובע.' },
-    { id: 'wrist', icon: 'elevate', name: 'שורש כף יד ומרפק', short: 'שורש כף יד ומרפק', dose: { times: 3, reps: 10 }, doseTxt: 'כיפוף ויישור · 10 × שלוש פעמים ביום', anim: null,
+    { id: 'wrist', icon: 'elevate', name: 'שורש כף יד ומרפק', short: 'שורש כף יד ומרפק', dose: { times: 3, reps: 10 }, doseTxt: 'כיפוף ויישור · 10 × שלוש פעמים ביום', anim: 'wrist',
       how: 'האמה על השולחן, כף היד באוויר. מכופפים ומיישרים את שורש כף היד לאט, ואז מכופפים ומיישרים את המרפק עד הסוף.',
       feel: 'תנועה חופשית. הסד נשאר עליך.',
       stop: 'כאב באגודל בזמן התנועה. סימן שהסד זז או שהתנועה גדולה מדי.',
       mistake: 'לסובב את האמה בכוח. כאן רק מעלה־מטה.',
       src: [19], srcNote: 'תנועת שורש כף היד והמרפק מהיום הראשון: Royal Berkshire (C, נגזר מ-UCL). המינון: D.' },
-    { id: 'left', icon: 'left', name: 'יד שמאל: אחיזה וצביטה', short: 'יד שמאל', dose: { times: 1, reps: 30 }, doseTxt: 'פעם ביום · 3 × 10 לחיצות ו-3 × 10 צביטות', anim: null,
+    { id: 'left', icon: 'left', name: 'יד שמאל: אחיזה וצביטה', short: 'יד שמאל', dose: { times: 1, reps: 30 }, doseTxt: 'פעם ביום · 3 × 10 לחיצות ו-3 × 10 צביטות', anim: 'left',
       how: 'לוחצים כדור או מגבת מגולגלת ביד שמאל, 3 שניות כל לחיצה. אחר כך צובטים בין האגודל לאצבע. אפשר לדמיין שהתנועה קורית בימין.',
       feel: 'עייפות בשרירי האמה השמאלית.',
       stop: 'אם אתה מוצא את עצמך מכווץ גם את ימין. משחררים ומאטים.',
       mistake: 'לעשות פי שלוש ביום. האפקט בא מעקביות, לא מכמות.',
       src: [8, 15, 20], srcNote: 'אימון של יד אחת מחזק גם את השנייה: מטה־אנליזה Manca 2017 (A), ובזמן קיבוע Farthing 2009 (B). מינון: D. הדמיון: לא מבוסס (D).' },
-    { id: 'ip', icon: 'lock', name: 'כיפוף קצה האגודל (IP)', dose: { times: 3, reps: 10 }, doseTxt: 'בתוך הסד, בלי להזיז את בסיס האגודל', anim: null, gate: 'therapist',
+    { id: 'ip', icon: 'lock', name: 'כיפוף קצה האגודל (IP)', dose: { times: 3, reps: 10 }, doseTxt: 'בתוך הסד, בלי להזיז את בסיס האגודל', anim: 'ip', gate: 'therapist',
       how: 'מחזיקים את בסיס האגודל ביד השנייה (או שהסד מחזיק), ומכופפים ומיישרים רק את הפרק העליון.',
       feel: 'תנועה רק בקצה. בסיס האגודל לא זז.', stop: 'כל כאב בבסיס האגודל.', mistake: 'לתת לבסיס להשתתף.',
       src: [19], srcNote: 'עיקרון: Royal Berkshire (C, נגזר מ-UCL). הטכניקה: D. נפתח רק כשמטפל אישר.' }
@@ -432,7 +444,7 @@ window.MODULE = {
 };
 </script>
 <script>
-const CONFIG={SERVER:"/*SERVER_URL*/",BUILD:'20261201-1621',TRIP_END:'2026-12-07'};
+const CONFIG={SERVER:"/*SERVER_URL*/",BUILD:'20261202-0150',TRIP_END:'2026-12-07'};
 const M=window.MODULE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -650,48 +662,115 @@ function openSheet(html){$('#sheet').innerHTML=html;$('#bg').style.display='bloc
 function closeSheet(){$('#sheet').classList.remove('open');$('#bg').style.display='none';stopAnim();}
 $('#bg').onclick=closeSheet;
 
-function openEx(id){const e=exList().find(x=>x.id===id),d=day(TODAY),n=d.done[id]||0;
-  openSheet(`<div class="grab"></div><div class="ex-title">${e.name}</div><p class="ex-sub">${e.doseTxt}</p>
-   ${e.anim==='glide'?`<div class="stage"><span class="schem">איור סכמטי</span><svg id="handSvg" viewBox="60 20 300 190" aria-label="אנימציה של היד"></svg>
-     <div class="posename" id="poseName">יד ישרה</div><div class="posebar" id="posebar"><i></i><i></i><i></i><i></i><i></i></div></div>
-     <div class="ctrl"><button class="go2" id="play">▶ מתחילים</button><button id="slow">איטי</button></div>
-     <div class="counter"><div><b id="rep">0</b><span>חזרות מתוך ${e.dose.reps}</span></div><div><b>3</b><span>שניות בכל תנוחה</span></div><div><b>${n}/${e.dose.times}</b><span>סטים היום</span></div></div>`
-   :`<div class="counter"><div><b>${e.dose.reps}</b><span>חזרות</span></div><div><b>${n}/${e.dose.times}</b><span>סטים היום</span></div></div>`}
+function exOrder(){return exList().filter(e=>!e.locked);}
+function nextAfter(id){const L=exOrder(),d=day(TODAY),i=L.findIndex(e=>e.id===id);
+  for(let k=1;k<=L.length;k++){const e=L[(i+k)%L.length];if((d.done[e.id]||0)<e.dose.times)return e;}return null;}
+function dots(id){const L=exList(),d=day(TODAY);return `<div class="exdots">${L.map(e=>`<i class="${e.id===id?'cur':''} ${(d.done[e.id]||0)>=e.dose.times?'ok':''} ${e.locked?'lk':''}" title="${e.short||e.name}"></i>`).join('')}</div>`;}
+function openEx(id){const L=exList(),e=L.find(x=>x.id===id),d=day(TODAY),n=d.done[id]||0,A=ANIMS[id],i=L.indexOf(e);
+  const prev=L[(i-1+L.length)%L.length],next=L[(i+1)%L.length];
+  openSheet(`<div class="grab"></div>
+   <div class="exnav"><button data-go="${next.id}" aria-label="התרגיל הבא">→</button>${dots(id)}<button data-go="${prev.id}" aria-label="התרגיל הקודם">←</button></div>
+   <div class="ex-title">${e.name}</div><p class="ex-sub">${e.doseTxt}</p>
+   ${A?`<div class="stage"><span class="schem">איור סכמטי</span><svg id="animSvg" viewBox="${A.view}" aria-label="אנימציה של התרגיל"></svg>
+     <div class="posename" id="poseName">${A.poses[0].n}</div><div class="posebar" id="posebar">${A.poses.map(()=>'<i></i>').join('')}</div></div>
+     <div class="ctrl"><button class="go2" id="play">▶ מתחילים</button><button id="slow">איטי</button></div>`:''}
+   <div class="counter"><div><b id="rep">0</b><span>חזרות מתוך ${e.dose.reps}</span></div>${A?`<div><b>${Math.round(A.hold/1000)}</b><span>שניות בכל תנוחה</span></div>`:''}<div><b>${n}/${e.dose.times}</b><span>סטים היום</span></div></div>
    <div class="three"><div><h3>איך</h3><p>${e.how}</p></div><div><h3>מה צריך להרגיש</h3><p>${e.feel}</p></div>
     <div><h3>מתי עוצרים</h3><p>${e.stop}</p></div><div><h3>טעות נפוצה</h3><p>${e.mistake}</p></div></div>
    <p class="src" style="padding:0 16px">${e.srcNote}</p>
-   ${e.locked?'<p class="lockt" style="margin:12px 16px">נעול: נפתח כשמסמנים בלשונית "הפציעה" שהמטפל אישר</p>':
-   `<div class="clear"><button id="okBtn">ברור, עשיתי סט</button><button id="noBtn">משהו לא ברור או כואב</button></div>`}`);
-  if(e.anim==='glide'){poseIdx=0;reps=0;drawHand(POSES[0]);$('#play').onclick=()=>{if(anim)stopAnim();else{$('#play').textContent='❚❚ עצירה';runAnim();}};
+   ${e.locked?'<p class="lockt" style="margin:12px 16px">נעול: נפתח כשמסמנים בלשונית "הפציעה" שהמטפל אישר. אפשר לצפות באנימציה.</p>':
+   `<div class="clear"><button id="okBtn">ברור, עשיתי סט</button><button id="noBtn">משהו לא ברור או כואב</button></div>`}
+   <div id="after"></div>`);
+  $$('#sheet [data-go]').forEach(b=>b.onclick=()=>{stopAnim();openEx(b.dataset.go);$('#sheet').scrollTop=0;});
+  if(A){cur=A;poseIdx=0;reps=0;A.draw(A.poses[0]);setBar(0);
+    $('#play').onclick=()=>{if(anim)stopAnim();else{$('#play').textContent='❚❚ עצירה';runAnim();}};
     $('#slow').onclick=()=>{speed=speed===1?0.55:1;$('#slow').textContent=speed===1?'איטי':'רגיל';if(anim){stopAnim();$('#play').click();}};}
-  if(!e.locked){$('#okBtn').onclick=()=>{closeSheet();inc(id);};
+  if(!e.locked){
+    $('#okBtn').onclick=()=>{stopAnim();const full=(day(TODAY).done[id]||0)>=e.dose.times;inc(id,$('#okBtn'));if(full)return;
+      const nx=nextAfter(id),dd=day(TODAY),left=exOrder().filter(x=>(dd.done[x.id]||0)<x.dose.times).length;
+      $('#okBtn').closest('.clear').style.display='none';
+      $('#after').innerHTML=`<div class="aftercard"><div class="donecard"><svg class="svg-i"><use href="#i-check"/></svg>סט נרשם. ${dd.done[id]}/${e.dose.times} היום.</div>${dots(id)}
+        ${nx?`<button class="btn nextbtn" data-go="${nx.id}">לתרגיל הבא: ${nx.short||nx.name} <span class="arr">←</span></button><p class="hint" style="text-align:center">נשארו ${left} תרגילים שלא הושלמו היום</p>`
+           :`<button class="btn nextbtn" data-close>סיימת את המינון של היום ✓</button><p class="hint" style="text-align:center">מה שנשאר: מנוחה, הרמה ושינה.</p>`}</div>`;
+      $$('#after [data-go]').forEach(b=>b.onclick=()=>{openEx(b.dataset.go);$('#sheet').scrollTop=0;});
+      $$('#after [data-close]').forEach(b=>b.onclick=closeSheet);
+      $('#after').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});};
     $('#noBtn').onclick=()=>{closeSheet();screen='today';render();const j=$('#jr');if(j){j.value=(j.value?j.value+'\n':'')+`[${e.name}] לא ברור/כואב: `;j.focus();j.scrollIntoView({block:'center'});}};}
 }
 
-/* ============ hand animation (approved demo engine) ============ */
-const POSES=[{n:'יד ישרה',m:0,p:0,d:0},{n:'אגרוף וו',m:0,p:95,d:75},{n:'אגרוף מלא',m:85,p:100,d:70},{n:'שולחן',m:88,p:0,d:0},{n:'אגרוף ישר',m:85,p:100,d:0}];
+/* ============ animation engine (approved demo engine, generalized) ============ */
 const rad=d=>d*Math.PI/180, add=(pt,len,deg)=>[pt[0]+len*Math.cos(rad(deg)),pt[1]+len*Math.sin(rad(deg))];
 const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
-function seg(pts,ink,fill,w){const P=pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+const P2=p=>p.map(v=>v.toFixed(1)).join(',');
+function seg(pts,ink,fill,w){const P=pts.map(P2).join(' ');
   return `<polyline points="${P}" fill="none" stroke="${ink}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${P}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
-function chain(b,a,L){const p1=add(b,L[0],180-a.m),p2=add(p1,L[1],180-a.m-a.p),p3=add(p2,L[2],180-a.m-a.p-a.d);return[b,p1,p2,p3];}
-function arc(c,r,a0,a1,col){const s=add(c,r,a0),e=add(c,r,a1),sw=a1<a0?0:1;return `<path d="M${s[0].toFixed(1)},${s[1].toFixed(1)} A${r},${r} 0 0 ${sw} ${e[0].toFixed(1)},${e[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;}
-function drawHand(a){const svg=$('#handSvg');if(!svg)return;const ink=css('--ink'),skin=css('--skin'),skin2=css('--skin2'),blue=css('--blue'),soft=css('--ink2'),mcp=[150,104];let s='';
+function chain(b,a,L,base=180){const p1=add(b,L[0],base-a.m),p2=add(p1,L[1],base-a.m-a.p),p3=add(p2,L[2],base-a.m-a.p-a.d);return[b,p1,p2,p3];}
+function arc(c,r,a0,a1,col){const s=add(c,r,a0),e=add(c,r,a1),sw=a1<a0?0:1;return `<path d="M${P2(s)} A${r},${r} 0 0 ${sw} ${P2(e)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;}
+const SPLINT='#5FB2F7';
+function label(x,y,t){return `<text x="${x}" y="${y}" font-size="14" font-weight="700" fill="${css('--ink2')}" font-family="Assistant" text-anchor="middle">${t}</text>`;}
+const put=s=>{const g=$('#animSvg');if(g)g.innerHTML=s;};
+
+// 1 · tendon glides, right hand in thumb spica (lateral view)
+function drawGlide(a){const ink=css('--ink'),skin=css('--skin'),skin2=css('--skin2'),blue=css('--blue'),soft=css('--ink2'),mcp=[150,104];let s='';
   s+=seg(chain([mcp[0]+6,mcp[1]-7],a,[58,36,27]),ink,skin2,17);
   s+=`<path d="M360,92 L262,90 Q250,88 240,86 L162,86 Q138,86 138,106 Q138,130 160,132 L238,134 Q252,140 266,140 L360,140 Z" fill="${skin}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
   const F=chain(mcp,a,[54,34,26]);s+=seg(F,ink,skin,18);[F[1],F[2]].forEach(p=>s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="${ink}" opacity=".3"/>`);
   const cmc=[236,126],tm=add(cmc,40,165),tp=add(tm,28,172),tt=add(tp,22,180);s+=seg([cmc,tm,tp,tt],ink,skin,17);
-  s+=`<path d="M252,84 L206,84 Q196,104 200,118 L170,118 Q156,120 156,130 Q156,142 170,142 L210,142 L256,142 Z" fill="#5FB2F7" fill-opacity=".88" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M238,86 L240,140 M222,86 L224,140" stroke="#FFFDF8" stroke-width="3.5" opacity=".9"/>`;
+  s+=`<path d="M252,84 L206,84 Q196,104 200,118 L170,118 Q156,120 156,130 Q156,142 170,142 L210,142 L256,142 Z" fill="${SPLINT}" fill-opacity=".88" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M238,86 L240,140 M222,86 L224,140" stroke="#FFFDF8" stroke-width="3.5" opacity=".9"/>`;
   if(a.m>6)s+=arc(mcp,24,180,180-a.m,blue); if(a.p>6)s+=arc(F[1],18,180-a.m,180-a.m-a.p,blue);
-  s+=`<path d="M262,58 L240,82" stroke="${soft}" stroke-width="1.6"/><text x="286" y="52" font-size="14" font-weight="700" fill="${soft}" font-family="Assistant" text-anchor="middle">הסד מחזיק את האגודל</text>`;
-  svg.innerHTML=s;}
-let anim=null,speed=1,poseIdx=0,reps=0;const lerp=(x,y,t)=>x+(y-x)*t;
-function setBar(i){$$('#posebar i').forEach((e,k)=>e.classList.toggle('on',k===i));const n=$('#poseName');if(n)n.textContent=POSES[i].n;}
-function runAnim(){const T=900/speed,H=3000/speed;let from=poseIdx,to=(poseIdx+1)%POSES.length,t0=performance.now();setBar(from);
+  s+=`<path d="M262,58 L240,82" stroke="${soft}" stroke-width="1.6"/>`+label(286,52,'הסד מחזיק את האגודל');put(s);}
+
+// 2 · wrist flex/ext then elbow flex/ext, forearm on a table (side view), hand in splint
+function drawWrist(a){const ink=css('--ink'),skin=css('--skin'),blue=css('--blue'),soft=css('--soft');let s='';
+  const elbow=[290,170],fa=180+a.e;                       // forearm angle (180 = lying left on table)
+  const wrist=add(elbow,120,fa),hand=add(wrist,52,fa+a.w),tip=add(hand,40,fa+a.w);
+  const shoulder=[318,52];
+  s+=`<line x1="186" y1="184" x2="352" y2="184" stroke="${soft}" stroke-width="2.4"/><line x1="186" y1="184" x2="186" y2="220" stroke="${soft}" stroke-width="2.4"/><path d="M200,184 L220,204 M240,184 L260,204 M280,184 L300,204 M320,184 L340,204" stroke="${soft}" stroke-width="1.2" opacity=".6"/>${label(110,214,'היד מעבר לקצה השולחן')}`;
+  s+=seg([shoulder,elbow],ink,skin,26);
+  s+=seg([elbow,wrist],ink,skin,22);
+  s+=seg([wrist,hand,tip],ink,skin,20);
+  // splint band on the hand (thumb side)
+  const s1=add(wrist,6,fa+a.w),s2=add(wrist,40,fa+a.w);s+=`<line x1="${s1[0]}" y1="${s1[1]}" x2="${s2[0]}" y2="${s2[1]}" stroke="${ink}" stroke-width="22" stroke-linecap="round"/><line x1="${s1[0]}" y1="${s1[1]}" x2="${s2[0]}" y2="${s2[1]}" stroke="${SPLINT}" stroke-width="18" stroke-linecap="round"/>`;
+  if(Math.abs(a.w)>6)s+=arc(wrist,30,fa,fa+a.w,blue);
+  if(a.e>6)s+=arc(elbow,34,180,180+a.e,blue);
+  s+=`<circle cx="${wrist[0]}" cy="${wrist[1]}" r="3" fill="${ink}" opacity=".35"/><circle cx="${elbow[0]}" cy="${elbow[1]}" r="3.5" fill="${ink}" opacity=".35"/>`;
+  put(s);}
+
+// 3 · left hand: squeeze a ball, then pinch (lateral view, mirrored = left hand, thumb free)
+function drawLeft(a){const ink=css('--ink'),skin=css('--skin'),skin2=css('--skin2'),blue=css('--blue'),mcp=[150,104];let s='<g transform="translate(400 0) scale(-1 1)">';
+  if(a.ball)s+=`<circle cx="118" cy="138" r="${22-a.sq*6}" fill="${SPLINT}" fill-opacity=".7" stroke="${ink}" stroke-width="2.4"/>`;
+  s+=seg(chain([mcp[0]+6,mcp[1]-7],a,[58,36,27]),ink,skin2,17);
+  s+=`<path d="M360,92 L262,90 Q250,88 240,86 L162,86 Q138,86 138,106 Q138,130 160,132 L238,134 Q252,140 266,140 L360,140 Z" fill="${skin}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const F=chain(mcp,a,[54,34,26]);s+=seg(F,ink,skin,18);
+  const cmc=[236,126],tm=add(cmc,40,165-a.t),tp=add(tm,28,172-a.t*1.2),tt=add(tp,22,180-a.t*1.4);s+=seg([cmc,tm,tp,tt],ink,skin,17);
+  if(a.t>4)s+=arc(tm,20,165-a.t,165,blue);
+  s+='</g>';put(s);}
+
+// 4 · thumb tip (IP) flexion inside the splint, close-up
+function drawIP(a){const ink=css('--ink'),skin=css('--skin'),blue=css('--blue'),soft=css('--ink2');let s='';
+  const base=[320,120],mcp=add(base,110,180),ip=add(mcp,62,180),tip=add(ip,46,180+a.f);
+  s+=seg([base,mcp,ip],ink,skin,40);s+=seg([ip,tip],ink,skin,36);
+  s+=`<path d="M${tip[0]-4},${tip[1]-14} q-6,8 0,16" fill="none" stroke="${ink}" stroke-width="1.6" opacity=".5"/>`;
+  // splint over metacarpal + proximal phalanx, IP free
+  const e1=add(ip,14,0);s+=`<rect x="${e1[0]}" y="92" width="${340-e1[0]}" height="56" rx="18" fill="${SPLINT}" fill-opacity=".85" stroke="${ink}" stroke-width="2.6"/><path d="M${e1[0]+60},94 L${e1[0]+60},146 M${e1[0]+110},94 L${e1[0]+110},146" stroke="#FFFDF8" stroke-width="4" opacity=".9"/>`;
+  if(a.f>6)s+=arc(ip,30,180,180+a.f,blue);
+  s+=`<circle cx="${ip[0]}" cy="${ip[1]}" r="3.5" fill="${ink}" opacity=".4"/>`+label(250,72,'בסיס האגודל לא זז')+label(ip[0],206,'רק הפרק העליון');
+  put(s);}
+
+const ANIMS={
+  glide:{view:'60 20 300 190',hold:3000,draw:drawGlide,poses:[{n:'יד ישרה',m:0,p:0,d:0},{n:'אגרוף וו',m:0,p:95,d:75},{n:'אגרוף מלא',m:85,p:100,d:70},{n:'שולחן',m:88,p:0,d:0},{n:'אגרוף ישר',m:85,p:100,d:0}]},
+  wrist:{view:'0 20 360 200',hold:1500,draw:drawWrist,poses:[{n:'שורש ישר',w:0,e:0},{n:'כף היד למעלה',w:50,e:0},{n:'כף היד למטה',w:-45,e:0},{n:'שורש ישר',w:0,e:0},{n:'מכופפים מרפק',w:0,e:115},{n:'מיישרים מרפק',w:0,e:0}]},
+  left:{view:'40 20 300 190',hold:3000,draw:drawLeft,poses:[{n:'יד פתוחה, כדור',m:0,p:0,d:0,t:0,sq:0,ball:1},{n:'לוחצים 3 שניות',m:70,p:85,d:50,t:22,sq:1,ball:1},{n:'משחררים',m:0,p:0,d:0,t:0,sq:0,ball:1},{n:'צביטה: אגודל לאצבע',m:40,p:55,d:25,t:34,sq:0,ball:0},{n:'משחררים',m:0,p:0,d:0,t:0,sq:0,ball:0}]},
+  ip:{view:'20 30 330 190',hold:2000,draw:drawIP,poses:[{n:'קצה ישר',f:0},{n:'מכופפים את הקצה',f:65},{n:'מיישרים',f:0}]}
+};
+let anim=null,speed=1,poseIdx=0,reps=0,cur=null;const lerp=(x,y,t)=>x+(y-x)*t;
+function setBar(i){$$('#posebar i').forEach((e,k)=>e.classList.toggle('on',k===i));const n=$('#poseName');if(n&&cur)n.textContent=cur.poses[i].n;}
+function mix(A,B,e){const o={};for(const k in A)o[k]=typeof A[k]==='number'?lerp(A[k],B[k],e):A[k];if(e>.5)for(const k in B)if(typeof B[k]!=='number')o[k]=B[k];return o;}
+function runAnim(){const A0=cur,T=900/speed,H=A0.hold/speed,N=A0.poses.length;let from=poseIdx,to=(poseIdx+1)%N,t0=performance.now();setBar(from);
   function f(now){const el=now-t0;if(el<H){anim=requestAnimationFrame(f);return;}
-    const t=Math.min(1,(el-H)/T),e=reduce?1:(1-Math.cos(Math.PI*t))/2,A=POSES[from],B=POSES[to];
-    drawHand({m:lerp(A.m,B.m,e),p:lerp(A.p,B.p,e),d:lerp(A.d,B.d,e)});
-    if(t>=1){poseIdx=to;from=to;to=(to+1)%POSES.length;t0=now;setBar(from);if(from===0){reps++;const r=$('#rep');if(r)r.textContent=reps;}}
+    const t=Math.min(1,(el-H)/T),e=reduce?1:(1-Math.cos(Math.PI*t))/2;
+    A0.draw(mix(A0.poses[from],A0.poses[to],e));
+    if(t>=1){poseIdx=to;from=to;to=(to+1)%N;t0=now;setBar(from);if(from===0){reps++;const r=$('#rep');if(r)r.textContent=reps;}}
     anim=requestAnimationFrame(f);}anim=requestAnimationFrame(f);}
 function stopAnim(){if(anim)cancelAnimationFrame(anim);anim=null;const p=$('#play');if(p)p.textContent='▶ מתחילים';}
 
