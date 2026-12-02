@@ -249,6 +249,20 @@ nav button[aria-current="page"] .svg-i{color:#15140F}
 .fold{padding:0}.fold>.acc{border-top:0}.fold>.acc>button{padding:14px 16px}.fold>.acc>button h2{margin:0}
 .msheet{padding:0 18px}
 .lsec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 16px 4px}.lsec button{min-height:46px;border:1.5px solid var(--ink);border-radius:12px;background:var(--card);font-weight:800;font-size:15px}.lsec button.on{background:var(--ink);color:var(--paper)}
+/* what's next (2.12.2026) */
+.waitline{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 32px);margin:10px 16px 0;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--amber);background:var(--card);text-align:start;font-size:15px}
+.waitline small{color:var(--soft);font-size:13px}
+.waitbox{background:var(--tint);border-radius:14px;padding:12px;margin:8px 0 12px}.waitbox p{font-size:15.5px;margin-top:4px}
+.plan{position:relative;margin:4px 0 8px}
+.pstep{position:relative;padding-inline-start:22px}
+.pstep>i{position:absolute;inset-inline-start:4px;top:18px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card)}
+.pstep:not(:last-child)::after{content:'';position:absolute;inset-inline-start:9px;top:32px;bottom:-14px;width:2px;background:var(--line)}
+.pstep.past>i{background:var(--go);border-color:var(--go)}.pstep.cur>i{background:var(--amber);border-color:var(--ink);box-shadow:0 0 0 4px rgba(232,154,46,.25)}
+.pstep .acc{border-top:0}.pstep .acc>button{padding:10px 4px}.pstep .acc>button span{display:flex;flex-direction:column}.pstep .acc>button small{font-weight:600;color:var(--soft);font-size:13px}
+.pstep.cur .acc>button small{color:var(--warn);font-weight:800}.pstep.past{opacity:.6}
+.pstep .acc .body{padding:0 4px 12px}.ptitle{font-weight:800;color:var(--ink);margin-top:8px;font-size:15px}
+.gates{list-style:none;padding:0!important;display:grid;gap:6px}.gk{display:inline-block;font-weight:800;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-inline-end:4px;background:var(--paper)}
+.nextcard>.acc{border-top:1px solid var(--line2);margin:0 -16px -16px}
 
 /* ---- app additions ---- */
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 14px;font-size:15.5px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:center}
@@ -399,7 +413,7 @@ window.MODULE = {
     { to: 21, t: 'הגוף טווה חוטי [[קולגן]] חדשים. הם עוד דקים ומבולגנים. כל לחץ שדוחף את האגודל לכיוון כף היד מותח אותם עכשיו, לפני שהתחזקו.', src: [17, 1] },
     { to: 42, t: 'יש כבר רקמה, אבל היא חלשה יותר מהמקורית. היא נראית בסדר ומרגישה בסדר, וזה בדיוק השלב שבו אנשים חוזרים מוקדם מדי.', src: [17] },
     { to: 90, t: 'חוטי ה[[קולגן]] מתחילים להסתדר בשורה, לפי הכוח שעובר בהם. עומס מדורג מלמד אותם נכון. מכה פתאומית מהצד מלמדת אותם לא נכון.', src: [17] },
-    { to: 9999, t: 'שיפוץ ארוך: חודשים. הרקמה לא תמיד חוזרת להיות כמו חדשה, ולכן ה[[טייפ]] בקלינץ׳ ובספארינג הוא חלק מהתוכנית, לא חולשה.', src: [17] }
+    { to: 9999, t: 'החיזוק נמשך חודשים. הרקמה לא תמיד חוזרת להיות כמו חדשה, ולכן ה[[טייפ]] בקלינץ׳ ובספארינג הוא חלק מהתוכנית, לא חולשה.', src: [17] }
   ],
 
   // exercises; dose = per day. gate: null = open · 'therapist' = locked until therapist approves
@@ -645,6 +659,40 @@ window.MODULE = {
       worseT: 'לא עכשיו', worse: ['<b>חום ועיסוי ישירות על הרצועה</b> בשבועות הראשונים: מגבירים נפיחות (D).', '<b>אולטרסאונד טיפולי:</b> לא נמצאה תועלת בנקע (Cochrane 2011).'],
       src: ['Smith 2018 (שינה) · Jafari 2020 (נשימה) · Bleakley 2004 ו-Dubois 2020 (קרח) · Miake-Lye 2019 (עיסוי) · Cochrane 2011 (אולטרסאונד).'] }
   ],
+  // ---- "what's next" plan (2.12.2026). Steps of the recovery; gate kinds: time (biology), doctor, criteria (you).
+  // Source: research/01_thumb_RCL.md §2 (treatment), §3 matrix, §4 immobilization, §5 exercise protocol.
+  gateKinds: { time: ['⏳', 'זמן', 'ביולוגיה. אי אפשר להאיץ, רק לא להפריע'], doctor: ['🩺', 'רופא', 'בדיקה או אישור'], criteria: ['✅', 'תנאים', 'כאב, טווח תנועה וכוח. כאן אתה משפיע'] },
+  planWhy: 'עוד לא יודעים אם זו מתיחה, קרע חלקי או קרע מלא. לכן התוכנית בנויה כאילו זה החמור מבין השלושה: מקדם ביטחון גבוה. כשתזין את הדרגה מה-MRI, הזמנים והתרגילים יותאמו לפציעה שלך.',
+  planMoves: 'כמות התרגילים לא מעבירה שלב. הריפוי עצמו לוקח זמן, והתרגילים שומרים על שאר היד והגוף ומונעים נוקשות. יותר מהמינון לא מאיץ, ובשלב הזה עלול להציק. מה שמעביר שלב: זמן, אישור רופא, ועמידה בתנאים.',
+  plan: [
+    { id: 'now', title: 'עכשיו: תוכנית זהירה, עד ה-MRI והמומחה', when: 'עד הביקורת אצל המומחה', gates: [['doctor', 'תוצאות ה-MRI והביקורת אצל המומחה']],
+      ex: 'אצבעות 2–5, מרפק וכתף (או שורש כף היד, אם אין גבס עליו), יד שמאל. תרגילים באגודל עצמו נעולים.',
+      food: 'חלבון מספיק בכל ארוחה, ולא דיאטה. זה לא משתנה לאורך כל הדרך.',
+      expect: 'נפיחות וכאב יורדים בהדרגה. כאב או נפיחות שגדלים: לחזור לרופא.',
+      src: 'Patel 2010 (C) · Royal Berkshire (C, נגזר מ-UCL) · Hsu 2010 (C)' },
+    { id: 'grade', title: 'אחרי ה-MRI: התוכנית לפי הדרגה', when: 'מהביקורת, בערך עד שבוע 3', gates: [['doctor', 'דרגה ותוכנית מהמומחה']],
+      g12: 'דרגה 1 או 2: קיבוע. רוב המחברים: 3 עד 6 שבועות, ויש עד 12. בבית חולים אחד: 4 שבועות גבס ואז שבועיים סד.',
+      g3: 'דרגה 3 (קרע מלא): יש מחלוקת בין ניתוח לקיבוע, ורוב המחברים נוטים לניתוח. החלון לתיקון ישיר הוא בערך 3 שבועות מהפגיעה. אחרי ניתוח: כ-4 שבועות גבס.',
+      ex: 'אותם תרגילים. אם המטפל מאשר: כיפוף קצה האגודל בתוך הקיבוע.',
+      food: 'אותו דבר. בלי שינוי.',
+      expect: 'בסוף השלב הזה הכאב היומיומי אמור להיות קטן בהרבה.',
+      src: 'Patel 2010 (C) · Edelstein 2008 (C) · Catalano 2006 (B) · Mitchell 2022 (C)' },
+    { id: 'move', title: 'בערך שבוע 3–6: יורדים מהקיבוע, תנועה ראשונה', when: 'לפי הרופא, בערך שבוע 3–6', gates: [['time', 'לפחות 3 שבועות'], ['doctor', 'אישור להוריד את הקיבוע']],
+      ex: 'נפתחים: כיפוף ויישור של בסיס האגודל, רק במישור כף היד ובלי לדחוף הצידה (B–C). בערך משבוע 4: כיווץ עדין בלי תנועה (D).',
+      food: 'אותו דבר.',
+      expect: 'טווח התנועה חוזר בהדרגה. נוקשות כשהקיבוע יורד צפויה, ולכן התנועה מתחילה אצל מטפל.',
+      src: 'Royal Berkshire (C, נגזר מ-UCL) · Sollerman 1991 (B, ב-UCL) · Patel 2010 (C)' },
+    { id: 'strength', title: 'בערך שבוע 6–12: חיזוק, שאדו ושק', when: 'בערך שבוע 6–12', gates: [['time', 'לפחות 6 שבועות'], ['doctor', 'המפרק יציב בבדיקה'], ['criteria', 'כאב ≤ 2, טווח תנועה ≥ 80% מהצד השני, צביטה ≥ 70%']],
+      ex: 'נפתחים: חיזוק צביטה ואחיזה (גומיות, פוטי), שיווי משקל על הידיים בהדרגה, שאדו ואז שק עם טייפ.',
+      food: 'אותו חלבון. אם בא לך קולגן, זה השלב: 15 גרם עם ויטמין C, שעה לפני תרגילי העומס (B, התועלת לרצועה לא הוכחה).',
+      expect: 'כוח הצביטה והאחיזה עולה. מודדים מול יד שמאל.',
+      src: 'BAHT 2023 (C) · Royal Berkshire (C) · Shaw 2017 (B) · התנאים: הצעה שלנו (D)' },
+    { id: 'mat', title: 'בערך 3 חודשים ומעלה: כריות, קלינץ׳, ספארינג', when: 'בערך מחודש 3', gates: [['criteria', 'צביטה, אחיזה וטווח ≥ 80–90%, בלי החמרה למחרת'], ['doctor', 'אישור יציבות לפני ספארינג']],
+      ex: 'מעלים עומס תחנה אחרי תחנה בלוח. טייפ בקלינץ׳ ובספארינג, לפחות בחודשים הראשונים.',
+      food: 'אוכלים לפי האימונים, כרגיל.',
+      expect: 'אחרי ניתוח, פעילות מלאה חוזרת בדרך כלל אחרי כ-3 חודשים. הרקמה ממשיכה להתחזק עד שנה.',
+      src: 'Royal Berkshire (C, נגזר מ-UCL) · Allahabadi (A): אין קריטריונים מתוקפים · הספים: הצעה שלנו (D)' }
+  ],
   SHORT: { 1: 'Patel 2010 (C)', 8: 'Manca 2017 (A)', 15: 'Farthing 2009 (B)', 17: 'Hsu ואחרים 2010 (C)', 19: 'Royal Berkshire (C, נגזר מ-UCL)', 20: 'Magnus 2013 (B)' },
   SOURCES: {
     1: 'Patel S ואחרים, 2010. Collateral ligament injuries of the MCP joint of the thumb: a treatment algorithm. Strategies Trauma Limb Reconstr. PMID 20360873 · C',
@@ -656,10 +704,10 @@ window.MODULE = {
   }
 };
 </script>
-<script>const ANAT={"riso": "<svg viewBox=\"0 0 320 360\" aria-label=\"איור: עצמות האגודל והרצועה שנפגעה\">\n <defs><filter id=\"off\"><feOffset dx=\"3\" dy=\"3\"/></filter></defs>\n <!-- skin silhouette -->\n <path d=\"M80,345 C78,300 90,270 92,250 L30,130 C22,112 44,92 58,104 L120,188 L128,46 C130,26 156,26 158,46 L162,32 C164,14 188,14 190,32 L194,42 C196,26 222,26 224,44 L228,72 C232,58 254,60 254,78 L250,200 C250,260 240,300 238,345 Z\" fill=\"#E4EEF6\" stroke=\"#15140F\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" opacity=\".9\"/>\n <!-- carpus -->\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.2\"/>\n <!-- fingers 2-5 bones (context, light) -->\n <g stroke=\"#15140F\" stroke-width=\"2\" fill=\"#FFFDF8\" opacity=\".55\">\n  <rect x=\"136\" y=\"150\" width=\"16\" height=\"92\" rx=\"8\"/><rect x=\"138\" y=\"88\" width=\"14\" height=\"56\" rx=\"7\"/><rect x=\"139\" y=\"48\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"166\" y=\"140\" width=\"16\" height=\"100\" rx=\"8\"/><rect x=\"168\" y=\"74\" width=\"14\" height=\"60\" rx=\"7\"/><rect x=\"169\" y=\"34\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"196\" y=\"148\" width=\"15\" height=\"94\" rx=\"7\"/><rect x=\"198\" y=\"84\" width=\"13\" height=\"58\" rx=\"6\"/>\n  <rect x=\"224\" y=\"160\" width=\"14\" height=\"84\" rx=\"7\"/><rect x=\"226\" y=\"104\" width=\"12\" height=\"50\" rx=\"6\"/>\n </g>\n <!-- thumb bones: metacarpal, proximal, distal -->\n <g transform=\"rotate(-28 118 240)\">\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"108\" y=\"84\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <!-- tendon along the back of the thumb -->\n  <path d=\"M115,236 L115,122\" stroke=\"#1F6AA8\" stroke-width=\"3\" stroke-dasharray=\"7 4\" stroke-linecap=\"round\"/>\n  <!-- UCL (other side) -->\n  <rect x=\"125\" y=\"154\" width=\"7\" height=\"22\" rx=\"3.5\" fill=\"#B9B2A3\" stroke=\"#15140F\" stroke-width=\"1.4\"/>\n  <!-- RCL (injured) -->\n  <circle cx=\"101\" cy=\"165\" r=\"15\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"2\" opacity=\".45\"><animate attributeName=\"r\" values=\"12;20;12\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".6;0;.6\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n  <rect x=\"97\" y=\"153\" width=\"8\" height=\"24\" rx=\"4\" fill=\"#D9483B\" stroke=\"#15140F\" stroke-width=\"1.6\"/>\n </g>\n <!-- arrow: thumb pushed inward (toward index) stretches RCL -->\n <path d=\"M30,92 Q70,60 108,78\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <path d=\"M100,68 L110,79 L96,86\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <!-- labels -->\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" fill=\"#15140F\">\n  <path d=\"M64,184 L36,282\" stroke=\"#D9483B\" stroke-width=\"1.5\"/><text x=\"8\" y=\"298\" text-anchor=\"start\" fill=\"#D9483B\">RCL: הרצועה שנפגעה</text>\n  <path d=\"M110,196 L150,300\" stroke=\"#1F6AA8\" stroke-width=\"1.5\"/><text x=\"152\" y=\"314\" text-anchor=\"middle\" fill=\"#1F6AA8\">גיד מיישר</text>\n  <text x=\"10\" y=\"54\" text-anchor=\"start\" fill=\"#D9483B\">דחיפה פנימה מותחת את הרצועה</text>\n  \n </g>\n</svg>", "atlas": "<svg viewBox=\"-10 110 440 440\" aria-label=\"Gray's Anatomy 1918, יד ימין, עם סימון הרצועה\"><image href=\"gray220.png\" x=\"0\" y=\"0\" width=\"733\" height=\"900\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" opacity=\".5\"><animate attributeName=\"r\" values=\"30;48;30\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".7;0;.7\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n<path d=\"M150,470 L118,332\" stroke=\"#15140F\" stroke-width=\"3\"/><rect x=\"40\" y=\"466\" width=\"330\" height=\"48\" rx=\"12\" fill=\"#15140F\"/>\n<text x=\"205\" y=\"498\" text-anchor=\"middle\" font-family=\"Assistant\" font-weight=\"800\" font-size=\"24\" fill=\"#fff\">כאן: הרצועה שנפגעה (RCL)</text></svg>", "phases": "<svg viewBox=\"0 0 330 130\" aria-label=\"שלבי ריפוי\">\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" text-anchor=\"middle\">\n  <!-- inflammation (right, RTL start) -->\n  <rect x=\"226\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"#D9483B\"><circle cx=\"250\" cy=\"40\" r=\"5\"/><circle cx=\"270\" cy=\"56\" r=\"6\"/><circle cx=\"292\" cy=\"38\" r=\"4\"/><circle cx=\"300\" cy=\"66\" r=\"5\"/><circle cx=\"256\" cy=\"74\" r=\"4\"/><circle cx=\"280\" cy=\"82\" r=\"3.5\"/></g>\n  <path d=\"M236,30 L252,52 M300,28 L288,50\" stroke=\"#15140F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <text x=\"274\" y=\"120\" fill=\"#D9483B\">דלקת</text>\n  <!-- proliferation -->\n  <rect x=\"117\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"none\" stroke=\"#E89A2E\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M128,40 Q150,20 170,52 T204,40\"/><path d=\"M130,70 Q160,50 176,80\"/><path d=\"M146,28 Q140,60 160,90\"/><path d=\"M180,30 Q196,60 188,88\"/><path d=\"M130,56 L200,64\"/></g>\n  <text x=\"165\" y=\"120\" fill=\"#B7791F\">שגשוג</text>\n  <!-- remodeling -->\n  <rect x=\"8\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g stroke=\"#13958F\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M20,30 L92,30\"/><path d=\"M20,42 L92,42\"/><path d=\"M20,54 L92,54\"/><path d=\"M20,66 L92,66\"/><path d=\"M20,78 L92,78\"/></g>\n  <path d=\"M14,90 L32,90 M84,90 L98,90\" stroke=\"#15140F\" stroke-width=\"2\"/><path d=\"M28,86 L34,90 L28,94 M88,86 L82,90 L88,94\" fill=\"none\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <text x=\"56\" y=\"120\" fill=\"#13958F\">שיפוץ</text>\n </g>\n</svg>"};
+<script>const ANAT={"riso": "<svg viewBox=\"0 0 320 360\" aria-label=\"איור: עצמות האגודל והרצועה שנפגעה\">\n <defs><filter id=\"off\"><feOffset dx=\"3\" dy=\"3\"/></filter></defs>\n <!-- skin silhouette -->\n <path d=\"M80,345 C78,300 90,270 92,250 L30,130 C22,112 44,92 58,104 L120,188 L128,46 C130,26 156,26 158,46 L162,32 C164,14 188,14 190,32 L194,42 C196,26 222,26 224,44 L228,72 C232,58 254,60 254,78 L250,200 C250,260 240,300 238,345 Z\" fill=\"#E4EEF6\" stroke=\"#15140F\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" opacity=\".9\"/>\n <!-- carpus -->\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.2\"/>\n <!-- fingers 2-5 bones (context, light) -->\n <g stroke=\"#15140F\" stroke-width=\"2\" fill=\"#FFFDF8\" opacity=\".55\">\n  <rect x=\"136\" y=\"150\" width=\"16\" height=\"92\" rx=\"8\"/><rect x=\"138\" y=\"88\" width=\"14\" height=\"56\" rx=\"7\"/><rect x=\"139\" y=\"48\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"166\" y=\"140\" width=\"16\" height=\"100\" rx=\"8\"/><rect x=\"168\" y=\"74\" width=\"14\" height=\"60\" rx=\"7\"/><rect x=\"169\" y=\"34\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"196\" y=\"148\" width=\"15\" height=\"94\" rx=\"7\"/><rect x=\"198\" y=\"84\" width=\"13\" height=\"58\" rx=\"6\"/>\n  <rect x=\"224\" y=\"160\" width=\"14\" height=\"84\" rx=\"7\"/><rect x=\"226\" y=\"104\" width=\"12\" height=\"50\" rx=\"6\"/>\n </g>\n <!-- thumb bones: metacarpal, proximal, distal -->\n <g transform=\"rotate(-28 118 240)\">\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"108\" y=\"84\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <!-- tendon along the back of the thumb -->\n  <path d=\"M115,236 L115,122\" stroke=\"#1F6AA8\" stroke-width=\"3\" stroke-dasharray=\"7 4\" stroke-linecap=\"round\"/>\n  <!-- UCL (other side) -->\n  <rect x=\"125\" y=\"154\" width=\"7\" height=\"22\" rx=\"3.5\" fill=\"#B9B2A3\" stroke=\"#15140F\" stroke-width=\"1.4\"/>\n  <!-- RCL (injured) -->\n  <circle cx=\"101\" cy=\"165\" r=\"15\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"2\" opacity=\".45\"><animate attributeName=\"r\" values=\"12;20;12\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".6;0;.6\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n  <rect x=\"97\" y=\"153\" width=\"8\" height=\"24\" rx=\"4\" fill=\"#D9483B\" stroke=\"#15140F\" stroke-width=\"1.6\"/>\n </g>\n <!-- arrow: thumb pushed inward (toward index) stretches RCL -->\n <path d=\"M30,92 Q70,60 108,78\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <path d=\"M100,68 L110,79 L96,86\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <!-- labels -->\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" fill=\"#15140F\">\n  <path d=\"M64,184 L36,282\" stroke=\"#D9483B\" stroke-width=\"1.5\"/><text x=\"8\" y=\"298\" text-anchor=\"start\" fill=\"#D9483B\">RCL: הרצועה שנפגעה</text>\n  <path d=\"M110,196 L150,300\" stroke=\"#1F6AA8\" stroke-width=\"1.5\"/><text x=\"152\" y=\"314\" text-anchor=\"middle\" fill=\"#1F6AA8\">גיד מיישר</text>\n  <text x=\"10\" y=\"54\" text-anchor=\"start\" fill=\"#D9483B\">דחיפה פנימה מותחת את הרצועה</text>\n  \n </g>\n</svg>", "atlas": "<svg viewBox=\"-10 110 440 440\" aria-label=\"Gray's Anatomy 1918, יד ימין, עם סימון הרצועה\"><image href=\"gray220.png\" x=\"0\" y=\"0\" width=\"733\" height=\"900\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" opacity=\".5\"><animate attributeName=\"r\" values=\"30;48;30\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".7;0;.7\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n<path d=\"M150,470 L118,332\" stroke=\"#15140F\" stroke-width=\"3\"/><rect x=\"40\" y=\"466\" width=\"330\" height=\"48\" rx=\"12\" fill=\"#15140F\"/>\n<text x=\"205\" y=\"498\" text-anchor=\"middle\" font-family=\"Assistant\" font-weight=\"800\" font-size=\"24\" fill=\"#fff\">כאן: הרצועה שנפגעה (RCL)</text></svg>", "phases": "<svg viewBox=\"0 0 330 130\" aria-label=\"שלבי ריפוי\">\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" text-anchor=\"middle\">\n  <!-- inflammation (right, RTL start) -->\n  <rect x=\"226\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"#D9483B\"><circle cx=\"250\" cy=\"40\" r=\"5\"/><circle cx=\"270\" cy=\"56\" r=\"6\"/><circle cx=\"292\" cy=\"38\" r=\"4\"/><circle cx=\"300\" cy=\"66\" r=\"5\"/><circle cx=\"256\" cy=\"74\" r=\"4\"/><circle cx=\"280\" cy=\"82\" r=\"3.5\"/></g>\n  <path d=\"M236,30 L252,52 M300,28 L288,50\" stroke=\"#15140F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <text x=\"274\" y=\"120\" fill=\"#D9483B\">דלקת</text>\n  <!-- proliferation -->\n  <rect x=\"117\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"none\" stroke=\"#E89A2E\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M128,40 Q150,20 170,52 T204,40\"/><path d=\"M130,70 Q160,50 176,80\"/><path d=\"M146,28 Q140,60 160,90\"/><path d=\"M180,30 Q196,60 188,88\"/><path d=\"M130,56 L200,64\"/></g>\n  <text x=\"165\" y=\"120\" fill=\"#B7791F\">בנייה</text>\n  <!-- remodeling -->\n  <rect x=\"8\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g stroke=\"#13958F\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M20,30 L92,30\"/><path d=\"M20,42 L92,42\"/><path d=\"M20,54 L92,54\"/><path d=\"M20,66 L92,66\"/><path d=\"M20,78 L92,78\"/></g>\n  <path d=\"M14,90 L32,90 M84,90 L98,90\" stroke=\"#15140F\" stroke-width=\"2\"/><path d=\"M28,86 L34,90 L28,94 M88,86 L82,90 L88,94\" fill=\"none\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <text x=\"56\" y=\"120\" fill=\"#13958F\">חיזוק</text>\n </g>\n</svg>"};
 </script>
 <script>
-const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261202-2305',TRIP_END:'2026-12-07'};
+const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261202-2330',TRIP_END:'2026-12-07'};
 const M=window.MODULE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -751,6 +799,7 @@ function todayView(){
   return `${intro}
   <div class="dayline"><span class="daynum">${pad(Math.max(n,0))}</span><button class="ph" data-goto="learn">יום ${n} · שלב ה${ph.name} ‹</button></div>
   <div class="chips" style="padding:6px 18px 0">${imm}${notes}</div>
+  ${waitLine()}
   ${apptCard()}
   ${kind('do','לעשות היום')}
   ${task('ex','תרגילים',done.ex?'המינון של היום הושלם':`${sets} מתוך ${setsTot} סטים${next?' · הבא: '+(next.short||next.name):''}`)}
@@ -806,6 +855,27 @@ function trafficHTML(){return `<div class="tl">
    <div class="tl-row"><span class="lamp go"><i></i>מותר</span><p>${S.injury.immob==='forearm'?M.trafficForearm:M.traffic.go}</p></div>
    <div class="tl-row"><span class="lamp warn"><i></i>זהירות</span><p>${M.traffic.warn}</p></div>
    <div class="tl-row"><span class="lamp stop"><i></i>אסור</span><p>${M.traffic.stop}</p></div></div>`;}
+
+/* ---- what's next: which plan step am I in, what am I waiting for, what opens next ---- */
+function planStep(){const n=dayNo(TODAY),g=S.injury.grade,L=stationList(),sp=L.find(x=>x.id==='specialist');
+  if(g==='unknown'||!(sp&&sp.done))return 'now';
+  if(n<21)return 'grade';if(n<42)return 'move';if(n<84)return 'strength';return 'mat';}
+function waitingFor(){return stationList().find(x=>!x.done&&['mri','mri_result','specialist'].includes(x.id))||null;}
+function waitLine(){const w=waitingFor();if(!w||planStep()!=='now')return '';
+  return `<button class="waitline" data-goto="road"><span>⏳ מחכים ל: <b>${w.name}</b> ❓</span><small>אחריו התוכנית תותאם לפציעה שלך · מה הלאה ←</small></button>`;}
+function nextView(){const cur=planStep(),i=M.plan.findIndex(x=>x.id===cur),w=waitingFor(),g=S.injury.grade;
+  const gate=([k,t])=>{const G=M.gateKinds[k];return `<li><span class="gk">${G[0]} ${G[1]}</span> ${t}</li>`;};
+  const step=(x,j)=>{const st=j<i?'past':j===i?'cur':'fut';
+    const gradeTxt=x.id==='grade'?(g==='3'||g==='postop'?x.g3:g==='1'||g==='2'?x.g12:`${x.g12}<br>${x.g3}`):'';
+    const body=`${j>i?`<p class="ptitle">מה צריך כדי להגיע לכאן</p><ul class="gates">${x.gates.map(gate).join('')}</ul>`:''}
+      ${gradeTxt?`<p class="ptitle">לפי הדרגה</p><p>${gradeTxt}</p>`:''}
+      <p class="ptitle">💪 תרגילים</p><p>${x.ex}</p><p class="ptitle">🍽️ אוכל</p><p>${x.food}</p><p class="ptitle">📈 מה אמור להשתפר</p><p>${x.expect}</p>
+      ${S.info==='short'?'':`<p class="src">${x.src}</p>`}`;
+    return `<div class="pstep ${st}"><i></i>${acc('plan:'+x.id,'',`<span><b>${x.title}</b><small>${st==='cur'?'אתה כאן':st==='past'?'עברת':x.when}</small></span>`,body)}</div>`;};
+  return `<div class="card nextcard"><h2>מה הלאה</h2>
+   ${w&&cur==='now'?`<div class="waitbox"><b>⏳ עכשיו מחכים ל: ${w.name} ❓</b><p>${M.planWhy}</p></div>`:''}
+   <div class="plan">${M.plan.map(step).join('')}</div>
+   ${acc('plan:moves','','<b>מה מעביר אותי שלב? כמה תרגילים צריך?</b>',`<p>${M.planMoves}</p><ul class="gates">${Object.values(M.gateKinds).map(G=>`<li><span class="gk">${G[0]} ${G[1]}</span> ${G[2]}</li>`).join('')}</ul>`)}</div>`;}
 
 /* ---- checkpoints ---- */
 function stDays(k){return dayNo(k);}
@@ -921,6 +991,7 @@ function roadView(){
    <div class="row2"><button class="small-btn" data-act="note">לשמור הוראה</button></div>
    ${S.injury.notes.slice().reverse().map(x=>`<div class="note"><b>${fmt(x.d)}</b>${esc(x.t)}</div>`).join('')}`;
   return `<div class="hero"><div class="phase-line">הדרך: מהפגיעה עד ספארינג</div></div>
+  ${nextView()}
   ${boardView()}
   ${fold('doc','הוראות הרופא, דרגה וקיבוע',doc)}
   ${fold('qs','שאלות למומחה כף היד',`<ol class="ql">${M.questions.map(q=>`<li>${q}</li>`).join('')}</ol>`)}
@@ -1133,7 +1204,7 @@ function stopAnim(){if(anim)cancelAnimationFrame(anim);anim=null;const p=$('#pla
 /* ============ road + charts (RTL: time runs right→left) ============ */
 const pos=d=>Math.log(1+Math.max(d,0))/Math.log(366);
 function drawRoad(){const r=$('#road'),n=dayNo(TODAY),p5=pos(5)*100,p42=pos(42)*100,pd=pos(n)*100;
-  r.innerHTML=`<div class="seg s1" style="width:${p5}%"><span style="right:0">דלקת</span></div><div class="seg s2" style="right:${p5}%;width:${p42-p5}%"><span style="left:4px">שגשוג</span></div><div class="seg s3" style="right:${p42}%;width:${100-p42}%"><span style="right:4px">שיפוץ</span></div><i class="gap" style="right:${p5}%"></i><i class="gap" style="right:${p42}%"></i><div class="you" style="right:${pd}%"><span class="pin">אתה כאן · יום ${n}</span><span class="stem"></span><span class="dot"></span></div>`;
+  r.innerHTML=`<div class="seg s1" style="width:${p5}%"><span style="right:0">דלקת</span></div><div class="seg s2" style="right:${p5}%;width:${p42-p5}%"><span style="left:4px">בנייה</span></div><div class="seg s3" style="right:${p42}%;width:${100-p42}%"><span style="right:4px">חיזוק</span></div><i class="gap" style="right:${p5}%"></i><i class="gap" style="right:${p42}%"></i><div class="you" style="right:${pd}%"><span class="pin">אתה כאן · יום ${n}</span><span class="stem"></span><span class="dot"></span></div>`;
   $('#ticks').innerHTML=[[0,'פגיעה'],[5,'יום 5'],[42,'6 שב׳'],[90,'3 חו׳']].map(([d,t])=>`<i style="right:${pos(d)*100}%">${t}</i>`).join('')+'<i style="left:0;transform:none">שנה</i>';
   $('#ticks i').style.transform='none';}
 function lineChart(el,pts,yMin,yMax,ticks,unit){
