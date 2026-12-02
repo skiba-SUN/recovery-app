@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>החלמה · הדגמת ניווט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#F4F0E7;--card:#FFFDF8;--ink:#15140F;--ink2:#46423A;--soft:#6F685A;--line:#D8D0BF;--line2:#EDE7DA;
+  --sky:#5FB2F7;--blue:#1F6AA8;--tint:#E4EEF6;--gold:#C39A5A;
+  --red:#D9483B;--amber:#E89A2E;--teal:#13958F;
+  --go:#1E8A4C;--warn:#B7791F;--stop:#C2342A;
+  --shadow:var(--sky);--skin:#E9C9A8;--skin2:#D8AE88;--bone:#FFFDF8;
+}
+body.night{
+  --paper:#0E2A47;--card:#15385C;--ink:#F4F0E7;--ink2:#D3DCE6;--soft:#A9B7C6;--line:#2F5579;--line2:#21476C;
+  --sky:#5FB2F7;--blue:#8CC8FA;--tint:#1C4369;--shadow:#071A2E;
+  --go:#5BC98A;--warn:#F0B451;--stop:#FF7A6E;--skin:#C9A584;--skin2:#B08C6C;--bone:#15385C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper)}
+body{font-family:Assistant,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:10px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
+.flag{height:12px;background:linear-gradient(var(--paper) 0 28%,var(--sky) 28% 72%,var(--paper) 72%)}
+.svg-i{width:24px;height:24px;flex:none;color:var(--ink)}
+.demo-note{font-size:13px;color:var(--soft);text-align:center;padding:6px 16px 0}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.top h1{font-size:15px;font-weight:700;color:var(--ink2);flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--card)}
+.redflag{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:14px;border:2px solid var(--stop);color:var(--stop);font-weight:800;font-size:15px;background:var(--card)}
+
+/* day hero */
+.hero{padding:6px 18px 2px}
+.daynum{font-family:Michroma,sans-serif;font-size:58px;line-height:1;letter-spacing:-1px;color:var(--ink)}
+.daynum small{font-family:Assistant;font-size:17px;font-weight:700;letter-spacing:0;margin-inline-start:8px;color:var(--ink2)}
+.phase-line{font-size:22px;font-weight:800;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}
+.chip.dash{border-style:dashed;color:var(--ink2)}
+
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;margin:14px 16px;box-shadow:5px 5px 0 var(--shadow)}
+.card.quiet{box-shadow:none;border-color:var(--line)}
+.card h2{font-size:19px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.inside{font-size:18px;line-height:1.5}
+.src{font-size:12.5px;color:var(--soft);margin-top:8px}
+.src b{font-weight:700}
+
+/* healing road */
+.road{position:relative;margin:26px 2px 6px;height:58px}
+.road .seg{position:absolute;top:22px;height:14px}
+.road .seg span{position:absolute;top:18px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.road .s1{background:var(--red);right:0;border-radius:0 7px 7px 0}
+.road .s2{background:var(--amber)}
+.road .s3{background:var(--teal);left:0;border-radius:7px 0 0 7px}
+.road .gap{position:absolute;top:22px;width:2px;height:14px;background:var(--card)}
+.you{position:absolute;top:-4px;transform:translateX(50%);display:flex;flex-direction:column;align-items:center}
+.you .pin{background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.you .stem{width:2px;height:10px;background:var(--ink)}
+.you .dot{width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--ink);margin-top:-2px;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,178,247,.7)}70%{box-shadow:0 0 0 12px rgba(95,178,247,0)}100%{box-shadow:0 0 0 0 rgba(95,178,247,0)}}
+.ticks{position:relative;height:18px;font-size:12px;color:var(--soft)}
+.ticks i{position:absolute;font-style:normal;transform:translateX(50%);white-space:nowrap}
+.phase-txt{display:grid;gap:8px;margin-top:12px}
+.phase-txt div{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.phase-txt .sw{width:12px;height:12px;border-radius:4px;flex:none;margin-top:6px}
+.phase-txt .now{font-weight:800}
+
+/* traffic light */
+.tl{display:grid;gap:8px}
+.tl-row{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--paper)}
+.tl-row .lamp{flex:none;display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;min-width:66px;margin-top:1px}
+.lamp i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.go i{background:var(--go)} .go{color:var(--go)}
+.stop i{background:var(--stop)} .stop{color:var(--stop)}
+.warn i{background:var(--warn)} .warn{color:var(--warn)}
+.tl-row p{font-size:15.5px}
+
+/* primary */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 32px);margin:16px;min-height:60px;border:2px solid var(--ink);border-radius:16px;background:var(--sky);color:#15140F;font-size:19px;font-weight:800;box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn small{font-weight:600;font-size:15px}
+
+/* exercise list */
+.ex{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1.5px solid var(--line2)}
+.ex:first-of-type{border-top:0}
+.ex .ico{width:44px;height:44px;border-radius:12px;background:var(--tint);display:grid;place-items:center;flex:none}
+.ex .t{flex:1}
+.ex .t b{display:block;font-size:16.5px}
+.ex .t span{font-size:14px;color:var(--soft)}
+.done{width:48px;height:48px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;background:var(--card);flex:none;transition:transform .12s}
+.done.on{background:var(--ink);color:var(--paper)}
+.done.on .svg-i{color:var(--paper)}
+.done:active{transform:scale(.9)}
+.ex.locked{opacity:.75}
+.lockt{font-size:13px;font-weight:700;color:var(--ink2);border:1.5px dashed var(--ink2);border-radius:10px;padding:4px 8px;flex:none}
+.pts{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:10px;color:var(--ink2)}
+.pts b{color:var(--ink)}
+
+/* metrics */
+.metric{padding:10px 0;border-top:1.5px solid var(--line2)}
+.metric:first-of-type{border-top:0;padding-top:0}
+.metric label{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:6px}
+.metric label output{font-family:Michroma;font-size:16px}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;direction:ltr}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red))}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
+.cm{display:flex;gap:8px;align-items:center}
+.step{display:flex;align-items:center;border:2px solid var(--ink);border-radius:14px;overflow:hidden;flex:1}
+.step button{width:44px;height:44px;font-size:22px;font-weight:800}
+.step span{flex:1;text-align:center;font-family:Michroma;font-size:15px}
+.step em{display:block;font-family:Assistant;font-style:normal;font-size:12px;color:var(--soft)}
+.fn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fn button{border:2px solid var(--line);border-radius:14px;padding:10px 8px;font-size:15px;font-weight:700;text-align:right;min-height:48px;background:var(--card)}
+.fn button[data-s="1"]{border-color:var(--ink);background:var(--tint)}
+.fn button[data-s="2"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.fn small{display:block;font-weight:600;font-size:12.5px;opacity:.8}
+
+/* nav */
+nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 24px));background:#15140F;border-radius:22px;display:flex;padding:6px;gap:4px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#CFC8B8;font-size:13px;font-weight:700;padding:7px 0;border-radius:16px}
+nav button .svg-i{color:#CFC8B8}
+nav button[aria-current="page"]{background:#F4F0E7;color:#15140F}
+nav button[aria-current="page"] .svg-i{color:#15140F}
+
+.screen{display:none}
+.screen.on{display:block;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* sheet (exercise) */
+.sheet-bg{position:fixed;inset:0;background:rgba(10,12,20,.45);z-index:30;display:none}
+.sheet{visibility:hidden;position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(480px,100%);max-height:94vh;overflow:auto;background:var(--paper);border-radius:24px 24px 0 0;border:2px solid var(--ink);border-bottom:0;z-index:31;transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-bottom:20px}
+.sheet.open{transform:translate(-50%,0);visibility:visible}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 4px}
+.ex-title{padding:4px 18px 0;font-size:24px;font-weight:800}
+.ex-sub{padding:0 18px;color:var(--ink2);font-size:15.5px}
+.stage{margin:12px 16px 0;background:var(--card);border:2px solid var(--ink);border-radius:18px;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.schem{position:absolute;top:8px;right:10px;font-size:12px;color:var(--soft);font-weight:700}
+.posebar{display:flex;justify-content:center;gap:6px;padding:0 0 10px}
+.posebar i{width:30px;height:6px;border-radius:3px;background:var(--line);transition:background .2s}
+.posebar i.on{background:var(--ink)}
+.posename{text-align:center;font-size:20px;font-weight:800;padding:2px 0 2px}
+.ctrl{display:flex;gap:8px;padding:12px 16px 0}
+.ctrl button{flex:1;min-height:52px;border:2px solid var(--ink);border-radius:14px;font-weight:800;background:var(--card)}
+.ctrl .go2{background:var(--sky);color:#15140F;flex:2}
+.counter{display:flex;justify-content:space-around;margin:12px 16px 0;padding:10px;border-radius:14px;background:var(--tint)}
+.counter div{text-align:center}
+.counter b{font-family:Michroma;font-size:24px;display:block}
+.counter span{font-size:13px;color:var(--ink2)}
+.three{margin:12px 16px 0;display:grid;gap:8px}
+.three div{background:var(--card);border-radius:14px;padding:10px 12px;border:1.5px solid var(--line)}
+.three h3{font-size:15px;font-weight:800;margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.three p{font-size:15.5px}
+.clear{display:flex;gap:8px;margin:12px 16px 0}
+.clear button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--ink);font-weight:800;background:var(--card)}
+
+/* chart */
+.chart-wrap{position:relative}
+.chart-wrap svg{width:100%;height:auto;display:block;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:700;padding:5px 9px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s}
+.legendnote{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin-top:6px}
+.legendnote span{display:flex;align-items:center;gap:6px}
+.legendnote i{width:18px;height:10px;border-radius:3px;display:inline-block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--paper);border-radius:12px;padding:8px;text-align:center}
+.stats b{font-family:Michroma;font-size:18px;display:block}
+.stats span{font-size:12.5px;color:var(--ink2)}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.icons div{background:var(--paper);border-radius:14px;padding:12px 4px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--ink2)}
+.icons svg{width:34px;height:34px;color:var(--ink);display:block;margin:0 auto 6px}
+
+/* red flags sheet list */
+.rf{margin:10px 16px 0;display:grid;gap:8px}
+.rf div{background:var(--card);border:2px solid var(--stop);border-radius:14px;padding:10px 12px;font-size:16px}
+.rf b{color:var(--stop)}
+.callbtn{display:block;text-align:center;margin:14px 16px 0;padding:14px;border-radius:16px;background:var(--stop);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- v2 navigation demo ---- */
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.2px;padding:2px 10px;border-radius:999px;margin:18px 18px 0}
+.kind.do{background:var(--sky);color:#0B2236;border:1.5px solid var(--ink)}
+.kind.read{background:var(--tint);color:var(--ink2);border:1.5px dashed var(--soft)}
+.kind .svg-i{width:16px;height:16px;color:inherit}
+.dayline{padding:8px 18px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dayline .daynum{font-size:46px}
+.dayline .ph{font-weight:800;color:var(--ink2)}
+.nextst{display:flex;justify-content:space-between;align-items:center;margin:10px 16px 0;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:15px;width:calc(100% - 32px);text-align:start}
+.nextst b{color:var(--blue)}
+.task{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:12px 16px;padding:16px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--sky);text-align:start}
+.task .box{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);flex:none;display:grid;place-items:center}
+.task.done{box-shadow:none;border-color:var(--line);opacity:.75}
+.task.done .box{background:var(--go);border-color:var(--go)}
+.task.done .box .svg-i{color:#fff;width:20px;height:20px}
+.task .box .svg-i{display:none}.task.done .box .svg-i{display:block}
+.task .tt{flex:1}.task .tt b{display:block;font-size:19px}.task .tt span{font-size:14px;color:var(--soft)}
+.task .go{font-size:22px;color:var(--soft)}
+.tally{margin:4px 18px 0;font-size:14px;color:var(--soft)}
+.readcard{margin:12px 16px;padding:16px;border-radius:18px;background:var(--tint);border:1.5px dashed var(--soft)}
+.readcard h3{display:flex;gap:8px;align-items:center;font-size:18px;margin-bottom:6px}
+.readcard p{font-size:16.5px}
+.more{margin-top:10px;font-weight:800;color:var(--blue);font-size:15px}
+.sec{font-size:13px;font-weight:800;color:var(--soft);margin:22px 18px 0;letter-spacing:.3px}
+.info{margin:10px 16px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.info>.head{padding:16px}
+.info h3{display:flex;gap:8px;align-items:flex-start;font-size:19px;line-height:1.3;margin-bottom:8px}
+.info h3 .svg-i{margin-top:2px;color:var(--blue)}
+.info .plain{font-size:17px}
+.w{border-bottom:2px dotted var(--blue);color:inherit;font-weight:700;padding:0 1px}
+.acc{border-top:1px solid var(--line2)}
+.acc>button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:13px 16px;font-weight:800;font-size:16px;text-align:start}
+.acc>button i{font-style:normal;transition:transform .2s;color:var(--soft)}
+.acc.open>button i{transform:rotate(180deg)}
+.acc .body{display:none;padding:0 16px 14px;font-size:16px;color:var(--ink2)}
+.acc.open .body{display:block}
+.acc .body ol,.acc .body ul{padding-inline-start:20px;display:grid;gap:6px}
+.acc .grade{display:inline-block;font-size:12px;font-weight:800;border:1px solid var(--soft);border-radius:6px;padding:0 5px;margin-inline-start:4px;color:var(--soft)}
+.acc.help>button{color:var(--go)}.acc.worse>button{color:var(--stop)}
+.pop{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));background:var(--ink);color:var(--paper);border-radius:16px;padding:14px 16px;z-index:40;display:none;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.pop b{display:block;font-size:17px;margin-bottom:4px;color:var(--sky)}
+.pop.show{display:block}
+.sheet .in{padding:6px 18px 30px}
+.sheet h2{font-size:22px;margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
+.cnt2{min-width:58px;min-height:44px;border:2px solid var(--ink);border-radius:12px;font-weight:800;background:var(--card)}
+.cnt2.full{background:var(--go);color:#fff;border-color:var(--go)}
+.done-btn{width:100%;min-height:54px;margin-top:16px;border:2px solid var(--ink);border-radius:14px;background:var(--sky);font-weight:800;font-size:18px}
+.ph-note{margin:20px 16px;padding:16px;border-radius:16px;border:1.5px dashed var(--soft);color:var(--soft)}
+.demo-banner{font-size:13px;text-align:center;background:var(--ink);color:var(--paper);padding:6px}
+textarea,input[type=range]{width:100%}
+textarea{min-height:90px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <!-- riso style: sky fill offset 1.5px + ink outline, same family as Pocket 14 -->
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="5" y="6" width="16" height="15" rx="3" fill="#5FB2F7"/><rect x="3.5" y="4.5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h16M8 2.5v4M15 2.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="11.5" cy="14.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-progress" viewBox="0 0 24 24"><path d="M5 20l5-6 4 3 6-9v12z" fill="#5FB2F7" transform="translate(1.5 1)"/><path d="M3 18l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.5 21.5c-2.5-1.5-4-4-4-7V9.5l2.5 2V5a1.3 1.3 0 0 1 2.6 0v5V3.8a1.3 1.3 0 0 1 2.6 0V10V4.6a1.3 1.3 0 0 1 2.6 0V11V7a1.3 1.3 0 0 1 2.6 0v7.5c0 3.5-2 6-5 7z" fill="#5FB2F7" transform="translate(1.5 .5)"/><path d="M7 21c-2.5-1.5-4-4-4-7V9l2.5 2V4.5a1.3 1.3 0 0 1 2.6 0v5V3.3a1.3 1.3 0 0 1 2.6 0v6.2V4.1a1.3 1.3 0 0 1 2.6 0v6.4V6.5a1.3 1.3 0 0 1 2.6 0V14c0 3.5-2 6-5 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6.5" cy="13.5" r="2.5" fill="#5FB2F7"/><circle cx="13.5" cy="13.5" r="2.5" fill="#5FB2F7"/><circle cx="20" cy="13.5" r="2.2" fill="#5FB2F7"/><circle cx="5" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-redflag" viewBox="0 0 24 24"><path d="M6.5 5h12l-2.5 4 2.5 4h-12z" fill="#E0342B" transform="translate(1 1)"/><path d="M5 22V3.5M5 4h12l-2.5 4.5L17 13H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-splint" viewBox="0 0 24 24"><path d="M11 3.5c2 0 3 1.5 3 3.5v4l4 2v8H8v-7l-2-3.5c-.8-1.5.6-3 2-2.3l1 .6V7c0-2 .5-3.5 2-3.5z" fill="#5FB2F7" transform="translate(1.3 .8)"/><path d="M10 3c2 0 3 1.5 3 3.5v4l4 2V21H7v-7l-2-3.5c-.8-1.5.6-3 2-2.3l1 .6V6.5C8 4.5 8.5 3 10 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 15.5h10M7 18h10" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-elevate" viewBox="0 0 24 24"><path d="M13.5 9.5l5 5h-3V22h-4v-7.5h-3z" fill="#5FB2F7"/><path d="M12 2.5l5.5 5.5H14v12h-4V8H6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 21.5h4M17 21.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pain" viewBox="0 0 24 24"><path d="M13.5 3.5l-6 10h5l-2 8 8-11h-5l2.5-7z" fill="#E0342B" transform="translate(1 .5)"/><path d="M12.5 2.5l-6 10h5l-2 8 8-11h-5l2.5-7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swell" viewBox="0 0 24 24"><ellipse cx="13" cy="13.5" rx="7" ry="5.5" fill="#5FB2F7"/><ellipse cx="11.5" cy="12" rx="7" ry="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 12h3M8 12v-1.5M10.5 12v-2.2M13 12v-1.5M15.5 12v-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><rect x="7" y="8.5" width="13" height="13" rx="3" fill="#5FB2F7"/><rect x="5.5" y="7" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="3" width="10" height="4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14.5 2l3.5 1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><circle cx="13" cy="13" r="7" fill="#5FB2F7"/><path d="M8 15.5c-1.5-1-2.5-2.8-2.5-4.8a6.2 6.2 0 0 1 12.4 0c0 2-1 3.8-2.5 4.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 15.5h7.5v3a2 2 0 0 1-2 2h-3.5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 4.5h5M3 4.5l2-2M3 4.5l2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><rect x="6.5" y="4.5" width="13" height="17" rx="2" fill="#5FB2F7"/><rect x="5" y="3" width="13" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h6M8.5 11.5h6M8.5 15h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-protein" viewBox="0 0 24 24"><ellipse cx="13" cy="14" rx="6.5" ry="8" fill="#5FB2F7"/><ellipse cx="11.5" cy="12.5" rx="6.5" ry="8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="11.5" cy="14" r="3" fill="#C39A5A" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 15A8 8 0 1 1 10 5a6 6 0 0 0 10 10z" fill="#5FB2F7" transform="translate(1.2 1)"/><path d="M19 14A8 8 0 1 1 9 4a6 6 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3h4l-4 4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6.5" y="11.5" width="14" height="10" rx="2.5" fill="#5FB2F7"/><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13.5v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7.5 21v-4.5C5.5 15 4.5 13 4.5 10.5 4.5 6 7.5 3 12 3s7 2.5 7 6.5v3c0 2-1 3.5-2.5 4.5V21z" fill="#E0342B" transform="translate(1.3 .8)"/><path d="M6 20.5V16C4 14.5 3 12.5 3 10 3 5.5 6 2.5 10.5 2.5s7 2.5 7 6.5v3c0 2-1 3.5-2.5 4.5v4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 17.5h9" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10.5c1.5-.8 3-.8 4.2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-mat" viewBox="0 0 24 24"><path d="M4 21h5v-4h4v-4h4V9h4v12z" fill="#5FB2F7" transform="translate(1 .5)"/><path d="M3 20.5h5v-4h4v-4h4v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 8.5V3.5l-3 1.5 3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="13.3" cy="14.3" r="8" fill="#5FB2F7"/><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 13V9M10 2.5h4M12 2.5V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" fill="#5FB2F7" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#5FB2F7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+<div class="demo-banner">הדגמת ניווט · אפשר ללחוץ על הכל · שום דבר לא נשמר</div>
+<div id="app"><div class="flag"></div><main id="main"></main></div>
+<nav aria-label="ניווט" id="nav">
+ <button data-s="today" aria-current="page"><svg class="svg-i"><use href="#i-today"/></svg>היום</button>
+ <button data-s="ex"><svg class="svg-i"><use href="#i-hand"/></svg>תרגילים</button>
+ <button data-s="learn"><svg class="svg-i"><use href="#i-journal"/></svg>להבין</button>
+ <button data-s="road"><svg class="svg-i"><use href="#i-progress"/></svg>הדרך</button>
+ <button data-s="more"><svg class="svg-i"><use href="#i-more"/></svg>עוד</button>
+</nav>
+<div class="sheet-bg" id="sheetbg"></div>
+<div class="sheet" id="sheet" role="dialog"></div>
+<div class="pop" id="pop" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={done:{ex:false,measure:false,journal:false},sets:{wrist:1,fingers:1,left:0}};
+const GLOSS={
+ 'רצועה':'חבל קצר וחזק שמחבר עצם לעצם ומחזיק את המפרק יציב. אצלך: הרצועה בבסיס האגודל, בצד שרחוק מהאצבע המורה.',
+ 'קולגן':'החוטים שרצועות, גידים ועור עשויים מהם. תחשוב על סיבים בתוך חבל.',
+ 'גיד':'החבל שמחבר שריר לעצם. כשהשריר מתכווץ, הגיד מושך את העצם, וככה האגודל זז.',
+ 'דלקת':'התגובה הראשונה של הגוף לפציעה: דם, חום ונפיחות שמביאים למקום חומרים שמנקים ובונים.',
+ 'שלב הבנייה':'השבועות שבהם הגוף בונה רקמה חדשה במקום הפגועה. בערך מיום 6 עד שבוע 6.'};
+const w=t=>`<button class="w" data-w="${t}">${t}</button>`;
+const acc=(cls,title,body)=>`<div class="acc ${cls}"><button>${title}<i>⌄</i></button><div class="body">${body}</div></div>`;
+const g=x=>`<span class="grade">${x}</span>`;
+const INFO=[
+ {sec:'מה קורה בפנים עכשיו',icon:'hand',title:'הגוף בונה עכשיו רצועה חדשה',
+  plain:`אתה ב${w('שלב הבנייה')}. הגוף טווה את ה${w('רצועה')} מחדש מחוטי ${w('קולגן')} חדשים. החוטים האלה עוד רכים ומבולגנים, כמו חבל שרק התחילו לקלוע.`,
+  me:`<p>האגודל יכול להרגיש טוב יותר ממה שהוא באמת: הכאב יורד לפני שהרצועה חזקה. אם עכשיו משהו דוחף את האגודל פנימה, לכיוון כף היד, החוטים החדשים נמתחים, והרצועה עלולה להחלים ארוכה מדי. התוצאה: אגודל רופף, לאורך זמן.</p>`,
+  help:`<ol><li>הגבס עליך כל הזמן. גם במקלחת: שקית.</li><li>להזיז את כל מה שמותר: אצבעות, מרפק, כתף, יד שמאל. זה שומר על השריר בזמן שהיד בגבס.</li><li>חלבון בכל ארוחה (בכרטיס "לקחת קולגן?").</li><li>לישון מספיק.</li></ol>`,
+  worse:`<ul><li>להוציא את היד מהגבס "רק לרגע".</li><li>לאחוז בכוס רחבה או לפתוח צנצנת ביד ימין.</li><li>להישען על היד, או לדחוף איתה דלת.</li><li>אגרוף בשק עם יד ימין, גם "חלש".</li></ul>`,
+  src:`<ul><li>Hsu ואחרים 2010 ${g('C')}: שלבי הריפוי של רצועות.</li><li>Patel 2010 ${g('C')}: טיפול בפגיעות ברצועות האגודל.</li></ul><p>הטווחים נבדקו ברצועות אחרות, לא באגודל.</p>`},
+ {sec:'אוכל, שינה ותרופות',icon:'protein',title:'לקחת קולגן? אפשר. זה לא קסם',
+  plain:`${w('קולגן')} הוא החומר שהרצועה עשויה ממנו. אבל כשאוכלים אותו, הוא לא נשלח ישר לאגודל: הגוף מפרק אותו לאבני בניין, כמו כל חלבון אחר.`,
+  me:`<p>במחקר קטן, 15 גרם ג׳לטין עם ויטמין C שעה לפני פעילות הכפילו בדם סימן לייצור קולגן. אבל אין מחקר שמראה שרצועה פגועה אצל בן אדם החלימה מהר יותר בגלל זה. מה שכן מוכח: מספיק חלבון בכלל.</p>`,
+  help:`<ol><li><b>העיקר:</b> חלבון, 1.6 עד 2 גרם לכל ק״ג משקל ביום, מחולק ל-4 ארוחות. ${g('A–B')}</li><li>לא להוריד אוכל בזמן הפציעה. התיקון צורך אנרגיה.</li><li>אם בא לך קולגן: 15 גרם עם פרי הדר, שעה לפני התרגילים. זול ובטוח, והתועלת לא מוכחת. ${g('B')}</li></ol>`,
+  worse:`<ul><li>אלכוהול: מוריד ייצור חלבון בשריר ב-24% עד 37%. ${g('B')}</li><li>עישון: מעלה סיבוכים בריפוי. ${g('A')}</li><li>דיאטה חריפה עכשיו.</li></ul>`,
+  src:`<ul><li>Shaw ואחרים 2017 ${g('B')}: 8 משתתפים, ג׳לטין עם ויטמין C.</li><li>Lis ו-Baar 2019 ${g('B')}: 10 משתתפים.</li><li>Khatri ואחרים 2021 ${g('A')}: סקירה של 15 ניסויים.</li><li>Tipton 2015 ${g('A')}: תזונה בפציעות ספורט.</li></ul>`},
+ {sec:'אוכל, שינה ותרופות',icon:'swell',title:'הדלקת היא חלק מהתיקון',
+  plain:`הנפיחות והחום בימים הראשונים הם ה${w('דלקת')}: הגוף שולח למקום צוות ניקיון ובנייה. זו לא תקלה.`,
+  me:`<p>נפיחות קלה שיורדת לאט היא בסדר. מה שלא בסדר: נפיחות שגדלה, אצבעות חיוורות או כחולות, או לחץ חזק בתוך הגבס. אז מתקשרים לרופא.</p>`,
+  help:`<ol><li>להרים את היד מעל גובה הלב כשיושבים או שוכבים.</li><li>להזיז את האצבעות כמה פעמים בשעה.</li><li>קרח מותר אם כואב, לא חובה. ${g('C')}</li><li>לפני כדורים נגד דלקת (כמו איבופרופן), לשאול את המומחה. השאלה כבר ברשימה שלך.</li></ol>`,
+  worse:`<ul><li>לקחת נוגדי דלקת כל יום כשגרה, בלי שהרופא אמר. ${g('C')}</li><li>יד שתלויה למטה כל היום.</li></ul>`,
+  src:`<ul><li>Dubois ו-Esculier 2020 ${g('C')}: PEACE &amp; LOVE, טיפול בפציעות רקמה רכה.</li><li>Chen ו-Dragoo 2013 ${g('C')}: נוגדי דלקת עד שבועיים ברקמה רכה, לא נמצא נזק ברור.</li><li>Constantinescu 2019 ${g('A')}: אין מספיק נתונים להכריע.</li></ul>`}];
+function infoCard(x){return `<div class="info"><div class="head"><h3><svg class="svg-i"><use href="#i-${x.icon}"/></svg>${x.title}</h3><p class="plain">${x.plain}</p></div>
+ ${acc('','מה זה אומר עליי?',x.me)}${acc('help','מה אני יכול לעשות כדי לעזור?',x.help)}${acc('worse','מה מחמיר?',x.worse)}${acc('','מאיפה זה?',x.src)}</div>`;}
+const V={
+ today(){const n=Object.values(S.done).filter(Boolean).length,sets=S.sets.wrist+S.sets.fingers+S.sets.left;
+  const t=(id,icon,title,sub)=>`<button class="task ${S.done[id]?'done':''}" data-task="${id}"><span class="box"><svg class="svg-i"><use href="#i-check"/></svg></span><span class="tt"><b>${title}</b><span>${sub}</span></span><span class="go">‹</span></button>`;
+  return `<div class="dayline"><span class="daynum">08</span><span class="ph">יום 8 · ${w('שלב הבנייה')}</span></div>
+  <button class="nextst" data-goto="road"><span>התחנה הבאה: <b>תוצאות MRI</b> · מחר</span><span>‹</span></button>
+  <span class="kind do"><svg class="svg-i"><use href="#i-check"/></svg>לעשות היום</span>
+  ${t('ex','hand','תרגילים',`${sets} מתוך 9 סטים · בערך 6 דקות`)}
+  ${t('measure','pain','שלושה מדדים',`כאב, נפיחות, מה הצלחת · 30 שניות`)}
+  ${t('journal','journal','שתי שורות לראש',`מה מדאיג, וניצחון קטן · דקה`)}
+  <p class="tally">${n===3?'סיימת את היום. מה שנשאר: מנוחה, יד מורמת ושינה.':`${n} מתוך 3 הושלמו`}</p>
+  <span class="kind read"><svg class="svg-i"><use href="#i-journal"/></svg>לקרוא · לא חובה</span>
+  <div class="readcard"><h3><svg class="svg-i"><use href="#i-hand"/></svg>${INFO[0].title}</h3><p>החוטים החדשים עוד רכים. האגודל ירגיש טוב יותר ממה שהוא באמת.</p>
+   <button class="more" data-goto="learn">להבין עוד, ומה אני יכול לעשות ←</button></div>`;},
+ learn(){let out='',last='';INFO.forEach(x=>{if(x.sec!==last){out+=`<p class="sec">${x.sec}</p>`;last=x.sec;}out+=infoCard(x);});
+  return `<span class="kind read"><svg class="svg-i"><use href="#i-journal"/></svg>לקרוא · לפי מה שמעניין אותך</span>
+   <p class="tally" style="margin-top:8px">מילה עם קו מנוקד: לחיצה מסבירה אותה.</p>${out}
+   <p class="sec">הפציעה שלך</p><div class="ph-note">כאן יהיו: איפה בדיוק (האטלס והאיור), מה זה RCL, מתי כואב ולמה, ומה ה-MRI יגיד. באותו מבנה של כפתורים.</div>`;},
+ ex(){return `<span class="kind do"><svg class="svg-i"><use href="#i-check"/></svg>תרגילים</span><div class="ph-note">בהדגמה הזו לא בנוי. כאן תהיה רשימת התרגילים עם האנימציות והחץ לבא, כמו היום, אבל בלשונית משלה.</div>`;},
+ road(){return `<div class="ph-note">בהדגמה הזו לא בנוי. כאן יהיה לוח התחנות, מהפגיעה ועד ספארינג.</div>`;},
+ more(){return `<div class="ph-note">בהדגמה הזו לא בנוי. כאן: מצב קצר או מלא, יום או לילה, ייצוא, ודגלים אדומים.</div>`;}};
+let screen='today';
+function render(){$('#main').innerHTML=V[screen]();$$('#nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.s===screen));
+ $$('#nav button').forEach(b=>b.getAttribute('aria-current')!==null&&b.setAttribute('aria-current','page'));bind();}
+function go(s){screen=s;render();scrollTo(0,0);}
+function pop(t){const p=$('#pop');p.innerHTML=`<b>${t}</b>${GLOSS[t]}`;p.classList.add('show');clearTimeout(pop.t);pop.t=setTimeout(()=>p.classList.remove('show'),6000);}
+function openSheet(h){$('#sheet').innerHTML=`<div class="grab"></div><div class="in">${h}</div>`;$('#sheet').classList.add('open');$('#sheetbg').style.display='block';}
+function closeSheet(){$('#sheet').classList.remove('open');$('#sheetbg').style.display='none';render();}
+const TASKS={
+ ex(){const L=[['wrist','מרפק וכתף'],['fingers','אצבעות 2–5'],['left','יד שמאל']];
+  openSheet(`<h2>תרגילים · היום</h2>${L.map(([k,n])=>`<div class="row"><b>${n}</b><button class="cnt2 ${S.sets[k]>=3?'full':''}" data-set="${k}">${S.sets[k]}/3</button></div>`).join('')}
+   <p class="tally" style="margin:10px 0 0">בגרסה האמיתית: לחיצה על שם התרגיל פותחת את האנימציה.</p><button class="done-btn" id="close">סגור</button>`);
+  $$('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;if(S.sets[k]<3)S.sets[k]++;b.textContent=S.sets[k]+'/3';b.classList.toggle('full',S.sets[k]>=3);S.done.ex=Object.values(S.sets).every(v=>v>=3);});
+  $('#close').onclick=closeSheet;},
+ measure(){openSheet(`<h2>שלושה מדדים</h2><label><b>כאב עכשיו</b> (0–10)</label><input type="range" min="0" max="10" value="3"><p class="tally" style="margin:14px 0 0">כאן גם: היקף סביב מפרק האגודל, ומה הצלחת לעשות היום.</p><button class="done-btn" id="ok">שמור ✓</button>`);
+  $('#ok').onclick=()=>{S.done.measure=true;closeSheet();};},
+ journal(){openSheet(`<h2>שתי שורות לראש</h2><label class="hint">מה מדאיג אותך היום, ומה מזה בשליטתך?</label><textarea></textarea><button class="done-btn" id="ok">שמור ✓</button>`);
+  $('#ok').onclick=()=>{S.done.journal=true;closeSheet();};}};
+function bind(){$$('[data-task]').forEach(b=>b.onclick=()=>TASKS[b.dataset.task]());
+ $$('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
+ $$('.acc>button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));
+ $$('[data-w]').forEach(b=>b.onclick=e=>{e.stopPropagation();pop(b.dataset.w);});}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+$('#sheetbg').onclick=closeSheet;$('#pop').onclick=()=>$('#pop').classList.remove('show');
+render();
+</script>
+</body>
+</html>
