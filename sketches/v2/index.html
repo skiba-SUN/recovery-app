@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>החלמה · 5 סגנונות איור לתרגילים</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F0E7;--card:#FFFDF8;--ink:#15140F;--ink2:#46423A;--soft:#6F685A;--line:#D8D0BF;--sky:#5FB2F7;--blue:#1F6AA8;--amber:#E89A2E;--skin:#EFD3B5;--skin2:#D9B08C;--cast:#F4F0E7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.45}
+header{padding:18px 18px 6px;max-width:520px;margin:0 auto}
+h1{font-size:24px}header p{color:var(--ink2);margin-top:6px}
+.how{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px;margin:14px 0 0;box-shadow:4px 4px 0 var(--sky)}
+.how b{display:block;font-size:17px;margin-bottom:4px}
+.how .tech{font-size:13px;color:var(--soft);margin-top:6px}
+.opt{max-width:520px;margin:18px auto;padding:0 14px}
+.opt h2{font-size:20px;display:flex;gap:10px;align-items:center}
+.opt h2 span{background:var(--ink);color:var(--paper);border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font-size:16px;flex:none}
+.stage{background:var(--card);border:2px solid var(--ink);border-radius:18px;margin-top:10px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;direction:ltr}
+.cap{display:flex;justify-content:space-between;padding:8px 14px;border-top:1.5px solid var(--line);font-weight:800}
+.cap small{font-weight:600;color:var(--soft)}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:15px}
+.pc div{background:var(--card);border-radius:12px;padding:8px 10px;border:1px solid var(--line)}
+.pc b{display:block;font-size:13px;color:var(--soft)}
+footer{max-width:520px;margin:20px auto 40px;padding:0 18px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header>
+ <h1>5 סגנונות איור: אותו תרגיל</h1>
+ <p>התרגיל: גלישת גידים, אצבעות 2–5, עם גבס מהאמה. כל הסגנונות בנויים מקווים ומחלקים, אז כולם יכולים לזוז באנימציה.</p>
+ <div class="how"><b>ככה ההסבר יישמע בכל התרגילים (שפה של כיתה ג׳):</b>
+  היד מונחת על הצד, הזרת על השולחן והגבס נשאר. מתחילים עם אצבעות ישרות, כמו להגיד "עצור". מקפלים רק את שני הפרקים העליונים, כמו וו של מתלה. אחר כך סוגרים לאגרוף, ופותחים לאט.
+  <div class="tech">במונחים מקצועיים: עמדת אולנרית, כיפוף PIP ו-DIP (אגרוף וו), ואז כיפוף MCP (אגרוף מלא). מישור סגיטלי של האצבעות.</div></div>
+</header>
+<div id="opts"></div>
+<footer><b>אפשרות נוספת, לא איור:</b> סרטון קצר של היד השמאלית שלך עושה את התרגיל, מצולם מהצד. הכי ברור, אבל צריך לצלם כל תרגיל, ואין אפשרות לשנות אותו אוטומטית לפי הגבס.</footer>
+<script>
+const P=(x,y)=>[x,y],rad=d=>d*Math.PI/180;
+const add=(p,L,deg)=>[p[0]+L*Math.cos(rad(deg)),p[1]+L*Math.sin(rad(deg))];
+const f=n=>n.toFixed(1);
+// finger outline: joints -> tapered capsule path (rounded tip)
+function fingerPath(pts,w){const L=[],R=[];
+  for(let i=0;i<pts.length;i++){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,pts.length-1)];
+    let dx=b[0]-a[0],dy=b[1]-a[1];const d=Math.hypot(dx,dy)||1;const nx=-dy/d,ny=dx/d,h=w[i]/2;
+    L.push([pts[i][0]+nx*h,pts[i][1]+ny*h]);R.push([pts[i][0]-nx*h,pts[i][1]-ny*h]);}
+  const t=pts[pts.length-1],r=w[w.length-1]/2;
+  return `M${L.map(p=>f(p[0])+','+f(p[1])).join(' L')} A${r},${r} 0 0 1 ${f(R[R.length-1][0])},${f(R[R.length-1][1])} L${R.slice().reverse().map(p=>f(p[0])+','+f(p[1])).join(' L')} Z`;}
+function cap(F,fill,ink,sw,op=1){let o='';const C=fill==='none'?'#FFFDF8':fill;
+  for(let i=0;i<3;i++)o+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="${ink}" stroke-width="${W[i]+sw*2}" stroke-linecap="round" opacity="${op}"/>`;
+  for(let i=0;i<3;i++)o+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="${C}" stroke-width="${W[i]}" stroke-linecap="round" opacity="${op}"/>`;
+  return o;}
+function finger(base,pose,len,k=1){const [m,p,d]=pose;const a0=180-m,a1=a0-p,a2=a1-d;
+  const j1=add(base,len[0]*k,a0),j2=add(j1,len[1]*k,a1),t=add(j2,len[2]*k,a2);return [base,j1,j2,t];}
+const POSES=[{n:'ישר',v:[0,0,0]},{n:'וו',v:[0,95,75]},{n:'אגרוף',v:[85,100,70]},{n:'ישר',v:[0,0,0]}];
+function lerpPose(t){const seg=POSES.length-1,x=Math.max(0,Math.min(t*seg,seg-1e-6)),i=Math.floor(x),u=(1-Math.cos((x-i)*Math.PI))/2;
+  return {v:POSES[i].v.map((a,k)=>a+(POSES[i+1].v[k]-a)*u),n:u<.5?POSES[i].n:POSES[i+1].n};}
+// geometry shared by all styles
+const MCP=P(178,100), W=[24,21,18,15.5], LEN=[60,37,28];
+const BACK=[{dx:-4,dy:-6,k:1.06},{dx:2,dy:-11,k:.97},{dx:8,dy:-15,k:.82}];
+const palm=`M330,74 C300,72 250,74 214,80 C190,83 170,88 166,102 C163,116 176,124 196,126 L240,128 C270,134 300,138 330,140 Z`;
+const cast=`M262,70 L400,64 L400,150 L262,146 C250,145 238,140 230,134 L206,134 C196,134 190,126 196,118 C202,112 214,112 226,114 L248,116 C252,100 254,82 262,70 Z`;
+function nail(pts,col,op=1){const a=pts[2],b=pts[3],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),nx=-dy/d,ny=dx/d;
+  const s=[a[0]+dx*.45+nx*5,a[1]+dy*.45+ny*5],e=[b[0]-dx*.05+nx*4,b[1]-dy*.05+ny*4];
+  return `<line x1="${f(s[0])}" y1="${f(s[1])}" x2="${f(e[0])}" y2="${f(e[1])}" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${op}"/>`;}
+function crease(p,ang,col){const a=add(p,6,ang+90),b=add(p,9.5,ang+90);return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="1.4" stroke-linecap="round"/>`;}
+function arcAt(c,r,a0,a1,col,w=2.5){const s=add(c,r,a0),e=add(c,r,a1),big=Math.abs(a1-a0)>180?1:0,sw=a1<a0?0:1;
+  const tip=add(c,r,a1),dir=a1+(a1<a0?-90:90),h1=add(tip,7,dir+150),h2=add(tip,7,dir-150);
+  return `<path d="M${f(s[0])},${f(s[1])} A${r},${r} 0 ${big} ${sw} ${f(e[0])},${f(e[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${f(h1[0])},${f(h1[1])} L${f(tip[0])},${f(tip[1])} L${f(h2[0])},${f(h2[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+const lab=(x,y,t,col='#46423A',sz=13,anchor='middle')=>`<text x="${x}" y="${y}" font-family="Assistant" font-size="${sz}" font-weight="700" fill="${col}" text-anchor="${anchor}" direction="rtl">${t}</text>`;
+const table=c=>`<line x1="20" y1="178" x2="420" y2="178" stroke="${c}" stroke-width="2"/>`;
+
+const STYLES=[
+ {t:'קו נקי, כמו הוראות הרכבה',pro:'הכי ברור. מעט פרטים, רואים מיד מה זז.',con:'קצת קר. פחות "חי".',draw(v){
+  const ink='#15140F';let s=table('#D8D0BF');
+  BACK.forEach(b=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,LEN,b.k);s+=`${cap(F,`#fff`,`${ink}`,1.6,1)}`;});
+  s+=`<path d="${palm}" fill="#fff" stroke="${ink}" stroke-width="2.2"/>`;
+  const F=finger(MCP,v,LEN);s+=`${cap(F,`#fff`,`${ink}`,2.4,1)}`+nail(F,'#15140F',.5);
+  s+=`<path d="${cast}" fill="#fff" stroke="${ink}" stroke-width="2.2"/><path d="M300,68 L302,148 M340,66 L341,149" stroke="${ink}" stroke-width="1" opacity=".3"/>`;
+  const G=finger(MCP,[0,0,0],LEN);s+=`${cap(G,`#FFFDF8`,`#9A9282`,1,.22)}`;
+  if(v[1]>8)s+=arcAt(F[1],22,180-v[0]-10,180-v[0]-v[1]+5,'#1F6AA8');
+  s+=lab(330,40,'גבס');return s;}},
+ {t:'צבע שטוח עם צל',pro:'נראה כמו אפליקציית פיזיותרפיה מקצועית. עומק בלי בלגן.',con:'קצת יותר "מעוצב", פחות פרטי אנטומיה.',draw(v){
+  const ink='#3A2E22';let s=`<ellipse cx="220" cy="182" rx="170" ry="7" fill="#000" opacity=".07"/>`+table('#E2D9C6');
+  BACK.forEach((b,i)=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,LEN,b.k);s+=`${cap(F,`${['#D9B08C','#CFA37E','#C49673'][i]}`,`${ink}`,1.6,1)}`;});
+  s+=`<path d="${palm}" fill="#EFD3B5" stroke="${ink}" stroke-width="2"/><path d="M196,126 L240,128 C270,134 300,138 330,140 L330,128 C300,126 260,122 230,118 Z" fill="#D9B08C" opacity=".6"/>`;
+  const F=finger(MCP,v,LEN);s+=`${cap(F,`#EFD3B5`,`${ink}`,2,1)}`+nail(F,'#fff',.9);
+  [F[1],F[2]].forEach((p,i)=>s+=crease(p,180-v[0]-(i?v[1]:0),'#B98D68'));
+  s+=`<path d="${cast}" fill="#9CCBF5" stroke="#1F4E79" stroke-width="2"/><path d="M262,70 L400,64 L400,84 L264,88 Z" fill="#fff" opacity=".35"/>`;
+  if(v[1]>8)s+=arcAt(F[1],22,180-v[0]-10,180-v[0]-v[1]+5,'#E85D3B',3);
+  s+=lab(330,40,'גבס','#1F4E79');return s;}},
+ {t:'שרטוט טכני עם זוויות',pro:'מראה בדיוק כמה לכופף, עם שמות הפרקים.',con:'יותר מידע על המסך. פחות מתאים למי שלא אוהב מספרים.',draw(v){
+  const ink='#1F6AA8';let s=`<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16,0 L0,0 0,16" fill="none" stroke="#1F6AA8" stroke-width=".5" opacity=".18"/></pattern></defs><rect width="440" height="200" fill="url(#g)"/>`;
+  BACK.forEach(b=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,LEN,b.k);s+=`${cap(F,`none`,`${ink}`,1,.45)}`;});
+  s+=`<path d="${palm}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+  const F=finger(MCP,v,LEN);s+=`${cap(F,`#fff`,`${ink}`,2,1)}`;
+  s+=`<path d="${cast}" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="6 3"/>`;
+  F.slice(0,3).forEach(p=>s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.2" fill="#fff" stroke="${ink}" stroke-width="1.6"/>`);
+  const names=['בסיס האצבע','פרק אמצעי','פרק עליון'];
+  [[F[0],v[0]],[F[1],v[1]],[F[2],v[2]]].forEach(([p,a],i)=>{if(a>5)s+=lab(f(p[0]+(i===0?-6:-22)),f(p[1]-14),Math.round(a)+'°','#E85D3B',13);});
+  s+=lab(170,32,names[1]+' · '+names[2],ink,12)+lab(330,40,'גבס',ink);
+  if(v[1]>8)s+=arcAt(F[1],20,180-v[0]-8,180-v[0]-v[1]+5,'#E85D3B',2);return s;}},
+ {t:'רצף תנועה (שובל)',pro:'רואים את כל הדרך של האצבע בתמונה אחת, גם בלי אנימציה.',con:'כשהתנועה מסובכת, השובל מתחיל להיות עמוס.',draw(v,t){
+  const ink='#15140F';let s=table('#D8D0BF');
+  const trail=[0,.08,.16,.24,.33].map(x=>lerpPose(Math.min(t,.66)*x/.33*.5).v);
+  trail.forEach((pv,i)=>{const F=finger(MCP,pv,LEN);s+=`${cap(F,`#5FB2F7`,`#1F6AA8`,1,.1+i*.05)}`;});
+  BACK.forEach(b=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,LEN,b.k);s+=`${cap(F,`#F3E6D6`,`${ink}`,1.5,1)}`;});
+  s+=`<path d="${palm}" fill="#F7EBDD" stroke="${ink}" stroke-width="2"/>`;
+  const F=finger(MCP,v,LEN);s+=`${cap(F,`#F7EBDD`,`${ink}`,2.2,1)}`+nail(F,'#15140F',.4);
+  s+=`<path d="${cast}" fill="#fff" stroke="${ink}" stroke-width="2"/>`;
+  const tips=[];for(let x=0;x<=1.001;x+=.05){const q=finger(MCP,lerpPose(x*.66).v,LEN);tips.push(q[3]);}
+  s+=`<path d="M${tips.map(p=>f(p[0])+','+f(p[1])).join(' L')}" fill="none" stroke="#E89A2E" stroke-width="2" stroke-dasharray="3 4"/>`;
+  s+=lab(330,40,'גבס')+lab(150,34,'הדרך של קצה האצבע','#B7791F',12);return s;}},
+ {t:'שקוף עם עצמות',pro:'מחבר לאיור האנטומי: רואים איזה פרק זז ואיזה לא.',con:'הכי הרבה פרטים. בתרגיל עם הרבה פרקים זה עמוס.',draw(v){
+  const ink='#46423A';let s=table('#D8D0BF');
+  const bone=(F,op)=>{let o='';for(let i=0;i<3;i++)o+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="${op}"/><line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="#8A8170" stroke-width="5" stroke-linecap="round" opacity="${op*.55}"/>`;return o;};
+  BACK.forEach(b=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,LEN,b.k);s+=`${cap(F,`#EFD3B5`,`${ink}`,1.2,.7)}`;});
+  s+=`<path d="${palm}" fill="#EFD3B5" fill-opacity=".45" stroke="${ink}" stroke-width="1.8"/>`;
+  s+=`<line x1="182" y1="104" x2="300" y2="100" stroke="#8A8170" stroke-width="6" stroke-linecap="round" opacity=".45"/>`;
+  const F=finger(MCP,v,LEN);s+=`${cap(F,`#EFD3B5`,`${ink}`,2,1)}`+bone(F,1);
+  [[F[0],v[0]],[F[1],v[1]],[F[2],v[2]]].forEach(([p,a])=>s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${a>5?6:4}" fill="${a>5?'#E89A2E':'#fff'}" stroke="${ink}" stroke-width="1.4"/>`);
+  s+=`<path d="${cast}" fill="#F4F0E7" fill-opacity=".85" stroke="${ink}" stroke-width="2"/>`;
+  s+=lab(330,40,'גבס')+`<circle cx="96" cy="28" r="6" fill="#E89A2E" stroke="${ink}" stroke-width="1.4"/>`+lab(150,33,'= הפרק שזז עכשיו','#46423A',12);return s;}}
+];
+const box=document.getElementById('opts');
+STYLES.forEach((S,i)=>{const d=document.createElement('section');d.className='opt';
+  d.innerHTML=`<h2><span>${i+1}</span>${S.t}</h2><div class="stage"><svg viewBox="60 14 340 180" id="s${i}"></svg><div class="cap"><span id="n${i}">ישר</span><small>לחיצה: עצירה / המשך</small></div></div>
+   <div class="pc"><div><b>טוב ב</b>${S.pro}</div><div><b>פחות טוב</b>${S.con}</div></div>`;box.appendChild(d);
+  S.paused=false;d.querySelector('.stage').onclick=()=>S.paused=!S.paused;S.t0=0;});
+let last=performance.now();
+function frame(now){const dt=Math.max(0,now-last);last=now;
+  STYLES.forEach((S,i)=>{if(!S.paused)S.t0=(S.t0+dt/7000)%1;const lp=lerpPose(S.t0);
+    document.getElementById('s'+i).innerHTML=S.draw(lp.v,S.t0);document.getElementById('n'+i).textContent=lp.n;});
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
