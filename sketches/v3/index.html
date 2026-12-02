@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>החלמה · איור משולב: פשוט / מפורט</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F0E7;--card:#FFFDF8;--ink:#15140F;--ink2:#46423A;--soft:#6F685A;--line:#D8D0BF;--sky:#5FB2F7;--blue:#1F6AA8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Assistant,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:23px}p.sub{color:var(--ink2);margin-top:4px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px}
+.sw button{font:inherit;font-weight:800;min-height:46px;border:2px solid var(--ink);border-radius:12px;background:var(--card);cursor:pointer}
+.sw button.on{background:var(--ink);color:var(--paper)}
+.stage{background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--sky)}
+.stage svg{display:block;width:100%;height:auto;direction:ltr}
+.cap{padding:10px 14px;border-top:1.5px solid var(--line)}
+.cap b{display:block;font-size:19px}.cap small{color:var(--soft)}
+.how{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.how b{display:block;margin-bottom:4px}
+.tech{font-size:14px;color:var(--soft);margin-top:6px}
+.note{margin-top:14px;font-size:15px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+ <h1>איור משולב: 2 + 3 + 5</h1>
+ <p class="sub">צבע שטוח עם צל, ועם מתג: "פשוט" לכולם, "מפורט" עם עצמות, שמות הפרקים והזוויות.</p>
+ <div class="sw"><button data-m="simple" class="on">פשוט</button><button data-m="pro">מפורט</button></div>
+ <div class="stage"><svg viewBox="0 0 440 330" id="sv"></svg>
+  <div class="cap"><b id="pn">אצבעות ישרות</b><small>לחיצה על האיור: עצירה / המשך</small></div></div>
+ <div class="how" id="how"></div>
+ <p class="note">בפינה למעלה: איפה אתה יושב ומאיפה מסתכלים. העין מראה את נקודת המבט, והמסגרת המקווקוות מראה איזה חלק מוגדל באיור הגדול.</p>
+</main>
+<script>
+const rad=d=>d*Math.PI/180, f=n=>(+n).toFixed(1);
+const add=(p,L,deg)=>[p[0]+L*Math.cos(rad(deg)),p[1]+L*Math.sin(rad(deg))];
+// geometry: right hand, palm down, seen from the pinky side (person in profile, facing left)
+const MCP=[170,158], LEN=[58,36,27], W=[24,21,18];
+const BACK=[{dx:-2,dy:-6,k:1.12,c:'#CFA37E'},{dx:3,dy:-11,k:1.22,c:'#C49673'},{dx:7,dy:-15,k:1.14,c:'#B98A66'}]; // ring, middle, index behind
+const FRONT_K=.92; // little finger in front
+function finger(b,v,k){const a0=180-v[0],a1=a0-v[1],a2=a1-v[2];const j1=add(b,LEN[0]*k,a0),j2=add(j1,LEN[1]*k,a1),t=add(j2,LEN[2]*k,a2);return [b,j1,j2,t];}
+function cap(F,fill,ink,sw,op=1){let o='';for(let i=0;i<3;i++)o+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="${ink}" stroke-width="${W[i]+sw*2}" stroke-linecap="round" opacity="${op}"/>`;
+  for(let i=0;i<3;i++)o+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="${fill}" stroke-width="${W[i]}" stroke-linecap="round" opacity="${op}"/>`;return o;}
+function arcAt(c,r,a0,a1,col,w=3){const s=add(c,r,a0),e=add(c,r,a1),sw=a1<a0?0:1,tip=e,dir=a1+(a1<a0?-90:90),h1=add(tip,7,dir+150),h2=add(tip,7,dir-150);
+  return `<path d="M${f(s[0])},${f(s[1])} A${r},${r} 0 0 ${sw} ${f(e[0])},${f(e[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${f(h1[0])},${f(h1[1])} L${f(tip[0])},${f(tip[1])} L${f(h2[0])},${f(h2[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+const lab=(x,y,t,col='#46423A',sz=13,w=700,anchor='middle')=>`<text x="${f(x)}" y="${f(y)}" font-family="Assistant" font-size="${sz}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" direction="rtl">${t}</text>`;
+const POSES=[{n:'אצבעות ישרות, כמו "עצור"',v:[0,0,0]},{n:'וו: מקפלים רק את שני הפרקים העליונים',v:[0,95,75]},{n:'אגרוף מלא',v:[85,100,70]},{n:'פותחים לאט',v:[0,0,0]}];
+function pose(t){const n=POSES.length-1,x=Math.max(0,Math.min(t*n,n-1e-6)),i=Math.floor(x),u=(1-Math.cos((x-i)*Math.PI))/2;return{v:POSES[i].v.map((a,k)=>a+(POSES[i+1].v[k]-a)*u),n:u<.5?POSES[i].n:POSES[i+1].n};}
+
+// small context scene: person sitting at a table, profile, arm forward; eye = viewpoint; dashed box = zoomed area
+function context(pro){const ink='#46423A';let s=`<g transform="translate(8,8)"><rect width="150" height="92" rx="10" fill="#FFFDF8" stroke="#D8D0BF" stroke-width="1.5"/>`;
+  s+=`<line x1="14" y1="54" x2="96" y2="54" stroke="${ink}" stroke-width="3"/><line x1="24" y1="54" x2="24" y2="84" stroke="${ink}" stroke-width="2.5"/><line x1="88" y1="54" x2="88" y2="84" stroke="${ink}" stroke-width="2.5"/>`; // table
+  s+=`<path d="M120,60 L120,84 M106,60 L132,60 L132,36" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`; // chair
+  s+=`<circle cx="114" cy="20" r="8" fill="#EFD3B5" stroke="${ink}" stroke-width="2"/><path d="M114,28 L118,58 L102,60 L100,84" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`; // head, torso, leg
+  s+=`<path d="M114,34 L104,48 L58,50" fill="none" stroke="#EFD3B5" stroke-width="6" stroke-linecap="round"/><path d="M84,50 L58,50" stroke="#9CCBF5" stroke-width="7" stroke-linecap="round"/><path d="M58,50 L44,50" stroke="#EFD3B5" stroke-width="6" stroke-linecap="round"/>`; // arm, cast, hand
+  s+=`<rect x="36" y="40" width="54" height="18" rx="4" fill="none" stroke="#E85D3B" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+  s+=`<g transform="translate(62,74)"><path d="M-9,0 Q0,-7 9,0 Q0,7 -9,0 Z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><circle r="2.6" fill="${ink}"/></g><path d="M62,68 L62,60" stroke="${ink}" stroke-width="1.4" stroke-dasharray="2 2"/>`;
+  s+=lab(75,104-14,pro?'מבט מהצד של הזרת':'אתה מסתכל מהצד',ink,10.5,800);
+  return s+`</g>`;}
+let pro_v=null,mode='simple',t0=0,paused=false;
+function draw(t){const P=pose(t),v=P.v,pro=mode==='pro',ink='#3A2E22';let s='';
+  if(pro)s+=`<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16,0 L0,0 0,16" fill="none" stroke="#1F6AA8" stroke-width=".5" opacity=".14"/></pattern></defs><rect width="440" height="280" fill="url(#g)"/>`;
+  s+=`<g transform="translate(0,44)">`;
+  s+=`<ellipse cx="250" cy="246" rx="190" ry="6" fill="#000" opacity=".06"/><line x1="40" y1="242" x2="430" y2="242" stroke="#D8D0BF" stroke-width="2"/>`;
+  s+=`<path d="M262,196 Q270,190 300,190 L436,188 L436,242 L262,242 Q256,220 262,196 Z" fill="#E9E1D2" stroke="#CFC4AF" stroke-width="1.2"/>`+lab(360,226,'כרית','#8A8170',12,700); // pillow under forearm
+  BACK.forEach(b=>{const F=finger([MCP[0]+b.dx,MCP[1]+b.dy],v,b.k);s+=cap(F,b.c,ink,1.5);});
+  // palm (side view) + forearm in cast
+  s+=`<path d="M300,128 C262,126 214,130 186,138 C166,143 158,152 160,164 C162,176 178,180 200,180 L250,182 C276,184 296,186 300,186 Z" fill="#EFD3B5" stroke="${ink}" stroke-width="2"/>`;
+  s+=`<path d="M200,180 L250,182 C276,184 296,186 300,186 L300,174 C270,172 236,170 206,170 Z" fill="#D9B08C" opacity=".55"/>`;
+  if(pro){s+=`<line x1="178" y1="156" x2="292" y2="154" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/><line x1="178" y1="156" x2="292" y2="154" stroke="#8A8170" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;}
+  s+=`<path d="M292,120 L436,114 L436,196 L292,192 C284,170 284,142 292,120 Z" fill="#9CCBF5" stroke="#1F4E79" stroke-width="2"/><path d="M292,120 L436,114 L436,132 L292,136 Z" fill="#fff" opacity=".35"/>`;
+  const F=finger(MCP,v,FRONT_K);s+=cap(F,'#EFD3B5',ink,2);
+  // nail on the dorsal (top) side of the tip
+  {const a=F[2],b=F[3],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),nx=dy/d,ny=-dx/d;const s1=[a[0]+dx*.4+nx*6,a[1]+dy*.4+ny*6],e1=[b[0]+nx*5,b[1]+ny*5];
+   s+=`<line x1="${f(s1[0])}" y1="${f(s1[1])}" x2="${f(e1[0])}" y2="${f(e1[1])}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`;}
+  const moving=[v[0]>5,v[1]>5,v[2]>5];
+  if(pro){for(let i=0;i<3;i++)s+=`<line x1="${f(F[i][0])}" y1="${f(F[i][1])}" x2="${f(F[i+1][0])}" y2="${f(F[i+1][1])}" stroke="#8A8170" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+    for(let i=0;i<3;i++)s+=`<circle cx="${f(F[i][0])}" cy="${f(F[i][1])}" r="${moving[i]?6.5:4.5}" fill="${moving[i]?'#E89A2E':'#fff'}" stroke="${ink}" stroke-width="1.5"/>`;
+    for(let i=0;i<3;i++)s+=lab(F[i][0],F[i][1]+4,String(i+1),moving[i]?'#fff':'#15140F',9,800);
+    pro_v=v;}
+  else{ // simple: region brackets above
+    const br=(x1,x2,t,col)=>`<path d="M${x1},104 L${x1},98 L${x2},98 L${x2},104" fill="none" stroke="${col}" stroke-width="1.6"/>`+lab((x1+x2)/2,92,t,col,13,800);
+    s+=br(64,166,'אצבעות','#46423A')+br(170,290,'כף יד','#46423A')+br(296,430,'אמה (בגבס)','#1F4E79');}
+  if(v[1]>8)s+=arcAt(F[1],24,180-v[0]-10,180-v[0]-v[1]+6,'#E85D3B');
+  else if(v[0]>8)s+=arcAt(F[0],30,180-6,180-v[0]+6,'#E85D3B');
+  s+=`</g>`;
+  if(pro){const nm=[['MCP','בסיס האצבע'],['PIP','פרק אמצעי'],['DIP','פרק עליון']];
+    s+=`<rect x="8" y="292" width="424" height="32" rx="8" fill="#fff" stroke="#D8D0BF"/>`;
+    nm.forEach((n,i)=>{const x=430-i*142;s+=lab(x-6,313,`${i+1}. ${n[0]} ${n[1]}${v[i]>5?' '+Math.round(v[i])+'°':''}`,v[i]>5?'#B85A00':'#1F6AA8',11.5,800,'start');});
+    s+=lab(300,26,'מבט אולנרי (מצד הזרת)','#1F6AA8',12,800)+lab(300,42,'כיפוף במישור הסגיטלי','#1F6AA8',12,800);}
+  s+=context(pro);
+  return{s,n:P.n};}
+const HOW={simple:`<b>איך עושים</b>יושבים ליד שולחן. האמה עם הגבס על כרית, כף היד פונה לשולחן, והאצבעות בולטות מעבר לקצה הכרית. האגודל נשאר בגבס. (1) אצבעות ישרות, כמו להגיד "עצור". (2) מקפלים רק את שני הפרקים העליונים, כמו וו של מתלה. (3) סוגרים לאגרוף. (4) פותחים לאט. 3 שניות בכל תנוחה.`,
+ pro:`<b>איך עושים</b>יושבים ליד שולחן. האמה עם הגבס על כרית, כף היד פונה לשולחן (פרונציה), והאצבעות בולטות מעבר לקצה הכרית. רצף גלישת גידים: (1) יישור מלא, (2) אגרוף וו: כיפוף PIP ו-DIP בלי MCP, (3) אגרוף מלא: כיפוף MCP, PIP ו-DIP. 3 שניות בכל תנוחה.<div class="tech">מבט: לטרלי מהצד האולנרי של יד ימין. תנועת האצבעות: במישור הסגיטלי של היד. העיגול הכתום: הפרק שזז עכשיו. הזוויות: יעד משוער, לא מדידה.</div>`};
+function render(){const r=draw(t0);document.getElementById('sv').innerHTML=r.s;document.getElementById('pn').textContent=r.n;}
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('how').innerHTML=HOW[mode];render();});
+document.getElementById('how').innerHTML=HOW.simple;
+document.querySelector('.stage').onclick=()=>paused=!paused;
+let last=performance.now();
+function frame(now){const dt=Math.max(0,now-last);last=now;if(!paused)t0=(t0+dt/8000)%1;render();requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
