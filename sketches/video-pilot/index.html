@@ -24,12 +24,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .row{display:flex;align-items:center;gap:10px}
 .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#F4EFE6;color:#000;font-size:18px;cursor:pointer}
 input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
-.coach{position:absolute;right:12px;bottom:150px;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 3px rgba(242,161,90,.0),0 6px 18px rgba(0,0,0,.55);transition:box-shadow .15s;pointer-events:none}
-.coach.talk{box-shadow:0 0 0 3px rgba(242,161,90,.85),0 6px 18px rgba(0,0,0,.55)}
-.coach img{width:100%;height:100%;border-radius:50%;display:block}
 .start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;cursor:pointer;color:#fff;font:inherit}
 .start span{background:#F2A15A;color:#1A0E04;font-weight:800;font-size:18px;border-radius:999px;padding:14px 22px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .mute{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2E2A26;background:#1A1816;color:#F4EFE6;font-size:18px;cursor:pointer}
+.embed .top{display:none}
 .tm{font-size:13px;color:#9C9385;min-width:34px;text-align:center;direction:ltr}
 </style>
 </head>
@@ -38,7 +36,6 @@ input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
   <div class="top"><div><b>איך זה קרה, ואיפה זה נקרע</b><br><small>איור להמחשה, לא היד שלך · יד ימין, מבט מגב היד</small></div></div>
-  <div class="coach" id="coach"><img id="cimg" src="coach0.webp" alt="המאמן"></div>
   <button class="start" id="start" aria-label="להתחיל עם קול"><span>▶ להתחיל, עם קול</span></button>
   <div class="cap"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div></div>
  </div>
@@ -48,6 +45,7 @@ input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
  </div>
 </div>
 <script>
+if(/embed/.test(location.search))document.documentElement.classList.add('embed');
 /* Geometry is in the source image space (1536 x 2752). The thumb layer rotates about the centre of the
    first metacarpal head: the motion happens only at the MCP joint, as in the real injury. */
 const W=1536,H=2752,SC=1536/1024,PIV=[425,1655],THUMB_OFF=[180,836];
@@ -126,11 +124,11 @@ layout();
 const TT=()=>RS[4];
 function chOf(t){for(let i=3;i>=0;i--)if(t>=RS[i])return i;return 0;}
 function design(t){const i=chOf(t),u=clamp((t-RS[i])/R[i],0,1);return DS[i]+u*(DS[i+1]-DS[i]);}
-const chips=document.getElementById('chips'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),tm=document.getElementById('tm'),mu=document.getElementById('mu'),st=document.getElementById('start'),coach=document.getElementById('coach'),cimg=document.getElementById('cimg');
+const chips=document.getElementById('chips'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),tm=document.getElementById('tm'),mu=document.getElementById('mu'),st=document.getElementById('start');
 const ck=document.getElementById('ck'),ct=document.getElementById('ct'),cs=document.getElementById('cs');
 chips.innerHTML=CH.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
-let t=0,playing=false,muted=false,last=performance.now(),curCh=-1,mouth=-1;
-function setCap(i){if(i!==curCh){curCh=i;const c=CH[i];ck.textContent=c.k;ct.textContent=c.title;cs.textContent=c.sub;coach.style.bottom=(document.querySelector('.cap').offsetHeight+8)+'px';[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===i));}}
+let t=0,playing=false,muted=false,last=performance.now(),curCh=-1;
+function setCap(i){if(i!==curCh){curCh=i;const c=CH[i];ck.textContent=c.k;ct.textContent=c.title;cs.textContent=c.sub;[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===i));}}
 function stopAudio(){AUD.forEach(a=>a&&!a.paused&&a.pause());}
 function syncAudio(){const i=chOf(t),a=AUD[i],off=t-RS[i]-LEAD;
   AUD.forEach((x,j)=>{if(x&&j!==i&&!x.paused)x.pause();});
@@ -139,13 +137,10 @@ function syncAudio(){const i=chOf(t),a=AUD[i],off=t-RS[i]-LEAD;
   if(a.paused){a.currentTime=off;a.play().catch(()=>{});}
   else if(Math.abs(a.currentTime-off)>.25)t=RS[i]+LEAD+a.currentTime;   // the voice leads: keep pictures in sync with it
 }
-function setMouth(){const i=chOf(t),v=VO[String(i+1)];let m=0;
-  if(v&&playing&&!muted){const f=Math.floor((t-RS[i]-LEAD)*30);if(f>=0&&f<v.m.length)m=+v.m[f];}
-  if(m!==mouth){mouth=m;cimg.src='coach'+m+'.webp';coach.classList.toggle('talk',m>0);}}
 function setPlay(p){playing=p;pp.textContent=playing?'❚❚':(t>=TT()?'↺':'▶');pp.setAttribute('aria-label',playing?'עצירה':'ניגון');if(!p)stopAudio();}
 function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
   if(playing){t+=dt;if(t>=TT()){t=TT();setPlay(false);}syncAudio();}
-  sc.max=TT();sc.value=t;tm.textContent=`0:${String(Math.floor(t)).padStart(2,'0')}`;setCap(chOf(t));setMouth();draw(design(t));requestAnimationFrame(tick);}
+  sc.max=TT();sc.value=t;tm.textContent=`0:${String(Math.floor(t)).padStart(2,'0')}`;setCap(chOf(t));draw(design(t));requestAnimationFrame(tick);}
 function begin(){st.remove();if(t>=TT())t=0;setPlay(true);}
 st.onclick=begin;
 pp.onclick=()=>{if(st.isConnected)return begin();if(t>=TT())t=0;setPlay(!playing);};
@@ -156,7 +151,7 @@ window.__seek=x=>{if(st.isConnected)st.remove();t=x;setPlay(false);draw(design(t
 window.__design=design;window.__RS=()=>RS;
 addEventListener('resize',size);
 const LA=src=>new Promise(r=>{const a=new Audio();a.preload='auto';a.src=src;a.onloadedmetadata=()=>r(a);a.onerror=()=>r(null);setTimeout(()=>r(a.duration?a:null),4000);});
-Promise.all([L('base.webp'),L('thumb.webp'),L('cast.webp'),fetch('voice.json').then(r=>r.json()).catch(()=>({})),...[0,1,2].map(i=>L('coach'+i+'.webp'))]).then(async([b,th,c,vo])=>{
+Promise.all([L('base.webp'),L('thumb.webp'),L('cast.webp'),fetch('voice.json').then(r=>r.json()).catch(()=>({}))]).then(async([b,th,c,vo])=>{
   IMG={base:b,thumb:th,cast:c};VO=vo;
   AUD=await Promise.all([1,2,3,4].map(i=>LA('v'+i+'.mp3')));
   R=[0,1,2,3].map(i=>{const d=(VO[String(i+1)]||{}).dur||(AUD[i]&&AUD[i].duration)||0;return Math.max(DS[i+1]-DS[i],LEAD+d+TAIL);});layout();
