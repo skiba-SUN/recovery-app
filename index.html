@@ -308,6 +308,14 @@ ul.lesson{padding-inline-start:18px;font-size:16px}ul.lesson li{margin:6px 0}
 .exmode{margin:10px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.exmode button{min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--card);font-weight:800}.exmode button.on{background:var(--ink);color:var(--paper)}.exmode button:active{transform:scale(.97)}
 .stage svg{direction:ltr}
 
+/* explainer video card (3.12.2026) */
+.vidcard{position:relative;display:block;width:100%;margin-top:12px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;text-align:right;font:inherit;color:#F4EFE6;min-height:44px}
+.vidcard img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.92}
+.vidcard .vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-70%);width:58px;height:58px;border-radius:50%;background:#F2A15A;color:#1A0E04;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.vidcard .vtxt{position:absolute;inset:auto 0 0 0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;line-height:1.35}
+.vidcard .vtxt b{display:block;font-size:13px;color:#F2A15A}
+.vidframe{display:block;width:100%;height:min(76vh,760px);border:0;border-radius:14px;background:#000;margin-top:8px}
+
 /* ---- app additions ---- */
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 14px;font-size:15.5px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:center}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -892,7 +900,7 @@ window.MODULE = {
 <script>const ANAT={"riso": "<svg viewBox=\"0 0 320 360\" aria-label=\"איור: עצמות האגודל והרצועה שנפגעה\">\n <defs><filter id=\"off\"><feOffset dx=\"3\" dy=\"3\"/></filter></defs>\n <!-- skin silhouette -->\n <path d=\"M80,345 C78,300 90,270 92,250 L30,130 C22,112 44,92 58,104 L120,188 L128,46 C130,26 156,26 158,46 L162,32 C164,14 188,14 190,32 L194,42 C196,26 222,26 224,44 L228,72 C232,58 254,60 254,78 L250,200 C250,260 240,300 238,345 Z\" fill=\"#E4EEF6\" stroke=\"#15140F\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" opacity=\".9\"/>\n <!-- carpus -->\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.2\"/>\n <!-- fingers 2-5 bones (context, light) -->\n <g stroke=\"#15140F\" stroke-width=\"2\" fill=\"#FFFDF8\" opacity=\".55\">\n  <rect x=\"136\" y=\"150\" width=\"16\" height=\"92\" rx=\"8\"/><rect x=\"138\" y=\"88\" width=\"14\" height=\"56\" rx=\"7\"/><rect x=\"139\" y=\"48\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"166\" y=\"140\" width=\"16\" height=\"100\" rx=\"8\"/><rect x=\"168\" y=\"74\" width=\"14\" height=\"60\" rx=\"7\"/><rect x=\"169\" y=\"34\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"196\" y=\"148\" width=\"15\" height=\"94\" rx=\"7\"/><rect x=\"198\" y=\"84\" width=\"13\" height=\"58\" rx=\"6\"/>\n  <rect x=\"224\" y=\"160\" width=\"14\" height=\"84\" rx=\"7\"/><rect x=\"226\" y=\"104\" width=\"12\" height=\"50\" rx=\"6\"/>\n </g>\n <!-- thumb bones: metacarpal, proximal, distal -->\n <g transform=\"rotate(-28 118 240)\">\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"108\" y=\"84\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <!-- tendon along the back of the thumb -->\n  <path d=\"M115,236 L115,122\" stroke=\"#1F6AA8\" stroke-width=\"3\" stroke-dasharray=\"7 4\" stroke-linecap=\"round\"/>\n  <!-- UCL (other side) -->\n  <rect x=\"125\" y=\"154\" width=\"7\" height=\"22\" rx=\"3.5\" fill=\"#B9B2A3\" stroke=\"#15140F\" stroke-width=\"1.4\"/>\n  <!-- RCL (injured) -->\n  <circle cx=\"101\" cy=\"165\" r=\"15\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"2\" opacity=\".45\"><animate attributeName=\"r\" values=\"12;20;12\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".6;0;.6\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n  <rect x=\"97\" y=\"153\" width=\"8\" height=\"24\" rx=\"4\" fill=\"#D9483B\" stroke=\"#15140F\" stroke-width=\"1.6\"/>\n </g>\n <!-- arrow: thumb pushed inward (toward index) stretches RCL -->\n <path d=\"M30,92 Q70,60 108,78\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <path d=\"M100,68 L110,79 L96,86\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <!-- labels -->\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" fill=\"#15140F\">\n  <path d=\"M64,184 L36,282\" stroke=\"#D9483B\" stroke-width=\"1.5\"/><text x=\"8\" y=\"298\" text-anchor=\"start\" fill=\"#D9483B\">RCL: הרצועה שנפגעה</text>\n  <path d=\"M110,196 L150,300\" stroke=\"#1F6AA8\" stroke-width=\"1.5\"/><text x=\"152\" y=\"314\" text-anchor=\"middle\" fill=\"#1F6AA8\">גיד מיישר</text>\n  <text x=\"10\" y=\"54\" text-anchor=\"start\" fill=\"#D9483B\">דחיפה פנימה מותחת את הרצועה</text>\n  \n </g>\n</svg>", "atlas": "<svg viewBox=\"-10 110 440 440\" aria-label=\"Gray's Anatomy 1918, יד ימין, עם סימון הרצועה\"><image href=\"gray220.png\" x=\"0\" y=\"0\" width=\"733\" height=\"900\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" opacity=\".5\"><animate attributeName=\"r\" values=\"30;48;30\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".7;0;.7\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n<path d=\"M150,470 L118,332\" stroke=\"#15140F\" stroke-width=\"3\"/><rect x=\"40\" y=\"466\" width=\"330\" height=\"48\" rx=\"12\" fill=\"#15140F\"/>\n<text x=\"205\" y=\"498\" text-anchor=\"middle\" font-family=\"Assistant\" font-weight=\"800\" font-size=\"24\" fill=\"#fff\">כאן: הרצועה שנפגעה (RCL)</text></svg>", "phases": "<svg viewBox=\"0 0 330 130\" aria-label=\"שלבי ריפוי\">\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" text-anchor=\"middle\">\n  <!-- inflammation (right, RTL start) -->\n  <rect x=\"226\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"#D9483B\"><circle cx=\"250\" cy=\"40\" r=\"5\"/><circle cx=\"270\" cy=\"56\" r=\"6\"/><circle cx=\"292\" cy=\"38\" r=\"4\"/><circle cx=\"300\" cy=\"66\" r=\"5\"/><circle cx=\"256\" cy=\"74\" r=\"4\"/><circle cx=\"280\" cy=\"82\" r=\"3.5\"/></g>\n  <path d=\"M236,30 L252,52 M300,28 L288,50\" stroke=\"#15140F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <text x=\"274\" y=\"120\" fill=\"#D9483B\">דלקת</text>\n  <!-- proliferation -->\n  <rect x=\"117\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"none\" stroke=\"#E89A2E\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M128,40 Q150,20 170,52 T204,40\"/><path d=\"M130,70 Q160,50 176,80\"/><path d=\"M146,28 Q140,60 160,90\"/><path d=\"M180,30 Q196,60 188,88\"/><path d=\"M130,56 L200,64\"/></g>\n  <text x=\"165\" y=\"120\" fill=\"#B7791F\">בנייה</text>\n  <!-- remodeling -->\n  <rect x=\"8\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g stroke=\"#13958F\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M20,30 L92,30\"/><path d=\"M20,42 L92,42\"/><path d=\"M20,54 L92,54\"/><path d=\"M20,66 L92,66\"/><path d=\"M20,78 L92,78\"/></g>\n  <path d=\"M14,90 L32,90 M84,90 L98,90\" stroke=\"#15140F\" stroke-width=\"2\"/><path d=\"M28,86 L34,90 L28,94 M88,86 L82,90 L88,94\" fill=\"none\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <text x=\"56\" y=\"120\" fill=\"#13958F\">חיזוק</text>\n </g>\n</svg>"};
 </script>
 <script>
-const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261203-2129',TRIP_END:'2026-12-07'};
+const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261203-2143',TRIP_END:'2026-12-07'};
 const M=window.MODULE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -900,6 +908,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 /* ============ state (local first; server is source of truth when configured) ============ */
 const KEY='recovery_v1';
 let S=load();
+if(S.injury&&!S.injury.set&&(S.injury.immobSet||S.injury.notes&&S.injury.notes.length||S.injury.grade!=='unknown'))S.injury.set=true;
 function blank(){return{v:1,seenIntro:false,night:matchMedia('(prefers-color-scheme: dark)').matches,
   injury:{date:M.defaultInjuryDate||(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date()),grade:'unknown',ipApproved:false,notes:[],immob:'none',next:''},weight:null,days:{},stations:{},info:'',guess:null,
   server:{name:'',token:''},updated:0};}
@@ -918,19 +927,20 @@ const fmt=k=>{const d=parse(k);return `${d.getDate()}.${d.getMonth()+1}`;};
 const hasServer=()=>CONFIG.SERVER&&!CONFIG.SERVER.startsWith('/*');
 let syncT=null, syncState='';
 function api(action,body){return fetch(CONFIG.SERVER,{method:'POST',body:JSON.stringify(Object.assign({action},body))}).then(r=>r.json());}
-function queueSync(){if(!hasServer()||!S.server.token)return;clearTimeout(syncT);syncT=setTimeout(pushSync,1200);}
+let pulledOnce=false;
+function queueSync(){if(!hasServer()||!S.server.token||!pulledOnce)return;clearTimeout(syncT);syncT=setTimeout(pushSync,1200);}
 function pushSync(){syncState='שומר…';drawSync();
   api('save',{token:S.server.token,state:{injury:S.injury,weight:S.weight,days:S.days}}).then(r=>{
     syncState=r.ok?'נשמר בשרת '+new Date().toTimeString().slice(0,5):'השמירה נכשלה, ננסה שוב';drawSync();
     if(!r.ok)setTimeout(pushSync,15000);}).catch(()=>{syncState='אין קליטה. נשמר בטלפון, יעלה כשתהיה';drawSync();setTimeout(pushSync,20000);});}
 function drawSync(){const e=$('#sync');if(e)e.textContent=hasServer()?syncState:'השמירה כרגע רק בטלפון הזה';}
 function pullSync(){if(!hasServer()||!S.server.token)return Promise.resolve();
-  return api('load',{token:S.server.token}).then(r=>{if(!r.ok){if(r.err==='token'){S.server.token='';save();render();}return;}
+  return api('load',{token:S.server.token}).then(r=>{pulledOnce=true;if(!r.ok){if(r.err==='token'){S.server.token='';save();render();}return;}
     const st=r.state||{};
     // merge: per day, newest wins; settings: server wins unless local is newer
     Object.entries(st.days||{}).forEach(([k,v])=>{if(!S.days[k]||(v.t||0)>(S.days[k].t||0))S.days[k]=v;});
-    if(st.injury&&(r.updated||0)>(S.updated||0)){S.injury=st.injury;S.weight=st.weight;}
-    localStorage.setItem(KEY,JSON.stringify(S));render();}).catch(()=>{});}
+    if(st.injury&&(!S.injury.set||(+r.updated||0)>(S.updated||0))&&(st.injury.set||!S.injury.set)){S.injury=st.injury;if(st.weight!=null)S.weight=st.weight;if(st.injury.set){S.seenIntro=true;}}
+    localStorage.setItem(KEY,JSON.stringify(S));render();}).catch(()=>{pulledOnce=true;});}
 const touch=k=>{day(k).t=Date.now();};
 
 /* ============ derived ============ */
@@ -1237,7 +1247,7 @@ const EXTRA={
    <div class="row3x">${M.painMoves.map(([e,h,t])=>`<div><b>${e} ${h}</b><small>${t}</small></div>`).join('')}</div>`,
   traffic:()=>trafficHTML(),
   errors:()=>`<table class="tbl"><tr><th>טעות</th><th>למה זה מסוכן</th></tr>${M.techErrors.map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('')}</table>`,
-  map:()=>mapSVG(),
+  map:()=>`<button class="vidcard" data-act="explainer" aria-label="לצפות בסרטון: איך זה קרה ואיפה זה נקרע"><img src="explainer/poster.webp" alt="" loading="lazy"><span class="vplay">▶</span><span class="vtxt"><b>סרטון, 40 שניות</b>המאמן מסביר על יד אנטומית: הרצועה, הכוח, הקרע והגבס</span></button>`,
   moves:()=>`<table class="tbl"><tr><th>תנועה</th><th>חוזרת</th><th>התנאי</th></tr>
    ${M.moves.map(x=>`<tr><td><b>${x.m}</b><br><span class="hint">${x.w}</span></td><td>${x.back}</td><td>${x.crit}</td></tr>`).join('')}</table>`,
   rf:()=>`<div class="rf">${M.redflags.map(([h,t])=>`<div><b>${h}:</b> ${t}</div>`).join('')}</div>`,
@@ -1336,7 +1346,7 @@ function loginView(){return `<div class="flag"></div><div class="login"><h2>הח
 function bindLogin(){$('#lgo').onclick=()=>{const name=$('#lname').value.trim(),code=$('#lcode').value.trim();
   if(!/^\d{4}$/.test(code)){$('#lerr').textContent='הקוד הוא 4 ספרות.';return;}
   $('#lgo').textContent='נכנס…';api('login',{name,code}).then(r=>{if(!r.ok){$('#lerr').textContent=r.err==='code'?'הקוד לא נכון.':'משהו נכשל. נסה שוב.';$('#lgo').textContent='כניסה';return;}
-   S.server={name,token:r.token};save();pullSync().then(render);render();}).catch(()=>{$('#lerr').textContent='אין חיבור לשרת. נסה שוב בעוד רגע.';$('#lgo').textContent='כניסה';});};}
+   S.server={name,token:r.token};S.updated=0;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}pullSync().then(()=>{queueSync();render();});render();}).catch(()=>{$('#lerr').textContent='אין חיבור לשרת. נסה שוב בעוד רגע.';$('#lgo').textContent='כניסה';});};}
 
 /* ============ interactions ============ */
 function bind(){
@@ -1347,8 +1357,8 @@ function bind(){
   $$('[data-inc]').forEach(b=>b.onclick=e=>{e.stopPropagation();inc(b.dataset.inc,b);});
   $$('[data-info]').forEach(b=>b.onclick=()=>{S.info=b.dataset.info;save();render();});
   $$('[data-st]').forEach(b=>b.onclick=()=>openStation(b.dataset.st));
-  $$('[data-im]').forEach(b=>b.onclick=()=>{S.injury.immob=b.dataset.im;S.injury.immobSet=true;S.injury.notes.push({d:TODAY,t:'קיבוע: '+M.immobTypes[b.dataset.im]});save();render();toast('התוכנית עודכנה לפי הקיבוע.');});
-  const na=$('#nextAppt');if(na)na.onchange=()=>{S.injury.next=na.value;save();toast('התור נשמר. הוא יופיע במסך היום.');};
+  $$('[data-im]').forEach(b=>b.onclick=()=>{S.injury.immob=b.dataset.im;S.injury.immobSet=true;S.injury.set=true;S.injury.notes.push({d:TODAY,t:'קיבוע: '+M.immobTypes[b.dataset.im]});save();render();toast('התוכנית עודכנה לפי הקיבוע.');});
+  const na=$('#nextAppt');if(na)na.onchange=()=>{S.injury.next=na.value;S.injury.set=true;save();toast('התור נשמר. הוא יופיע במסך היום.');};
   $$('[data-goto]').forEach(b=>b.onclick=()=>{if(b.dataset.goto==='learn')S.learnSec='phase';go(b.dataset.goto);});
   $$('[data-ls]').forEach(b=>b.onclick=()=>{S.learnSec=b.dataset.ls;render();});
   $$('[data-anat]').forEach(b=>b.onclick=()=>{S.anat=b.dataset.anat;save();render();});
@@ -1358,8 +1368,8 @@ function bind(){
   $$('[data-sq]').forEach(b=>b.onclick=()=>{SRCQ[+b.dataset.sq]=+b.dataset.sv;render();});
   $$('[data-lesson]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.lesson));
   $$('[data-lsgo]').forEach(b=>b.onclick=()=>{S.learnSec=b.dataset.lsgo;go('learn');});
-  $$('#grade button').forEach(b=>b.onclick=()=>{S.injury.grade=b.dataset.g;save();render();});
-  const idt=$('#idate');if(idt)idt.onchange=()=>{if(idt.value){S.injury.date=idt.value;save();toast('תאריך הפגיעה עודכן.');}};
+  $$('#grade button').forEach(b=>b.onclick=()=>{S.injury.grade=b.dataset.g;S.injury.set=true;save();render();});
+  const idt=$('#idate');if(idt)idt.onchange=()=>{if(idt.value){S.injury.date=idt.value;S.injury.set=true;save();toast('תאריך הפגיעה עודכן.');}};
 }
 document.addEventListener('click',e=>{if(e.target.closest('button,[data-ex],[data-st],[data-task]')&&navigator.vibrate)try{navigator.vibrate(8);}catch(_){}} ,true);
 function bindCommon(root){
@@ -1367,6 +1377,8 @@ function bindCommon(root){
   root.querySelectorAll('[data-w]').forEach(b=>b.onclick=e=>{e.stopPropagation();gloss(b.dataset.w);});
 }
 const ACT={
+  explainer(){openSheet(`<div class="grab"></div><div class="ex-title">איך זה קרה, ואיפה זה נקרע</div><iframe class="vidframe" src="explainer/index.html?embed=1" title="סרטון הסבר על הפציעה" allow="autoplay"></iframe>`);
+    window.onSheetClose=()=>{const f=$('#sheet .vidframe');if(f)f.src='about:blank';};},
   traffic(){openSheet(`<div class="grab"></div><div class="ex-title">מה מותר היום, ומה לא</div><p class="ex-sub">${M.learn.find(x=>x.id==='traffic').plain}</p><div class="msheet">${trafficHTML()}</div><button class="btn" data-close>סגור</button>`);},
   rf(){openSheet(`<div class="grab"></div><div class="ex-title" style="color:var(--stop)">מתי לפנות מיד</div><p class="ex-sub"><b>${M.redflagsCall}</b></p>
     <div class="rf">${M.redflags.map(([h,t])=>`<div><b>${h}:</b> ${t}</div>`).join('')}</div><p class="src" style="padding:0 16px">${M.redflagsSrc}</p>
@@ -1393,8 +1405,8 @@ const ACT={
     window.onSheetClose=stop;
     show();},
   anatflip(){S.anat=(S.anat||'atlas')==='atlas'?'riso':'atlas';save();render();},
-  ip(){S.injury.ipApproved=!S.injury.ipApproved;if(S.injury.ipApproved)S.injury.notes.push({d:TODAY,t:'המטפל אישר כיפוף קצה האגודל (IP) בתוך הסד.'});save();render();},
-  note(){const t=$('#note').value.trim();if(!t)return;S.injury.notes.push({d:TODAY,t});save();render();toast('ההוראה נשמרה. היא גוברת על ברירת המחדל.');},
+  ip(){S.injury.ipApproved=!S.injury.ipApproved;S.injury.set=true;if(S.injury.ipApproved)S.injury.notes.push({d:TODAY,t:'המטפל אישר כיפוף קצה האגודל (IP) בתוך הסד.'});save();render();},
+  note(){const t=$('#note').value.trim();if(!t)return;S.injury.notes.push({d:TODAY,t});S.injury.set=true;save();render();toast('ההוראה נשמרה. היא גוברת על ברירת המחדל.');},
   weight(){const v=parseFloat($('#weight').value);if(v>30&&v<200){S.weight=v;save();render();}},
   export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='recovery_backup_'+TODAY+'.json';a.click();},
   logout(){S.server.token='';save();render();}
