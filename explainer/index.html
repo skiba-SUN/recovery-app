@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>איך זה קרה, ואיפה זה נקרע · פיילוט</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#F4EFE6;font-family:Assistant,system-ui,sans-serif;height:100%}
+.wrap{max-width:460px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;inset:auto 0 0 0;padding:14px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85) 40%);pointer-events:none}
+.cap .k{font-size:13px;font-weight:800;letter-spacing:.04em;color:#F2A15A}
+.cap .t{font-size:21px;font-weight:800;line-height:1.25;margin-top:2px}
+.cap .s{font-size:15px;color:#CFC6B8;margin-top:4px;line-height:1.35}
+.top{position:absolute;inset:0 0 auto 0;padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(rgba(0,0,0,.7),transparent);pointer-events:none}
+.top b{font-size:16px}.top small{font-size:12px;color:#9C9385}
+.bar{padding:8px 12px 14px;background:#0B0A09}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.chips button{flex:none;font:inherit;font-size:14px;font-weight:700;color:#CFC6B8;background:#1A1816;border:1px solid #2E2A26;border-radius:999px;padding:0 12px;min-height:44px;cursor:pointer}
+.chips button.on{background:#F2A15A;color:#1A0E04;border-color:#F2A15A}
+.row{display:flex;align-items:center;gap:10px}
+.play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#F4EFE6;color:#000;font-size:18px;cursor:pointer}
+input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
+.start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;cursor:pointer;color:#fff;font:inherit}
+.start span{background:#F2A15A;color:#1A0E04;font-weight:800;font-size:18px;border-radius:999px;padding:14px 22px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.mute{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2E2A26;background:#1A1816;color:#F4EFE6;font-size:18px;cursor:pointer}
+.embed .top{display:none}
+.tm{font-size:13px;color:#9C9385;min-width:34px;text-align:center;direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="top"><div><b>איך זה קרה, ואיפה זה נקרע</b><br><small>איור להמחשה, לא היד שלך · יד ימין, מבט מגב היד</small></div></div>
+  <button class="start" id="start" aria-label="להתחיל עם קול"><span>▶ להתחיל, עם קול</span></button>
+  <div class="cap"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div></div>
+ </div>
+ <div class="bar">
+  <div class="chips" id="chips"></div>
+  <div class="row"><button class="play" id="pp" aria-label="ניגון">▶</button><input type="range" id="sc" min="0" max="40" step="0.01" value="0" aria-label="ציר זמן"><span class="tm" id="tm">0:00</span><button class="mute" id="mu" aria-label="השתקה">🔊</button></div>
+ </div>
+</div>
+<script>
+if(/embed/.test(location.search))document.documentElement.classList.add('embed');
+/* Geometry is in the source image space (1536 x 2752). The thumb layer rotates about the centre of the
+   first metacarpal head: the motion happens only at the MCP joint, as in the real injury. */
+const W=1536,H=2752,SC=1536/1024,PIV=[425,1655],THUMB_OFF=[180,836];
+const O=[335,1640],I0=[318,1530];            // RCL: origin on the metacarpal head (radial side), insertion on the base of P1
+const TIP=[255,880],MAXDEG=15;
+const CH=[
+ {t:0,  k:'1 · הרצועה',  n:'הרצועה',  title:'ה-RCL: רצועה קצרה בצד החיצוני של האגודל', sub:'היא מחברת את עצם המסרק לעצם הבסיס של האגודל, בצד הרחוק מהאצבע המורה.'},
+ {t:4,  k:'2 · הכוח',    n:'הכוח',    title:'כוח דוחף את האגודל הצידה, לכיוון האצבע המורה', sub:'התנועה קורית במפרק הבסיס. הצד החיצוני נפתח, והרצועה נמתחת.'},
+ {t:9,  k:'3 · הקרע',    n:'הקרע',    title:'איפה זה נקרע: בדרך כלל ליד ראש עצם המסרק', sub:'בכ-70% מהקרעים שנותחו, הרצועה נתלשה מהקצה הזה (Morales-Restrepo 2021, 59 מטופלים).'},
+ {t:13, k:'4 · הגבס',    n:'למה גבס',  title:'הגבס מחזיק את האגודל ישר', sub:'כך שני הקצוות של הרצועה נשארים קרובים, ויכולים להתחבר מחדש.'}];
+const T=18;
+const L=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s;});
+const ease=t=>t<0?0:t>1?1:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rot(p,deg){const r=deg*Math.PI/180,dx=p[0]-PIV[0],dy=p[1]-PIV[1];return[PIV[0]+dx*Math.cos(r)-dy*Math.sin(r),PIV[1]+dx*Math.sin(r)+dy*Math.cos(r)];}
+
+/* the whole story as functions of time t (seconds) */
+function state(t){
+  const ang = t<4?0 : t<9? MAXDEG*seg(t,5,7.5) : t<13? MAXDEG : MAXDEG*(1-seg(t,13.2,14.4));
+  // camera: [centre x, centre y, zoom]
+  const keys=[[0,768,1500,1.0],[2.6,560,1450,1.9],[4,560,1300,1.55],[9,560,1350,1.6],[10.2,290,1590,2.7],[13,290,1590,2.7],[14.2,520,1650,1.25],[18,520,1650,1.25]];
+  let cam=keys[keys.length-1].slice(1);for(let i=0;i<keys.length-1;i++){const[a,...A]=keys[i],[b,...B]=keys[i+1];if(t>=a&&t<b){const e=seg(t,a,b);cam=A.map((v,j)=>lerp(v,B[j],e));break;}}
+  return{ang,cam,
+    band: clamp((t-1.2)/1,0,1),            // RCL appears
+    push: t>=4&&t<9.5? clamp((t-4.4)/.6,0,1)*(t>9?1-(t-9)/.5:1):0,
+    stretch: ang/MAXDEG,
+    tear: t>=9? clamp((t-9.6)/.8,0,1):0,
+    cast: t>=13? clamp((t-14.2)/1.2,0,1):0};
+}
+let IMG={},PX=1;const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+function band(ctx,a,b,w,col,glow){ctx.save();ctx.lineCap='round';ctx.shadowColor=col;ctx.shadowBlur=glow;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.restore();}
+function label(ctx,x,y,txt,col,size=40,align='right'){ctx.save();ctx.direction='rtl';ctx.font=`800 ${size}px Assistant, sans-serif`;ctx.textAlign=align;ctx.lineWidth=size*.18;ctx.strokeStyle='rgba(0,0,0,.85)';ctx.strokeText(txt,x,y);ctx.fillStyle=col;ctx.fillText(txt,x,y);ctx.restore();}
+function draw(t){
+  const s=state(t),cw=cv.width,ch=cv.height;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
+  // cover-fit the 9:16 image, then apply the camera
+  const fit=Math.max(cw/W,ch/H),z=fit*s.cam[2];PX=(Math.min(devicePixelRatio||1,2.5))/z;
+  ctx.setTransform(z,0,0,z,cw/2-s.cam[0]*z,ch/2-s.cam[1]*z);
+  ctx.drawImage(IMG.base,0,0,W,H);
+  ctx.save();ctx.translate(...PIV);ctx.rotate(s.ang*Math.PI/180);ctx.translate(-PIV[0],-PIV[1]);
+  ctx.drawImage(IMG.thumb,THUMB_OFF[0],THUMB_OFF[1],IMG.thumb.width*SC,IMG.thumb.height*SC);ctx.restore();
+  if(s.cast>0&&IMG.cast){ctx.globalAlpha=s.cast;ctx.drawImage(IMG.cast,0,0,W,H);ctx.globalAlpha=1;}
+  const I=rot(I0,s.ang),k=PX;
+  // RCL band: amber at rest, thinner and hotter as it stretches; split near the metacarpal head when torn
+  if(s.band>0){ctx.globalAlpha=s.band*(s.cast>0?1-.55*s.cast:1);
+    const col=s.tear>0?'#FF4A3D':s.stretch>.05?`rgb(255,${Math.round(190-90*s.stretch)},${Math.round(90-50*s.stretch)})`:'#F6B04A';
+    const w=lerp(20,11,s.stretch);
+    if(s.tear<=0||s.cast>.6){band(ctx,O,I,w,s.cast>.6?'#9BE28C':col,34);}
+    else{const g=.22*s.tear,p1=[lerp(O[0],I[0],g*0.2),lerp(O[1],I[1],g*0.2)],cut=.28;
+      const m1=[lerp(O[0],I[0],cut-g*.5),lerp(O[1],I[1],cut-g*.5)],m2=[lerp(O[0],I[0],cut+g*.5),lerp(O[1],I[1],cut+g*.5)];
+      band(ctx,O,m1,w,col,30);band(ctx,m2,I,w,col,30);
+      const pulse=.5+.5*Math.sin(t*6),c=[lerp(O[0],I[0],cut),lerp(O[1],I[1],cut)];
+      ctx.save();ctx.globalAlpha=s.tear*(.35+.45*pulse);ctx.fillStyle='#FF3B30';ctx.shadowColor='#FF3B30';ctx.shadowBlur=40;ctx.beginPath();ctx.arc(c[0],c[1],26+10*pulse,0,7);ctx.fill();ctx.restore();}
+    ctx.globalAlpha=1;
+    // labels (sizes compensate for zoom so they stay readable)
+    const lx=O[0]-20*k,ly=(O[1]+I[1])/2;
+    if(s.tear<=0&&s.cast<.6){label(ctx,lx,ly-6*k,'RCL',s.stretch>.05?'#FFB37A':'#F6B04A',22*k);if(s.stretch>.3)label(ctx,lx,ly+24*k,'נמתחת',`#FFC9A0`,16*k);}
+    if(s.tear>0&&s.cast<.6){label(ctx,lx-12*k,ly-4*k,'כ-70% נקרעים כאן','#FF8A80',19*k);label(ctx,lx-12*k,ly+20*k,'ליד ראש המסרק','#F4EFE6',15*k);}
+    if(s.cast>.6){label(ctx,lx,ly,'מתחברת מחדש','#B7F0A8',17*k);}
+    label(ctx,PIV[0]+20*k,PIV[1]+40*k,s.band>.5&&s.cam[2]>1.5?'עצם המסרק':'', '#CFC6B8',14*k,'left');
+  }
+  // push arrow: from outside the thumb toward the index finger, it rides along with the thumb
+  if(s.push>0){const tip=rot(TIP,s.ang),a=[tip[0]-170,tip[1]+40],b=[tip[0]-40,tip[1]+30];
+    ctx.save();ctx.globalAlpha=s.push;ctx.strokeStyle='#F2A15A';ctx.fillStyle='#F2A15A';ctx.lineWidth=18;ctx.lineCap='round';ctx.shadowColor='#F2A15A';ctx.shadowBlur=20;
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    ctx.beginPath();ctx.moveTo(b[0]+22*Math.cos(ang),b[1]+22*Math.sin(ang));ctx.lineTo(b[0]-30*Math.cos(ang-0.6),b[1]-30*Math.sin(ang-0.6));ctx.lineTo(b[0]-30*Math.cos(ang+0.6),b[1]-30*Math.sin(ang+0.6));ctx.closePath();ctx.fill();ctx.restore();
+    label(ctx,a[0]+60,a[1]-46,'כוח',`rgba(242,161,90,${s.push})`,18*PX,'center');}
+}
+/* Real time vs design time: each chapter lasts as long as its narration (plus a breath), and the
+   visual script above (designed on an 18 s grid) is stretched to fit it. */
+const DS=[0,4,9,13,18], LEAD=.45, TAIL=.9;
+let VO={},AUD=[],R=[11,10.5,7,13.5],RS=[];
+function layout(){RS=[0];R.forEach((d,i)=>RS.push(RS[i]+d));}
+layout();
+const TT=()=>RS[4];
+function chOf(t){for(let i=3;i>=0;i--)if(t>=RS[i])return i;return 0;}
+function design(t){const i=chOf(t),u=clamp((t-RS[i])/R[i],0,1);return DS[i]+u*(DS[i+1]-DS[i]);}
+const chips=document.getElementById('chips'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),tm=document.getElementById('tm'),mu=document.getElementById('mu'),st=document.getElementById('start');
+const ck=document.getElementById('ck'),ct=document.getElementById('ct'),cs=document.getElementById('cs');
+chips.innerHTML=CH.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+let t=0,playing=false,muted=false,last=performance.now(),curCh=-1;
+function setCap(i){if(i!==curCh){curCh=i;const c=CH[i];ck.textContent=c.k;ct.textContent=c.title;cs.textContent=c.sub;[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===i));}}
+function stopAudio(){AUD.forEach(a=>a&&!a.paused&&a.pause());}
+function syncAudio(){const i=chOf(t),a=AUD[i],off=t-RS[i]-LEAD;
+  AUD.forEach((x,j)=>{if(x&&j!==i&&!x.paused)x.pause();});
+  if(!a||muted||!playing)return;
+  if(off<0||off>=a.duration-.05){if(!a.paused)a.pause();return;}
+  if(a.paused){a.currentTime=off;a.play().catch(()=>{});}
+  else if(Math.abs(a.currentTime-off)>.25)t=RS[i]+LEAD+a.currentTime;   // the voice leads: keep pictures in sync with it
+}
+function setPlay(p){playing=p;pp.textContent=playing?'❚❚':(t>=TT()?'↺':'▶');pp.setAttribute('aria-label',playing?'עצירה':'ניגון');if(!p)stopAudio();}
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){t+=dt;if(t>=TT()){t=TT();setPlay(false);}syncAudio();}
+  sc.max=TT();sc.value=t;tm.textContent=`0:${String(Math.floor(t)).padStart(2,'0')}`;setCap(chOf(t));draw(design(t));requestAnimationFrame(tick);}
+function begin(){st.remove();if(t>=TT())t=0;setPlay(true);}
+st.onclick=begin;
+pp.onclick=()=>{if(st.isConnected)return begin();if(t>=TT())t=0;setPlay(!playing);};
+mu.onclick=()=>{muted=!muted;mu.textContent=muted?'🔇':'🔊';mu.setAttribute('aria-label',muted?'קול':'השתקה');if(muted)stopAudio();};
+sc.oninput=()=>{if(st.isConnected)st.remove();t=+sc.value;setPlay(false);};
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(st.isConnected)st.remove();stopAudio();t=RS[+b.dataset.i]+.01;setPlay(true);};
+window.__seek=x=>{if(st.isConnected)st.remove();t=x;setPlay(false);draw(design(t));setCap(chOf(t));};   // QA screenshots, real seconds
+window.__design=design;window.__RS=()=>RS;
+addEventListener('resize',size);
+const LA=src=>new Promise(r=>{const a=new Audio();a.preload='auto';a.src=src;a.onloadedmetadata=()=>r(a);a.onerror=()=>r(null);setTimeout(()=>r(a.duration?a:null),4000);});
+Promise.all([L('base.webp'),L('thumb.webp'),L('cast.webp'),fetch('voice.json').then(r=>r.json()).catch(()=>({}))]).then(async([b,th,c,vo])=>{
+  IMG={base:b,thumb:th,cast:c};VO=vo;
+  AUD=await Promise.all([1,2,3,4].map(i=>LA('v'+i+'.mp3')));
+  R=[0,1,2,3].map(i=>{const d=(VO[String(i+1)]||{}).dur||(AUD[i]&&AUD[i].duration)||0;return Math.max(DS[i+1]-DS[i],LEAD+d+TAIL);});layout();
+  size();requestAnimationFrame(tick);});
+</script>
+</body>
+</html>
