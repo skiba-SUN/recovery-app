@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>החלמה · ליין-ארט: 3 גרסאות</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF7F2;--card:#FFFDF8;--ink:#1F1D1A;--ink2:#46423A;--soft:#6B655C;--line:#D8D0BF;--acc:#D9622B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Assistant,system-ui,sans-serif;background:#F1ECE2;color:var(--ink);font-size:17px;line-height:1.45}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:23px}p.sub{color:var(--ink2);margin-top:4px;max-width:760px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ctl button{font:inherit;font-weight:800;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:var(--card);cursor:pointer}
+.ctl button.on{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.card h2{font-size:20px;padding:10px 14px 0}
+.card .d{font-size:15px;color:var(--soft);padding:0 14px 6px}
+.card svg{display:block;width:100%;height:auto;direction:ltr;background:var(--paper)}
+.cap{padding:8px 14px 12px;border-top:1.5px solid var(--line);font-weight:800}
+.note{margin-top:16px;font-size:15px;color:var(--ink2);max-width:760px}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none!important}}
+@keyframes pl{0%,100%{opacity:.22}50%{opacity:.5}}
+.pulse{animation:pl 1.6s ease-in-out infinite}
+</style>
+</head>
+<body>
+<main>
+ <h1>ליין-ארט לתרגילים: 3 גרסאות לבחירה</h1>
+ <p class="sub">אותו תרגיל (גלישת גידים), אותה תנועה, אותה זווית מבט כמו באיור שאושר: יד ימין, כף היד לשולחן על כרית, מסתכלים מהצד של הזרת. ההבדל רק בסגנון הקו. הצל האפור = התנוחה שממנה יצאנו.</p>
+ <div class="ctl">
+  <button id="play" class="on">⏸ עצירה</button>
+  <button id="tend">גידים מקווקווים (גרסה ב)</button>
+  <span id="poses"></span>
+ </div>
+ <div class="grid">
+  <div class="card"><h2>א · קו נקי</h2><div class="d">קו מתאר אחד בעובי אחיד, בלי פרטים פנימיים. הכי שקט וקריא.</div><svg viewBox="56 92 384 204" id="sA"></svg><div class="cap" id="cA"></div></div>
+  <div class="card"><h2>ב · קו + פרטים אנטומיים</h2><div class="d">כמו בספר אנטומיה: קפלי עור בפרקים, ציפורן, קשת המפרק, קו כף היד. קו דק ואפור לפרטים.</div><svg viewBox="56 92 384 204" id="sB"></svg><div class="cap" id="cB"></div></div>
+  <div class="card"><h2>ג · קו + הדגשה זוהרת</h2><div class="d">קו נקי, והחלק שעובד עכשיו זוהר בכתום, כמו בריל. העין הולכת ישר למה שזז.</div><svg viewBox="56 92 384 204" id="sC"></svg><div class="cap" id="cC"></div></div>
+ </div>
+ <p class="note">מקור הזוויות והפרופורציות: <code>research/18_line_art_style.md</code> (עצם בסיס : אמצעית : קצה ≈ 1 : 0.6 : 0.42). הגבס מצויר כקו כחול עם מילוי בהיר, כמו באפליקציה. בגרסה שתיבחר נצייר מחדש את כל התרגילים, כולל מתג פשוט/מפורט.</p>
+</main>
+<script>
+const rad=d=>d*Math.PI/180,f=n=>(+n).toFixed(1);
+const add=(p,L,deg)=>[p[0]+L*Math.cos(rad(deg)),p[1]+L*Math.sin(rad(deg))];
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const C={INK:'#1F1D1A',DET:'#6B655C',GHOST:'#1F1D1A',ACC:'#D9622B',GLOW:'#F2A15A',PAPER:'#FAF7F2',CAST:'#EAF3FC',CASTI:'#1F4E79',PIL:'#EDE6D8'};
+// same poses and angles as the app (content: glide)
+const P=[{n:'אצבעות ישרות, כמו "עצור"',v:[0,0,0]},{n:'וו: מקפלים רק שני פרקים עליונים',v:[0,95,75]},{n:'אגרוף מלא',v:[85,100,70]},{n:'שולחן: מקפלים רק בבסיס האצבעות',v:[88,0,0]},{n:'אגרוף עם קצוות ישרים',v:[85,100,0]}];
+// bone lengths P1:P2:P3 = 1 : .6 : .42 (research 18 §2.1), widths taper to the tip
+const MCP=[170,150],L=[60,36,25],W=[27,24,20];
+const BACK=[{dx:-3,dy:-7,k:1.0},{dx:2,dy:-12,k:1.06},{dx:6,dy:-16,k:1.03}]; // ring, middle, index (behind), front = little finger
+const chain=(b,v,k=1)=>{const a0=180-v[0],a1=a0-v[1],a2=a1-v[2],j1=add(b,L[0]*k,a0),j2=add(j1,L[1]*k,a1);return{pts:[b,j1,j2,add(j2,L[2]*k,a2)],ang:[a0,a1,a2]};};
+const seg=(a,b,w,col,op=1,cls='')=>`<line ${cls?`class="${cls}"`:''} x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="round" opacity="${op}"/>`;
+// capsule fingers: ink layer (wide) under paper layer (narrow) = one seamless outline for everything in the layer
+const caps=(F,k,extra,col,op=1)=>{let o='';for(let i=0;i<3;i++)o+=seg(F[i],F[i+1],W[i]*k+extra,col,op);return o;};
+function finger(F,k,sw,ink,fill,op=1){return caps(F,k,sw*2,ink,op)+caps(F,k,0,fill,op);}
+const PALM='M300,122 C262,120 214,124 186,132 C166,137 157,146 159,158 C161,170 177,174 199,174 L250,176 C276,178 296,180 300,180 Z';
+// the inside of a curled finger is soft tissue, not a hole: fill it as part of the silhouette
+const curl=(F,v)=>v[0]+v[1]>60?`M${F.map(p=>f(p[0])+','+f(p[1])).join(' L')} Z`:'';
+const arcPath=(c,r,a0,a1)=>{const s=add(c,r,a0),e=add(c,r,a1);return `M${f(s[0])},${f(s[1])} A${r},${r} 0 0 ${a1<a0?0:1} ${f(e[0])},${f(e[1])}`;};
+function arrow(c,r,a0,a1,col){if(Math.abs(a1-a0)<6)return '';const e=add(c,r,a1),dir=a1+(a1<a0?-90:90),h1=add(e,7,dir+150),h2=add(e,7,dir-150);
+  return `<path d="${arcPath(c,r,a0,a1)}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/><path d="M${f(h1[0])},${f(h1[1])} L${f(e[0])},${f(e[1])} L${f(h2[0])},${f(h2[1])}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;}
+
+function scene(kind,v,vFrom,opt){
+  const sw=2.5;let s='';
+  // table + pillow
+  s+=`<line x1="30" y1="282" x2="436" y2="282" stroke="${C.DET}" stroke-width="1.5"/>`;
+  s+=`<path d="M262,192 Q270,186 300,186 L436,184 L436,282 L262,282 Q254,236 262,192 Z" fill="${C.PIL}" stroke="${C.DET}" stroke-width="1.2"/>`;
+  s+=`<text x="360" y="250" font-family="Assistant" font-size="12" font-weight="700" fill="${C.DET}" text-anchor="middle">כרית</text>`;
+  // ghost of the pose we came from (front finger only)
+  if(vFrom){const G=chain(MCP,vFrom,.92).pts;s+=finger(G,.92,1.5,C.GHOST,C.PAPER,.18);}
+  // fingers behind (index, middle, ring): drawn first so the front overlaps them
+  BACK.slice().reverse().forEach(b=>{const F=chain([MCP[0]+b.dx,MCP[1]+b.dy],v,b.k).pts;s+=finger(F,b.k*.98,1.6,C.DET,C.PAPER);});
+  // palm (side view) + forearm in cast
+  const Fr=chain(MCP,v,.92),F=Fr.pts,A=Fr.ang;
+  const act=[v[0]>6,v[1]>6,v[2]>6];
+  // C: glow underlay on the working segments (duplicate wide stroke, no filter)
+  if(kind==='C'){for(let i=0;i<3;i++){const on=act.slice(0,i+1).some(x=>x);if(on){s+=seg(F[i],F[i+1],W[i]*.92+16,C.GLOW,.3,'pulse');}}}
+  {const cp=curl(F,v);
+   s+=`<path d="${PALM}" fill="${C.INK}" stroke="${C.INK}" stroke-width="${sw*2}" stroke-linejoin="round"/>`+(cp?`<path d="${cp}" fill="${C.INK}" stroke="${C.INK}" stroke-width="${sw*2}" stroke-linejoin="round"/>`:'')+caps(F,.92,sw*2,C.INK);
+   s+=`<path d="${PALM}" fill="${C.PAPER}"/>`+(cp?`<path d="${cp}" fill="${C.PAPER}"/>`:'')+caps(F,.92,0,C.PAPER);}
+  s+=`<path d="M292,114 L436,108 L436,190 L292,186 C284,164 284,136 292,114 Z" fill="${C.CAST}" stroke="${C.CASTI}" stroke-width="${sw}" stroke-linejoin="round"/><text x="372" y="154" font-family="Assistant" font-size="12" font-weight="700" fill="${C.CASTI}" text-anchor="middle">גבס</text>`;
+  if(kind==='C'){for(let i=0;i<3;i++){const on=act.slice(0,i+1).some(x=>x);if(on){const o=W[i]*.92/2+sw*.5;const n=A[i]+90;s+=seg(add(F[i],o,n),add(F[i+1],o,n),3,C.ACC);}}}
+  if(kind==='B'){
+    const det=(p,q,w=1.1,op=1)=>seg(p,q,w,C.DET,op);
+    // bones seen faintly through the skin: metacarpal + 3 phalanges, joints as small rings
+    s+=det([292,151],F[0],1.2,.45);for(let i=0;i<3;i++)s+=det(F[i],F[i+1],1.2,.45);
+    F.slice(0,3).forEach(p=>{s+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="2.6" fill="${C.PAPER}" stroke="${C.DET}" stroke-width="1"/>`;});
+    // fold creases on the palm side of PIP and DIP (only where the joint bends)
+    [1,2].forEach(j=>{if(v[j]>20){const bis=(A[j-1]+A[j])/2,pal=bis-90,w=W[j]*.92/2;const p=add(F[j],w*.55,pal);s+=det(add(p,4,bis+0),add(p,4,bis+180),1.2);}});
+    // nail on the tip segment, back of the finger
+    {const a=A[2],w=W[2]*.92/2-3,p=add(add(F[2],L[2]*.92*.35,a),w,a+90),q=add(add(F[2],L[2]*.92*.9,a),w,a+90);s+=det(p,q,1.3);}
+    // optional: flexor tendon path (dashed), palm side of the finger into the palm
+    if(opt.tend){const pts=[[290,168],[196,164],...F.slice(1).map((p,i)=>add(p,W[i]*.92/2-5,A[i]-90))];s+=`<path d="M${pts.map(p=>f(p[0])+','+f(p[1])).join(' L')}" fill="none" stroke="${C.ACC}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".8" stroke-linejoin="round"/>`;}
+  }
+  // motion arrow around the joint that moves most
+  const i=v[1]>8?1:v[0]>8?0:-1;
+  if(i===1)s+=arrow(F[1],24,180-v[0]-10,180-v[0]-v[1]+8,C.ACC);else if(i===0)s+=arrow(F[0],32,172,180-v[0]+8,C.ACC);
+  return s;}
+
+const ids=['A','B','C'],st={i:0,t0:performance.now(),play:true,tend:false};
+const HOLD=1600,MOVE=900;
+function frame(now){
+  if(st.play){const el=now-st.t0;if(el>HOLD+MOVE){st.i=(st.i+1)%P.length;st.t0=now;}}
+  const el=st.play?now-st.t0:HOLD+MOVE,prev=P[(st.i-1+P.length)%P.length],cur=P[st.i];
+  const t=el<MOVE?ease(el/MOVE):1,v=prev.v.map((a,k)=>lerp(a,cur.v[k],t));
+  ids.forEach(k=>{document.getElementById('s'+k).innerHTML=scene(k,v,prev.v,{tend:st.tend});document.getElementById('c'+k).textContent=`${st.i+1}/5 · ${cur.n}`;});
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+document.getElementById('play').onclick=e=>{st.play=!st.play;e.target.textContent=st.play?'⏸ עצירה':'▶ המשך';e.target.classList.toggle('on',st.play);st.t0=performance.now()-HOLD-MOVE;};
+document.getElementById('tend').onclick=e=>{st.tend=!st.tend;e.target.classList.toggle('on',st.tend);};
+document.getElementById('poses').innerHTML=P.map((p,i)=>`<button data-i="${i}">${i+1}</button>`).join('');
+document.querySelectorAll('#poses button').forEach(b=>b.onclick=()=>{st.i=+b.dataset.i;st.play=false;document.getElementById('play').textContent='▶ המשך';document.getElementById('play').classList.remove('on');st.t0=performance.now()-HOLD-MOVE;});
+</script>
+</body>
+</html>
