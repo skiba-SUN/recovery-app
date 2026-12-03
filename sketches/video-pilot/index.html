@@ -60,7 +60,7 @@ function rot(p,deg){const r=deg*Math.PI/180,dx=p[0]-PIV[0],dy=p[1]-PIV[1];return
 function state(t){
   const ang = t<4?0 : t<9? MAXDEG*seg(t,5,7.5) : t<13? MAXDEG : MAXDEG*(1-seg(t,13.2,14.4));
   // camera: [centre x, centre y, zoom]
-  const keys=[[0,768,1500,1.0],[2.6,560,1450,1.9],[4,560,1300,1.55],[9,560,1350,1.6],[10.2,380,1600,3.0],[13,380,1600,3.0],[14.2,520,1650,1.25],[18,520,1650,1.25]];
+  const keys=[[0,768,1500,1.0],[2.6,560,1450,1.9],[4,560,1300,1.55],[9,560,1350,1.6],[10.2,290,1590,2.7],[13,290,1590,2.7],[14.2,520,1650,1.25],[18,520,1650,1.25]];
   let cam=keys[keys.length-1].slice(1);for(let i=0;i<keys.length-1;i++){const[a,...A]=keys[i],[b,...B]=keys[i+1];if(t>=a&&t<b){const e=seg(t,a,b);cam=A.map((v,j)=>lerp(v,B[j],e));break;}}
   return{ang,cam,
     band: clamp((t-1.2)/1,0,1),            // RCL appears
