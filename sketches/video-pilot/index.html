@@ -24,6 +24,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .row{display:flex;align-items:center;gap:10px}
 .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#F4EFE6;color:#000;font-size:18px;cursor:pointer}
 input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
+.coach{position:absolute;right:12px;bottom:150px;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 3px rgba(242,161,90,.0),0 6px 18px rgba(0,0,0,.55);transition:box-shadow .15s;pointer-events:none}
+.coach.talk{box-shadow:0 0 0 3px rgba(242,161,90,.85),0 6px 18px rgba(0,0,0,.55)}
+.coach img{width:100%;height:100%;border-radius:50%;display:block}
+.start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;cursor:pointer;color:#fff;font:inherit}
+.start span{background:#F2A15A;color:#1A0E04;font-weight:800;font-size:18px;border-radius:999px;padding:14px 22px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.mute{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #2E2A26;background:#1A1816;color:#F4EFE6;font-size:18px;cursor:pointer}
 .tm{font-size:13px;color:#9C9385;min-width:34px;text-align:center;direction:ltr}
 </style>
 </head>
@@ -32,11 +38,13 @@ input[type=range]{flex:1;accent-color:#F2A15A;height:44px;direction:ltr}
  <div class="stage" id="stage">
   <canvas id="cv"></canvas>
   <div class="top"><div><b>איך זה קרה, ואיפה זה נקרע</b><br><small>איור להמחשה, לא היד שלך · יד ימין, מבט מגב היד</small></div></div>
+  <div class="coach" id="coach"><img id="cimg" src="coach0.webp" alt="המאמן"></div>
+  <button class="start" id="start" aria-label="להתחיל עם קול"><span>▶ להתחיל, עם קול</span></button>
   <div class="cap"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div></div>
  </div>
  <div class="bar">
   <div class="chips" id="chips"></div>
-  <div class="row"><button class="play" id="pp" aria-label="עצירה">❚❚</button><input type="range" id="sc" min="0" max="18" step="0.01" value="0" aria-label="ציר זמן"><span class="tm" id="tm">0:00</span></div>
+  <div class="row"><button class="play" id="pp" aria-label="ניגון">▶</button><input type="range" id="sc" min="0" max="40" step="0.01" value="0" aria-label="ציר זמן"><span class="tm" id="tm">0:00</span><button class="mute" id="mu" aria-label="השתקה">🔊</button></div>
  </div>
 </div>
 <script>
@@ -109,19 +117,50 @@ function draw(t){
     ctx.beginPath();ctx.moveTo(b[0]+22*Math.cos(ang),b[1]+22*Math.sin(ang));ctx.lineTo(b[0]-30*Math.cos(ang-0.6),b[1]-30*Math.sin(ang-0.6));ctx.lineTo(b[0]-30*Math.cos(ang+0.6),b[1]-30*Math.sin(ang+0.6));ctx.closePath();ctx.fill();ctx.restore();
     label(ctx,a[0]+60,a[1]-46,'כוח',`rgba(242,161,90,${s.push})`,18*PX,'center');}
 }
-const chips=document.getElementById('chips'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),tm=document.getElementById('tm');
-chips.innerHTML=CH.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
-let t=0,playing=true,last=performance.now(),curCh=-1;
-function setCap(t){let i=0;CH.forEach((c,j)=>{if(t>=c.t)i=j;});if(i!==curCh){curCh=i;const c=CH[i];ck.textContent=c.k;ct.textContent=c.title;cs.textContent=c.sub;[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===i));}}
+/* Real time vs design time: each chapter lasts as long as its narration (plus a breath), and the
+   visual script above (designed on an 18 s grid) is stretched to fit it. */
+const DS=[0,4,9,13,18], LEAD=.45, TAIL=.9;
+let VO={},AUD=[],R=[11,10.5,7,13.5],RS=[];
+function layout(){RS=[0];R.forEach((d,i)=>RS.push(RS[i]+d));}
+layout();
+const TT=()=>RS[4];
+function chOf(t){for(let i=3;i>=0;i--)if(t>=RS[i])return i;return 0;}
+function design(t){const i=chOf(t),u=clamp((t-RS[i])/R[i],0,1);return DS[i]+u*(DS[i+1]-DS[i]);}
+const chips=document.getElementById('chips'),sc=document.getElementById('sc'),pp=document.getElementById('pp'),tm=document.getElementById('tm'),mu=document.getElementById('mu'),st=document.getElementById('start'),coach=document.getElementById('coach'),cimg=document.getElementById('cimg');
 const ck=document.getElementById('ck'),ct=document.getElementById('ct'),cs=document.getElementById('cs');
-function tick(now){const dt=(now-last)/1000;last=now;if(playing){t+=dt;if(t>=T){t=T;playing=false;pp.textContent='↺';}}
-  sc.value=t;tm.textContent=`0:${String(Math.floor(t)).padStart(2,'0')}`;setCap(t);draw(t);requestAnimationFrame(tick);}
-pp.onclick=()=>{if(t>=T)t=0;playing=!playing;pp.textContent=playing?'❚❚':'▶';pp.setAttribute('aria-label',playing?'עצירה':'ניגון');};
-sc.oninput=()=>{t=+sc.value;playing=false;pp.textContent='▶';};
-chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;t=CH[+b.dataset.i].t+.01;playing=true;pp.textContent='❚❚';};
-window.__seek=x=>{t=x;playing=false;draw(t);setCap(t);};   // for QA screenshots
+chips.innerHTML=CH.map((c,i)=>`<button data-i="${i}">${c.n}</button>`).join('');
+let t=0,playing=false,muted=false,last=performance.now(),curCh=-1,mouth=-1;
+function setCap(i){if(i!==curCh){curCh=i;const c=CH[i];ck.textContent=c.k;ct.textContent=c.title;cs.textContent=c.sub;coach.style.bottom=(document.querySelector('.cap').offsetHeight+8)+'px';[...chips.children].forEach((b,j)=>b.classList.toggle('on',j===i));}}
+function stopAudio(){AUD.forEach(a=>a&&!a.paused&&a.pause());}
+function syncAudio(){const i=chOf(t),a=AUD[i],off=t-RS[i]-LEAD;
+  AUD.forEach((x,j)=>{if(x&&j!==i&&!x.paused)x.pause();});
+  if(!a||muted||!playing)return;
+  if(off<0||off>=a.duration-.05){if(!a.paused)a.pause();return;}
+  if(a.paused){a.currentTime=off;a.play().catch(()=>{});}
+  else if(Math.abs(a.currentTime-off)>.25)t=RS[i]+LEAD+a.currentTime;   // the voice leads: keep pictures in sync with it
+}
+function setMouth(){const i=chOf(t),v=VO[String(i+1)];let m=0;
+  if(v&&playing&&!muted){const f=Math.floor((t-RS[i]-LEAD)*30);if(f>=0&&f<v.m.length)m=+v.m[f];}
+  if(m!==mouth){mouth=m;cimg.src='coach'+m+'.webp';coach.classList.toggle('talk',m>0);}}
+function setPlay(p){playing=p;pp.textContent=playing?'❚❚':(t>=TT()?'↺':'▶');pp.setAttribute('aria-label',playing?'עצירה':'ניגון');if(!p)stopAudio();}
+function tick(now){const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){t+=dt;if(t>=TT()){t=TT();setPlay(false);}syncAudio();}
+  sc.max=TT();sc.value=t;tm.textContent=`0:${String(Math.floor(t)).padStart(2,'0')}`;setCap(chOf(t));setMouth();draw(design(t));requestAnimationFrame(tick);}
+function begin(){st.remove();if(t>=TT())t=0;setPlay(true);}
+st.onclick=begin;
+pp.onclick=()=>{if(st.isConnected)return begin();if(t>=TT())t=0;setPlay(!playing);};
+mu.onclick=()=>{muted=!muted;mu.textContent=muted?'🔇':'🔊';mu.setAttribute('aria-label',muted?'קול':'השתקה');if(muted)stopAudio();};
+sc.oninput=()=>{if(st.isConnected)st.remove();t=+sc.value;setPlay(false);};
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(st.isConnected)st.remove();stopAudio();t=RS[+b.dataset.i]+.01;setPlay(true);};
+window.__seek=x=>{if(st.isConnected)st.remove();t=x;setPlay(false);draw(design(t));setCap(chOf(t));};   // QA screenshots, real seconds
+window.__design=design;window.__RS=()=>RS;
 addEventListener('resize',size);
-Promise.all([L('base.webp'),L('thumb.webp'),L('cast.webp')]).then(([b,th,c])=>{IMG={base:b,thumb:th,cast:c};size();requestAnimationFrame(tick);});
+const LA=src=>new Promise(r=>{const a=new Audio();a.preload='auto';a.src=src;a.onloadedmetadata=()=>r(a);a.onerror=()=>r(null);setTimeout(()=>r(a.duration?a:null),4000);});
+Promise.all([L('base.webp'),L('thumb.webp'),L('cast.webp'),fetch('voice.json').then(r=>r.json()).catch(()=>({})),...[0,1,2].map(i=>L('coach'+i+'.webp'))]).then(async([b,th,c,vo])=>{
+  IMG={base:b,thumb:th,cast:c};VO=vo;
+  AUD=await Promise.all([1,2,3,4].map(i=>LA('v'+i+'.mp3')));
+  R=[0,1,2,3].map(i=>{const d=(VO[String(i+1)]||{}).dur||(AUD[i]&&AUD[i].duration)||0;return Math.max(DS[i+1]-DS[i],LEAD+d+TAIL);});layout();
+  size();requestAnimationFrame(tick);});
 </script>
 </body>
 </html>
