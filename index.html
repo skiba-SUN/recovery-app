@@ -320,7 +320,7 @@ ul.lesson{padding-inline-start:18px;font-size:16px}ul.lesson li{margin:6px 0}
 .status{padding:2px 18px 0;color:var(--soft);font-size:14px;font-weight:700}
 .hero{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:calc(100% - 32px);margin:14px 16px 6px;padding:16px 18px;border-radius:20px;background:var(--sky);color:#15140F;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-align:start}
 .hero small{font-size:13px;font-weight:800;opacity:.75}.hero b{font-size:22px;line-height:1.2}.hero span{font-size:14px;font-weight:600}
-.hero.done{background:var(--card);box-shadow:none}
+.hero.calm{background:var(--card);box-shadow:none}
 .card.flat{box-shadow:none;border-width:1.5px;border-color:var(--line,#D8D0BF);padding:10px 14px}
 .small-h{font-size:14px!important;color:var(--soft);font-weight:800;margin:4px 0 2px}
 .trow,.rrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 2px;background:none;border:0;border-top:1px solid var(--line,#E4DCCB);text-align:start}
@@ -336,6 +336,14 @@ ul.lesson{padding-inline-start:18px;font-size:16px}ul.lesson li{margin:6px 0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 nav{bottom:calc(14px + env(safe-area-inset-bottom))}#app{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 body.night{color-scheme:dark}
+
+.askcard textarea{width:100%;min-height:80px}
+.qitem{border-top:1px solid var(--line,#E4DCCB);padding:10px 0}.qitem b{display:block;font-size:15px}.qitem small{display:block;color:var(--soft);font-size:12.5px}
+.qitem p{margin-top:6px;font-size:15px;background:var(--tint);border-radius:10px;padding:8px 10px}.qitem.done b{color:var(--ink)}
+
+.herorow{display:flex;justify-content:space-between;gap:8px;margin:0 16px 6px}
+.linkbtn{background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.hero.calm .linkbtn{margin-top:6px;padding:0}
 
 /* ---- app additions ---- */
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);width:min(440px,calc(100% - 32px));background:var(--ink);color:var(--paper);border-radius:16px;padding:12px 14px;font-size:15.5px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:center}
@@ -953,7 +961,7 @@ window.MODULE = {
 <script>const ANAT={"riso": "<svg viewBox=\"0 0 320 360\" aria-label=\"איור: עצמות האגודל והרצועה שנפגעה\">\n <defs><filter id=\"off\"><feOffset dx=\"3\" dy=\"3\"/></filter></defs>\n <!-- skin silhouette -->\n <path d=\"M80,345 C78,300 90,270 92,250 L30,130 C22,112 44,92 58,104 L120,188 L128,46 C130,26 156,26 158,46 L162,32 C164,14 188,14 190,32 L194,42 C196,26 222,26 224,44 L228,72 C232,58 254,60 254,78 L250,200 C250,260 240,300 238,345 Z\" fill=\"#E4EEF6\" stroke=\"#15140F\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" opacity=\".9\"/>\n <!-- carpus -->\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n <ellipse cx=\"170\" cy=\"262\" rx=\"62\" ry=\"26\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.2\"/>\n <!-- fingers 2-5 bones (context, light) -->\n <g stroke=\"#15140F\" stroke-width=\"2\" fill=\"#FFFDF8\" opacity=\".55\">\n  <rect x=\"136\" y=\"150\" width=\"16\" height=\"92\" rx=\"8\"/><rect x=\"138\" y=\"88\" width=\"14\" height=\"56\" rx=\"7\"/><rect x=\"139\" y=\"48\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"166\" y=\"140\" width=\"16\" height=\"100\" rx=\"8\"/><rect x=\"168\" y=\"74\" width=\"14\" height=\"60\" rx=\"7\"/><rect x=\"169\" y=\"34\" width=\"12\" height=\"36\" rx=\"6\"/>\n  <rect x=\"196\" y=\"148\" width=\"15\" height=\"94\" rx=\"7\"/><rect x=\"198\" y=\"84\" width=\"13\" height=\"58\" rx=\"6\"/>\n  <rect x=\"224\" y=\"160\" width=\"14\" height=\"84\" rx=\"7\"/><rect x=\"226\" y=\"104\" width=\"12\" height=\"50\" rx=\"6\"/>\n </g>\n <!-- thumb bones: metacarpal, proximal, distal -->\n <g transform=\"rotate(-28 118 240)\">\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"104\" y=\"168\" width=\"22\" height=\"74\" rx=\"11\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#5FB2F7\" transform=\"translate(3 3)\"/>\n  <rect x=\"106\" y=\"118\" width=\"18\" height=\"46\" rx=\"9\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <rect x=\"108\" y=\"84\" width=\"14\" height=\"30\" rx=\"7\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2.4\"/>\n  <!-- tendon along the back of the thumb -->\n  <path d=\"M115,236 L115,122\" stroke=\"#1F6AA8\" stroke-width=\"3\" stroke-dasharray=\"7 4\" stroke-linecap=\"round\"/>\n  <!-- UCL (other side) -->\n  <rect x=\"125\" y=\"154\" width=\"7\" height=\"22\" rx=\"3.5\" fill=\"#B9B2A3\" stroke=\"#15140F\" stroke-width=\"1.4\"/>\n  <!-- RCL (injured) -->\n  <circle cx=\"101\" cy=\"165\" r=\"15\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"2\" opacity=\".45\"><animate attributeName=\"r\" values=\"12;20;12\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".6;0;.6\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n  <rect x=\"97\" y=\"153\" width=\"8\" height=\"24\" rx=\"4\" fill=\"#D9483B\" stroke=\"#15140F\" stroke-width=\"1.6\"/>\n </g>\n <!-- arrow: thumb pushed inward (toward index) stretches RCL -->\n <path d=\"M30,92 Q70,60 108,78\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <path d=\"M100,68 L110,79 L96,86\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n <!-- labels -->\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" fill=\"#15140F\">\n  <path d=\"M64,184 L36,282\" stroke=\"#D9483B\" stroke-width=\"1.5\"/><text x=\"8\" y=\"298\" text-anchor=\"start\" fill=\"#D9483B\">RCL: הרצועה שנפגעה</text>\n  <path d=\"M110,196 L150,300\" stroke=\"#1F6AA8\" stroke-width=\"1.5\"/><text x=\"152\" y=\"314\" text-anchor=\"middle\" fill=\"#1F6AA8\">גיד מיישר</text>\n  <text x=\"10\" y=\"54\" text-anchor=\"start\" fill=\"#D9483B\">דחיפה פנימה מותחת את הרצועה</text>\n  \n </g>\n</svg>", "atlas": "<svg viewBox=\"-10 110 440 440\" aria-label=\"Gray's Anatomy 1918, יד ימין, עם סימון הרצועה\"><image href=\"gray220.png\" x=\"0\" y=\"0\" width=\"733\" height=\"900\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"6\"/>\n<circle cx=\"112\" cy=\"300\" r=\"30\" fill=\"none\" stroke=\"#D9483B\" stroke-width=\"3\" opacity=\".5\"><animate attributeName=\"r\" values=\"30;48;30\" dur=\"2.4s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\".7;0;.7\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n<path d=\"M150,470 L118,332\" stroke=\"#15140F\" stroke-width=\"3\"/><rect x=\"40\" y=\"466\" width=\"330\" height=\"48\" rx=\"12\" fill=\"#15140F\"/>\n<text x=\"205\" y=\"498\" text-anchor=\"middle\" font-family=\"Assistant\" font-weight=\"800\" font-size=\"24\" fill=\"#fff\">כאן: הרצועה שנפגעה (RCL)</text></svg>", "phases": "<svg viewBox=\"0 0 330 130\" aria-label=\"שלבי ריפוי\">\n <g font-family=\"Assistant\" font-weight=\"800\" font-size=\"13\" text-anchor=\"middle\">\n  <!-- inflammation (right, RTL start) -->\n  <rect x=\"226\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"#D9483B\"><circle cx=\"250\" cy=\"40\" r=\"5\"/><circle cx=\"270\" cy=\"56\" r=\"6\"/><circle cx=\"292\" cy=\"38\" r=\"4\"/><circle cx=\"300\" cy=\"66\" r=\"5\"/><circle cx=\"256\" cy=\"74\" r=\"4\"/><circle cx=\"280\" cy=\"82\" r=\"3.5\"/></g>\n  <path d=\"M236,30 L252,52 M300,28 L288,50\" stroke=\"#15140F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <text x=\"274\" y=\"120\" fill=\"#D9483B\">דלקת</text>\n  <!-- proliferation -->\n  <rect x=\"117\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g fill=\"none\" stroke=\"#E89A2E\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M128,40 Q150,20 170,52 T204,40\"/><path d=\"M130,70 Q160,50 176,80\"/><path d=\"M146,28 Q140,60 160,90\"/><path d=\"M180,30 Q196,60 188,88\"/><path d=\"M130,56 L200,64\"/></g>\n  <text x=\"165\" y=\"120\" fill=\"#B7791F\">בנייה</text>\n  <!-- remodeling -->\n  <rect x=\"8\" y=\"10\" width=\"96\" height=\"90\" rx=\"14\" fill=\"#FFFDF8\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <g stroke=\"#13958F\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M20,30 L92,30\"/><path d=\"M20,42 L92,42\"/><path d=\"M20,54 L92,54\"/><path d=\"M20,66 L92,66\"/><path d=\"M20,78 L92,78\"/></g>\n  <path d=\"M14,90 L32,90 M84,90 L98,90\" stroke=\"#15140F\" stroke-width=\"2\"/><path d=\"M28,86 L34,90 L28,94 M88,86 L82,90 L88,94\" fill=\"none\" stroke=\"#15140F\" stroke-width=\"2\"/>\n  <text x=\"56\" y=\"120\" fill=\"#13958F\">חיזוק</text>\n </g>\n</svg>"};
 </script>
 <script>
-const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261205-1645',TRIP_END:'2026-12-07'};
+const CONFIG={SERVER:"https://script.google.com/macros/s/AKfycbxdMkmE7pwSQCbZjvewNMRUV6DoZ4y7tjwXCwXpWmSkdp55_tC7XoPO8cr72YbDvWFr2Q/exec",BUILD:'20261206-2149',TRIP_END:'2026-12-07'};
 const M=window.MODULE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1126,6 +1134,16 @@ function openLesson(i){const L=M.course[i],c=courseState();
     $$('#sheet [data-ans]').forEach(x=>x.className=+x.dataset.ans===L.ok?'ok':(+x.dataset.ans===k?'no':''));
     $('#ansFb').textContent=k===L.ok?'נכון. השיעור הבא ייפתח מחר.':'כמעט. התשובה הנכונה מסומנת בירוק. השיעור הבא ייפתח מחר.';render();});}
 
+
+/* ---- staying with it (6.12.2026, research/13 + 20) ---- */
+const CUES=['קפה של הבוקר','צחצוח שיניים','ארוחת הצהריים','ארוחת ערב','לפני השינה'];
+const SKIPS=[['pain','כואב יותר מהרגיל'],['appt','בדיקה או טיפול'],['time','אין לי זמן'],['rest','פשוט לא היום']];
+function dayOnPlan(k){const d=S.days[k];if(!d)return false;if(d.skip==='pain'||d.skip==='appt')return true;return Object.values(d.done||{}).some(v=>v>0);}
+function weekCount(){let c=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);if(dayOnPlan(dk(d)))c++;}return c;}
+function cueLine(){return S.cue?`אחרי ${S.cue}: `:'';}
+function cueCard(){if(S.cue)return '';return `<div class="card flat"><h2 class="small-h">אחרי מה תתרגל כל יום?</h2><p class="hint">בחר משהו שקורה כל יום, גם ביום רע.</p>
+  <div class="tools">${CUES.map(c=>`<button data-cue="${c}">${c}</button>`).join('')}</div></div>`;}
+
 function todayView(){
   const n=dayNo(TODAY), ph=phaseOf(n), ins=insideOf(n), d=day(TODAY);
   const ex=exList(), ad=adherence(TODAY), open=ex.filter(e=>!e.locked);
@@ -1150,9 +1168,11 @@ function todayView(){
   <div class="dayline"><span class="daynum">${pad(Math.max(n,0))}</span><button class="ph" data-goto="learn">יום ${n} · שלב ה${ph.name} ‹</button></div>
   <p class="status">${status}</p>
   ${S.injury.immobSet?'':`<div class="card"><h2>שאלה אחת לפני הכל: איזה קיבוע יש לך?</h2><p class="hint">התרגילים משתנים לפי זה. למשל, גבס שמגיע עד האמה נועל גם את שורש כף היד.</p><div class="seg2" style="margin-top:10px">${Object.entries(M.immobTypes).map(([k,t])=>`<button data-im="${k}">${t}</button>`).join('')}</div></div>`}
-  ${first?`<button class="hero" data-task="${first[0]}"><small>הדבר הבא</small><b>${heroTxt}</b><span>${heroSub}</span></button>`
-         :`<div class="hero done"><b>סיימת את היום ✓</b><span>מה שנשאר: מנוחה, יד מורמת ושינה.</span></div>`}
-  <div class="card flat"><h2 class="small-h">היום · ${nd} מתוך 3</h2>
+  ${d.skip?`<div class="hero calm"><b>${d.skip==='pain'?'טוב שעצרת היום':'היום לא, וזה בסדר'}</b><span>${d.skip==='pain'?'זה בדיוק מה שהתוכנית אומרת. אם מחר עדיין כואב, כדאי לספר לפיזיו או לרופא.':'נרשם. מחר ממשיכים מאותה נקודה.'}</span><button class="linkbtn" data-act="unskip">בעצם כן, אני מתרגל</button></div>`
+   :first?`<button class="hero" data-task="${first[0]}"><small>${cueLine()||'הדבר הבא'}</small><b>${heroTxt}</b><span>${heroSub}</span></button><div class="herorow"><button class="linkbtn" data-act="skip">היום לא</button><button class="linkbtn" data-act="ifthen">מה עושים אם משהו מפריע?</button></div>`
+         :`<div class="hero calm"><b>זהו להיום ✓</b><span>מה שנשאר: מנוחה, יד מורמת ושינה.</span></div>`}
+  ${cueCard()}
+  <div class="card flat"><h2 class="small-h">היום · ${nd} מתוך 3 · השבוע: ${weekCount()} מתוך 7 ימים לפי התוכנית</h2>
    ${T3.map(([id,t,sub])=>`<button class="trow ${done[id]?'done':''}" data-task="${id}"><span class="box"><svg class="svg-i"><use href="#i-check"/></svg></span><span class="rt"><b>${t}</b><small>${sub}</small></span><span class="go">‹</span></button>`).join('')}</div>
   ${waitLine()}
   ${apptCard()}
@@ -1384,9 +1404,25 @@ function installCard(){if(isStandalone())return '';
    <ol class="ql" style="margin-top:8px">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
    ${ios?'<p class="hint">חשוב: באייפון זה עובד רק מ-Safari, לא מכרום.</p>':''}</div>`;}
 
+
+/* ---- ask a question (5.12.2026) ---- */
+const RF_WORDS=['כחול','כחולות','לבנות','קרות','נימול','עקצוץ','סיכות','לא מרגיש','לא מצליח להזיז','חום גוף','מוגלה','ריח רע','נסדק','רפוי','קפץ','מחמיר','מדמם','כאב חזק'];
+const qList=()=>S.qs||(S.qs=[]);
+const qStatusTxt={'חדשה':'בתור למחקר','בבדיקה':'במחקר ובבדיקה','נענה':'נענתה · נבדק','local':'נשמרה בטלפון, תישלח כשהשרת מוכן'};
+function askCard(){const L=qList();
+  return `<div class="card askcard"><h2>❓ לשאול שאלה</h2><p class="hint">כל תשובה עוברת מחקר ומבקר חיצוני סקפטי לפני שהיא מגיעה אליך. זה לוקח זמן, לא דקות. במצב דחוף: דגלים אדומים, למעלה.</p>
+   <textarea id="askTxt" aria-label="השאלה שלי" placeholder="למשל: מותר לי לרוץ עם הגבס?"></textarea>
+   <button class="btn" data-act="askSend" style="margin-top:8px">לשלוח שאלה</button>
+   ${L.length?`<h3 style="margin-top:14px">השאלות שלי</h3>${L.map(x=>`<div class="qitem ${x.status==='נענה'?'done':''}"><b>${esc(x.q)}</b><small>${qStatusTxt[x.status]||esc(x.status)}${x.at?' · '+fmt(String(x.at).slice(0,10)):''}</small>${x.a?`<p>${esc(x.a)}</p>${x.by?`<small>נבדק: ${esc(x.by)}</small>`:''}`:''}</div>`).join('')}`:''}</div>`;}
+function pushLocalQs(){if(!hasServer()||!S.server.token)return;qList().filter(x=>x.status==='local').forEach(x=>{
+  api('ask',{token:S.server.token,text:x.q}).then(r=>{if(r.ok){x.id=r.id;x.status='חדשה';save();if(screen==='more')render();}}).catch(()=>{});});}
+function pullQs(){if(!hasServer()||!S.server.token)return;api('questions',{token:S.server.token}).then(r=>{if(!r.ok)return;
+  const local=qList().filter(x=>x.status==='local');S.qs=local.concat(r.items||[]);save();if(screen==='more')render();}).catch(()=>{});}
+
 function moreView(){
   return `<div class="hero"><div class="phase-line">עוד</div></div>
   ${installCard()}
+  ${askCard()}
   ${fold('mission','המטרה והעקרונות שלנו',`<p><b>${M.mission}</b></p><ol class="ql" style="margin-top:8px">${M.principles.map(([h,t])=>`<li><b>${h}.</b> ${t}</li>`).join('')}</ol>`)}
   ${srcCheckCard()}
   <div class="card"><h2>כמה מידע להציג</h2><div class="seg2">${[['full','הכל'],['short','רק מה לעשות']].map(([k,t])=>`<button data-info="${k}" class="${(S.info||'full')===k?'on':''}">${t}</button>`).join('')}</div><p class="hint">"רק מה לעשות": בלי מקורות, ורק השלב שלך בלשונית "להבין". דגלים אדומים מוצגים תמיד.</p></div>
@@ -1425,6 +1461,7 @@ function bind(){
   $$('[data-goto]').forEach(b=>b.onclick=()=>{if(b.dataset.goto==='learn')S.learnSec='phase';go(b.dataset.goto);});
   $$('[data-ls]').forEach(b=>b.onclick=()=>{S.learnSec=b.dataset.ls;render();});
   $$('[data-anat]').forEach(b=>b.onclick=()=>{S.anat=b.dataset.anat;save();render();});
+  $$('[data-cue]').forEach(b=>b.onclick=()=>{S.cue=b.dataset.cue;save();render();toast(`נשמר. המשימה תופיע עם "אחרי ${b.dataset.cue}".`);});
   $$('[data-tool]').forEach(b=>b.onclick=()=>{S.tool={w:weekKey(),id:b.dataset.tool};save();render();toast('נבחר. הכלי שלך לשבוע הזה.');});
   $$('[data-gq]').forEach(b=>b.onclick=()=>{const g=S.gauge||(S.gauge={b:[],h:[]}),k=b.dataset.gq[0],i=+b.dataset.gq.slice(1);(g[k]||(g[k]=[]))[i]=+b.dataset.gv;g.d=TODAY;save();render();});
   $$('[data-pv]').forEach(b=>b.onclick=()=>{const p=S.passion||(S.passion={v:[]});p.v[+b.dataset.pv]=+b.dataset.gv;p.d=TODAY;save();render();});
@@ -1449,6 +1486,20 @@ const ACT={
   compass(){openSheet(compassSheet());},
   window(){openSheet(`<div class="ex-title">⏱️ חלון ההחלטה</div><div class="msheet"><p>${M.windowTxt}</p><p class="ptitle">לשאול את המומחה</p><ol class="ql">${M.questions.slice(0,4).map(q=>`<li>${q}</li>`).join('')}</ol></div><p class="hint">כל השאלות: בלשונית "הדרך".</p><button class="btn" data-close>סגור</button>`);},
   avoid(){const k=avoidKey(),T0={protect:'הגנה',move:'תנועה ראשונה',strength:'חיזוק',mat:'חזרה'};openSheet(`<div class="ex-title">להימנע בשלב ה${T0[k]}</div><div class="msheet"><ul class="hl">${M.avoid[k].map(t=>`<li>${t}</li>`).join('')}</ul></div><p class="src" style="padding:0 16px">${M.avoidSrc}</p><button class="btn" data-close>סגור</button>`);},
+  askSend(){const t=($('#askTxt').value||'').trim();if(!t)return;
+    const send=()=>{const item={q:t,at:TODAY,status:'local'};qList().unshift(item);save();
+      if(hasServer()&&S.server.token)api('ask',{token:S.server.token,text:t}).then(r=>{if(r.ok){item.id=r.id;item.status='חדשה';save();}render();toast(r.ok?'נשלח. התשובה תופיע כאן אחרי מחקר ובדיקה.':'נשמר בטלפון. יישלח כשהשרת יתעדכן.');}).catch(()=>{render();toast('אין קליטה. נשמר בטלפון, יישלח אחר כך.');});
+      else{render();toast('נשמר בטלפון.');}};
+    if(RF_WORDS.some(w=>t.includes(w))){openSheet(`<div class="grab"></div><div class="ex-title" style="color:var(--stop)">רגע לפני ששולחים</div><p class="ex-sub">השאלה נשמעת כמו אחד הסימנים שלא מחכים איתם. תשובה כאן לוקחת זמן.</p>
+      <div class="rf">${M.redflags.slice(0,6).map(([h,x])=>`<div><b>${h}:</b> ${x}</div>`).join('')}</div>
+      <div class="clear"><button id="rfSend">זה לא זה, לשלוח</button><button data-close>סגור</button></div>`);$('#rfSend').onclick=()=>{closeSheet();send();};}
+    else send();},
+  skip(){openSheet(`<div class="grab"></div><div class="ex-title">בסדר. מה קרה היום?</div><div class="msheet"><div class="answers">${SKIPS.map(([k,t])=>`<button data-skip="${k}">${t}</button>`).join('')}</div><p class="hint" style="margin-top:8px">ימי מנוחה ועצירה בגלל כאב נספרים כ"לפי התוכנית".</p></div><button class="btn" data-close>סגור</button>`);
+    $$('#sheet [data-skip]').forEach(b=>b.onclick=()=>{day(TODAY).skip=b.dataset.skip;touch(TODAY);save();closeSheet();render();});},
+  unskip(){delete day(TODAY).skip;touch(TODAY);save();render();},
+  ifthen(){openSheet(`<div class="grab"></div><div class="ex-title">מה עושים אם משהו מפריע?</div><div class="msheet"><ul class="hl">
+    <li><b>כואב יותר מ-5?</b> עושים רק סט אחד, בלי לסחוט. כואב מאוד, נימול או שינוי צבע: היום בלי תרגול, ומדברים עם הרופא.</li>
+    <li><b>אין זמן?</b> סט אחד מספיק להיום.</li><li><b>נזכרת רק בערב?</b> עושים לפני השינה.</li><li><b>אין כוח?</b> מתחילים בתרגיל הראשון ורואים.</li></ul></div><button class="btn" data-close>סגור</button>`);},
   install(){if(!installEvt)return;installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render();});},
   night(){S.night=!S.night;save();render();},
   intro(){S.seenIntro=true;save();render();},
@@ -1774,7 +1825,7 @@ function burst(el){if(reduce||!el)return;const c=$('#conf'),x=c.getContext('2d')
   (function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,5,5);});ps=ps.filter(p=>p.l>0);if(ps.length)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();}
 
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-render();pullSync();
+render();pullSync();setTimeout(()=>{pushLocalQs();pullQs();},1500);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullSync();});
 </script>
 </body>
